@@ -30,6 +30,15 @@ class TimelineClip:
     status: str = "unassigned"  # unassigned | assigned | placeholder
     render_status: str = "pending"  # pending | ok | padded | failed
     locked: bool = False
+    film: str | None = None
+    shot_id: int | None = None
+    scene_group: int | None = None
+    match_score: float | None = None
+    confidence: str = ""  # ok | low | spans_cut | missing
+    beat_id: int | None = None
+    persons: list[str] = field(default_factory=list)
+    queries: list[str] = field(default_factory=list)
+    alternatives: list[dict] = field(default_factory=list)
 
     @property
     def frames(self) -> int:
@@ -78,8 +87,8 @@ class Timeline:
 
     def save_csv(self, path: Path) -> None:
         columns = ["clip_id", "filename", "chapter", "timeline_start_ms", "timeline_end_ms", "start_frame",
-                   "end_frame", "frames", "duration_s", "source_path", "source_start_ms", "status",
-                   "render_status", "narration"]
+                   "end_frame", "frames", "duration_s", "film", "source_path", "source_start_ms", "shot_id",
+                   "scene_group", "match_score", "confidence", "status", "render_status", "narration"]
         tmp = path.with_suffix(".tmp")
         with tmp.open("w", newline="", encoding="utf-8-sig") as fh:
             writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")

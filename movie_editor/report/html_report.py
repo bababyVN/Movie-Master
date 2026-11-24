@@ -1,0 +1,91 @@
+"""Static review report (report.html) and missing footage list (missing_scenes.csv)."""
+from __future__ import annotations
+
+import csv
+import html
+import os
+from collections import Counter
+from pathlib import Path
+from typing import Callable
+
+from ..script.visual_plan import Beat
+from ..timebase import format_timestamp, frame_to_ms
+from ..timeline import Timeline, TimelineClip
+
+_CSS = """
+body{font-family:Segoe UI,Arial,sans-serif;background:#16161d;color:#ddd;margin:20px}
+h1{font-size:20px} h2{font-size:16px;margin-top:28px;border-bottom:1px solid #333}
+.summary td{padding:2px 12px 2px 0} .grid{display:flex;flex-wrap:wrap;gap:10px}
+.card{width:230px;background:#22222c;border-radius:6px;padding:6px;font-size:11px;border:2px solid transparent}
+.card img{width:230px;height:130px;object-fit:contain;background:#000;display:block}
+.card.low{border-color:#c90} .card.missing{border-color:#d33} .card.spans_cut{border-color:#557}
+.ph{width:230px;height:130px;background:#402020;display:flex;align-items:center;justify-content:center;color:#f88}
+.n{color:#fff;font-weight:bold} .muted{color:#999} .narr{max-height:58px;overflow:hidden}
+"""
+
+
+def _uri(path: Path | None) -> str | None:
+    return path.resolve().as_uri() if path and path.exists() else None
+
+
+def write_report(timeline: Timeline, beats: list[Beat], out_dir: Path,
+                 thumb_for: Callable[[TimelineClip], Path | None], stats: dict | None = None) -> Path:
+    fps = timeline.fps
+    conf = Counter(c.confidence or c.status for c in timeline.clips)
+    films = Counter(c.film for c in timeline.clips if c.film)
+    parts = [f"<!doctype html><meta charset='utf-8'><title>Rough cut report</title><style>{_CSS}</style>",
+             "<h1>Rough cut report</h1><table class='summary'>",
+             f"<tr><td>Clips</td><td>{len(timeline.clips)}</td></tr>",
+             f"<tr><td>Duration</td><td>{format_timestamp(frame_to_ms(timeline.total_frames, fps))} "
+             f"({timeline.total_frames} frames @ {fps})</td></tr>"]
+    for key in ("ok", "spans_cut", "low", "missing"):
+        parts.append(f"<tr><td>{key}</td><td>{conf.get(key, 0)}</td></tr>")
+    parts.append("<tr><td>Films used</td><td>" + ", ".join(f"{html.escape(f)}: {n}" for f, n in films.most_common()) + "</td></tr>")
+    parts.append("</table><p class='muted'>Border: yellow = low confidence, red = missing footage, blue = clip crosses a cut in the film.</p>")
+
+    current_chapter = None
+    for clip in timeline.clips:
+        if clip.chapter != current_chapter:
+            if current_chapter is not None:
+                parts.append("</div>")
+            current_chapter = clip.chapter
+            parts.append(f"<h2>{html.escape(clip.chapter)}</h2><div class='grid'>")
+        state = clip.confidence or ("missing" if clip.status != "assigned" else "ok")
+        uri = _uri(thumb_for(clip)) if clip.status == "assigned" else None
+        image = f"<img loading='lazy' src='{uri}'>" if uri else "<div class='ph'>MISSING FOOTAGE</div>"
+        src = ""
+        if clip.status == "assigned" and clip.source_start_ms is not None:
+            src = f"{html.escape(clip.film or Path(clip.source_path or '').name)} @ {format_timestamp(clip.source_start_ms)}"
+        score = f" · score {clip.match_score:.2f}" if clip.match_score is not None else ""
+        parts.append(
+            f"<div class='card {state}'>{image}<div><span class='n'>{html.escape(clip.filename)}</span> "
+            f"<span class='muted'>{format_timestamp(frame_to_ms(clip.start_frame, fps))} · "
+            f"{clip.frames / fps:.2f}s{score}</span></div><div class='muted'>{src}</div>"
+            f"<div class='narr'>{html.escape(clip.narration)}</div>"
+            f"<div class='muted'>{html.escape(' | '.join(clip.queries[:2]))}</div></div>")
+    if current_chapter is not None:
+        parts.append("</div>")
+    path = out_dir / "report.html"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("\n".join(parts), encoding="utf-8")
+    os.replace(tmp, path)
+    return path
+
+
+def write_missing(timeline: Timeline, beats: list[Beat], out_dir: Path) -> Path:
+    path = out_dir / "missing_scenes.csv"
+    with path.open("w", newline="", encoding="utf-8-sig") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["kind", "clip", "timeline_start", "chapter", "persons", "suggested_search", "narration"])
+        for clip in timeline.clips:
+            if clip.confidence in ("missing", "low"):
+                writer.writerow([clip.confidence, clip.filename, format_timestamp(frame_to_ms(clip.start_frame, timeline.fps)),
+                                 clip.chapter, "; ".join(clip.persons), " | ".join(clip.queries), clip.narration])
+        for beat in beats:
+            if beat.archival:
+                writer.writerow(["needs_archival", "", format_timestamp(beat.start_ms), beat.chapter, "; ".join(beat.persons),
+                                 " | ".join(beat.queries), beat.text])
+        missing_films = Counter(f for b in beats for f in b.mentioned_missing_films)
+        for film, count in missing_films.most_common():
+            writer.writerow(["film_not_in_library", "", "", "", "", film, f"mentioned in {count} beat(s)"])
+    return path
