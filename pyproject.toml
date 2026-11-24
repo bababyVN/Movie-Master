@@ -3,10 +3,18 @@ name = "ai-movie-editor"
 version = "0.1.0"
 description = "Automatic rough-cut footage builder: SRT + source movies -> numbered, frame-exact MP4 clips"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "numpy>=2",
+    "opencv-python>=4.10",
+    "scenedetect>=0.6",
+    "scipy>=1.13",
+    "pillow>=10",
+]
+# torch must be installed from the CUDA index: pip install torch --index-url https://download.pytorch.org/whl/cu126
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6"]
+ai = ["transformers>=4.49", "sentencepiece", "protobuf"]
 
 [project.scripts]
 movie-editor = "movie_editor.cli:main"

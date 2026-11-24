@@ -9,3 +9,4 @@ dist/
 .env
 output/
 *.part.mp4
+models/
