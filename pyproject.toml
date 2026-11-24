@@ -1,0 +1,23 @@
+[project]
+name = "ai-movie-editor"
+version = "0.1.0"
+description = "Automatic rough-cut footage builder: SRT + source movies -> numbered, frame-exact MP4 clips"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[project.scripts]
+movie-editor = "movie_editor.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["movie_editor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["media: needs ffmpeg/ffprobe on PATH"]
