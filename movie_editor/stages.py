@@ -1,0 +1,268 @@
+"""Glue between the library (M2), local AI (M3a) and matching (M3b).
+
+Per-source stages (cached in the library, versioned):
+  shots       indexing.pipeline (shot boundaries + keyframe thumbnails)
+  embeddings  SigLIP image embeddings of every keyframe -> sources/<id>/embeddings.npy
+  faces       face detection + per-film clustering -> sources/<id>/faces.npy, faces table, clusters
+  text        burned-in subtitle detection per keyframe -> sources/<id>/text.json
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+import cv2
+import numpy as np
+
+from .library import Library
+from .match.assign import FootagePool, PoolShot
+
+EMBEDDINGS_STAGE = "embeddings"
+FACES_STAGE = "faces"
+TEXT_STAGE = "text"
+TEXT_VERSION = "subs-v1"
+
+
+def _read(path: Path) -> np.ndarray | None:
+    data = np.fromfile(str(path), dtype=np.uint8)
+    return cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
+
+
+def has_burned_subtitles(img: np.ndarray) -> bool:
+    """Bright text with a dark outline in the lower band of the frame (typical burned-in subtitles)."""
+    h, w = img.shape[:2]
+    band = cv2.cvtColor(img[int(0.70 * h):int(0.96 * h), int(0.08 * w):int(0.92 * w)], cv2.COLOR_BGR2GRAY)
+    bright = band > 200
+    dark = cv2.dilate((band < 50).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    edges = (bright & dark).astype(np.uint8)
+    if edges.sum() < 0.004 * edges.size:
+        return False
+    rows = edges.sum(axis=1)
+    cols = (edges.sum(axis=0) > 0).mean()
+    # Text forms one or two dense horizontal lines that span a good part of the width.
+    return bool(cols > 0.12 and rows.max() > 0.04 * band.shape[1])
+
+
+def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str], None] = print,
+                  embedder=None, analyzer=None) -> None:
+    for sid in source_ids:
+        src = lib.get_source(sid)
+        keyframes = lib.get_keyframes(sid)
+        if not keyframes:
+            continue
+        paths = [lib.abspath(k.thumb_path) for k in keyframes]
+        out_dir = lib.source_dir(sid)
+
+        if embedder is not None and lib.stage_version(sid, EMBEDDINGS_STAGE) != embedder.model_version:
+            from .ai.embedder import save_embeddings
+            progress(f"embeddings: {src.title} ({len(paths)} keyframes)")
+            embs = embedder.embed_images(paths)
+            save_embeddings(out_dir / "embeddings.npy", embs)
+            lib.set_keyframe_emb_rows({k.id: row for row, k in enumerate(keyframes)})
+            lib.mark_stage_done(sid, EMBEDDINGS_STAGE, embedder.model_version)
+
+        if lib.stage_version(sid, TEXT_STAGE) != TEXT_VERSION:
+            flagged = []
+            for k, p in zip(keyframes, paths):
+                img = _read(p)
+                if img is not None and has_burned_subtitles(img):
+                    flagged.append(k.id)
+            (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged}), encoding="utf-8")
+            lib.mark_stage_done(sid, TEXT_STAGE, TEXT_VERSION)
+            if len(flagged) > 0.2 * len(keyframes):
+                progress(f"warning: {src.title}: {len(flagged)}/{len(keyframes)} keyframes seem to have burned-in "
+                         "subtitles; a clean copy of this film would give better footage")
+
+        if analyzer is not None:
+            from .ai.faces import cluster_faces
+            version = f"{analyzer.model_version}/cluster-default"
+            if lib.stage_version(sid, FACES_STAGE) == version:
+                continue
+            progress(f"faces: {src.title}")
+            rows, vectors = [], []
+            for k, p in zip(keyframes, paths):
+                for det in analyzer.analyze(p):
+                    x, y, w, h = det.bbox
+                    rows.append({"keyframe_id": k.id, "x": x, "y": y, "w": w, "h": h, "score": det.score,
+                                 "emb_row": len(vectors)})
+                    vectors.append(det.embedding)
+            embs = np.array(vectors, dtype=np.float32).reshape(-1, 128)
+            labels = cluster_faces(embs) if len(embs) else np.zeros(0, dtype=np.int64)
+            for row, label in zip(rows, labels):
+                row["cluster"] = int(label) if label >= 0 else None
+            np.save(out_dir / "faces.npy", embs)
+            lib.replace_faces(sid, rows, FACES_STAGE, version)
+            label_to_db = {}
+            for face in lib.get_faces(sid):
+                if face.cluster_id is not None and face.emb_row is not None:
+                    label_to_db[int(labels[face.emb_row])] = face.cluster_id
+            (out_dir / "face_clusters.json").write_text(json.dumps({str(k): v for k, v in label_to_db.items()}),
+                                                         encoding="utf-8")
+
+
+# ---------------------------------------------------------------- person naming workflow
+def _film_label(src) -> str:
+    return f"{src.title} ({src.year})" if src.year else src.title
+
+
+def _safe(name: str) -> str:
+    return re.sub(r'[<>:"/\\|?*]+', "_", name)
+
+
+def _cluster_info(lib: Library, sid: int) -> tuple[np.ndarray, list, dict[int, int]]:
+    path = lib.source_dir(sid) / "face_clusters.json"
+    label_to_db = {int(k): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()} if path.exists() else {}
+    faces_path = lib.source_dir(sid) / "faces.npy"
+    embs = np.load(faces_path) if faces_path.exists() else np.zeros((0, 128), np.float32)
+    return embs, lib.get_faces(sid), label_to_db
+
+
+def person_names(lib: Library) -> dict[int, str]:
+    """cluster db id -> person name"""
+    rows = lib.conn.execute("SELECT fc.id, p.name FROM face_clusters fc JOIN persons p ON p.id = fc.person_id")
+    return {r[0]: r[1] for r in rows}
+
+
+def export_face_review(lib: Library, source_ids: list[int], review_dir: Path, min_size: int = 3) -> Path:
+    from .ai.faces import cluster_centroids, crop_face, make_cluster_sheet, suggest_matches
+
+    review_dir.mkdir(parents=True, exist_ok=True)
+    names = person_names(lib)
+    named_centroids: list[tuple[str, np.ndarray]] = []
+    per_source = []
+    for sid in source_ids:
+        embs, faces, label_to_db = _cluster_info(lib, sid)
+        db_to_label = {v: k for k, v in label_to_db.items()}
+        labels = np.full(len(embs), -1, dtype=np.int64)
+        for f in faces:
+            if f.emb_row is not None and f.cluster_id in db_to_label:
+                labels[f.emb_row] = db_to_label[f.cluster_id]
+        per_source.append((sid, embs, faces, labels, label_to_db))
+        ids, cents = cluster_centroids(embs, labels) if len(embs) else (np.zeros(0, int), np.zeros((0, 128)))
+        for label, cent in zip(ids, cents):
+            name = names.get(label_to_db.get(int(label), -1))
+            if name:
+                named_centroids.append((name, cent))
+
+    lines = ["# Write the person's name after '=' for clusters you recognise (same spelling as in your script).",
+             "# Leave empty to ignore. Several clusters may get the same name. Then run: movie-editor faces --apply <this file>",
+             ""]
+    for sid, embs, faces, labels, label_to_db in per_source:
+        src = lib.get_source(sid)
+        film = _film_label(src)
+        sheet = review_dir / f"{_safe(film)}.jpg"
+        keyframes = {k.id: k for k in lib.get_keyframes(sid)}
+        crops = []
+        for f in sorted(faces, key=lambda f: f.emb_row if f.emb_row is not None else -1):
+            if f.emb_row is None:
+                continue
+            crops.append(crop_face(lib.abspath(keyframes[f.keyframe_id].thumb_path),
+                                   (int(f.x), int(f.y), int(f.w), int(f.h))))
+        if len(crops) == len(embs) and len(embs):
+            make_cluster_sheet(crops, labels, sheet, embeddings=embs, show_outliers=2)
+        lines.append(f"[{film}]  source={sid}  sheet={sheet.name}")
+        ids, cents = cluster_centroids(embs, labels) if len(embs) else (np.zeros(0, int), np.zeros((0, 128)))
+        for label, cent in zip(ids, cents):
+            count = int((labels == label).sum())
+            if count < min_size:
+                continue
+            current = names.get(label_to_db.get(int(label), -1), "")
+            hint = ""
+            if not current and named_centroids:
+                sims = [(float(cent @ c), n) for n, c in named_centroids]
+                best = max(sims)
+                if best[0] >= 0.45 and suggest_matches(cent[None], np.array([c for n, c in named_centroids if n == best[1]])):
+                    hint = f"   # looks like: {best[1]} ({best[0]:.2f})"
+            lines.append(f"cluster {int(label)} ({count}) = {current}{hint}")
+        lines.append("")
+    path = review_dir / "persons.txt"
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return path
+
+
+def apply_person_names(lib: Library, path: Path) -> int:
+    current_sid = None
+    label_to_db: dict[int, int] = {}
+    changed = 0
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].strip()
+        header = re.match(r"\[.*\]\s+source=(\d+)", line)
+        if header:
+            current_sid = int(header.group(1))
+            _, _, label_to_db = _cluster_info(lib, current_sid)
+            continue
+        m = re.match(r"cluster\s+(\d+)\s*(?:\(\d+\))?\s*=\s*(.*)$", line)
+        if not m or current_sid is None:
+            continue
+        cluster_db = label_to_db.get(int(m.group(1)))
+        if cluster_db is None:
+            continue
+        name = m.group(2).strip()
+        lib.assign_cluster_person(cluster_db, lib.get_or_create_person(name) if name else None)
+        changed += bool(name)
+    return changed
+
+
+# ---------------------------------------------------------------- footage pool
+@dataclass
+class PoolExtras:
+    thumbs: dict[int, list[tuple[int, Path]]]  # shot_id -> [(t_ms, thumb path)]
+    subtitle_shots: set[int]
+
+
+def build_pool(lib: Library, source_ids: list[int]) -> tuple[FootagePool, PoolExtras]:
+    from .ai.embedder import load_embeddings
+
+    names = person_names(lib)
+    shots: list[PoolShot] = []
+    blocks: list[np.ndarray] = []
+    offset = 0
+    thumbs: dict[int, list[tuple[int, Path]]] = {}
+    subtitle_shots: set[int] = set()
+    for sid in source_ids:
+        src = lib.get_source(sid)
+        emb_path = lib.source_dir(sid) / "embeddings.npy"
+        if not emb_path.exists():
+            continue
+        embs = np.asarray(load_embeddings(emb_path), dtype=np.float32)
+        blocks.append(embs)
+        text_path = lib.source_dir(sid) / "text.json"
+        subtitle_kf = set(json.loads(text_path.read_text(encoding="utf-8"))["subtitle_keyframes"]) if text_path.exists() else set()
+        kf_by_shot: dict[int, list] = {}
+        for k in lib.get_keyframes(sid):
+            kf_by_shot.setdefault(k.shot_id, []).append(k)
+        persons_by_kf: dict[int, set[str]] = {}
+        faces_by_kf: set[int] = set()
+        for f in lib.get_faces(sid):
+            faces_by_kf.add(f.keyframe_id)
+            name = names.get(f.cluster_id) if f.cluster_id is not None else None
+            if name:
+                persons_by_kf.setdefault(f.keyframe_id, set()).add(name.lower())
+        for shot in lib.get_shots(sid):
+            kfs = [k for k in kf_by_shot.get(shot.id, []) if k.emb_row is not None]
+            persons = frozenset().union(*(persons_by_kf.get(k.id, set()) for k in kfs)) if kfs else frozenset()
+            flags = set(shot.flags)
+            if kfs and sum(k.id in subtitle_kf for k in kfs) * 2 >= len(kfs):
+                flags.add("subtitles")
+                subtitle_shots.add(shot.id)
+            shots.append(PoolShot(shot.id, sid, src.path, _film_label(src), shot.start_ms, shot.end_ms,
+                                  frozenset(flags), float(shot.quality), shot.scene_group, persons,
+                                  any(k.id in faces_by_kf for k in kfs),
+                                  [offset + k.emb_row for k in kfs], [k.t_ms for k in kfs]))
+            thumbs[shot.id] = [(k.t_ms, lib.abspath(k.thumb_path)) for k in kf_by_shot.get(shot.id, [])]
+        offset += len(embs)
+    matrix = np.vstack(blocks) if blocks else np.zeros((0, 1), np.float32)
+    return FootagePool(shots, matrix), PoolExtras(thumbs, subtitle_shots)
+
+
+def thumb_resolver(extras: PoolExtras, fps) -> Callable:
+    def resolve(clip) -> Path | None:
+        options = extras.thumbs.get(clip.shot_id or -1)
+        if not options or clip.source_start_ms is None:
+            return None
+        mid = clip.source_start_ms + int(clip.frames * 1000 / fps / 2)
+        return min(options, key=lambda o: abs(o[0] - mid))[1]
+    return resolve

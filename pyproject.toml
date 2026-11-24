@@ -28,4 +28,4 @@ include = ["movie_editor*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["media: needs ffmpeg/ffprobe on PATH"]
+markers = ["media: needs ffmpeg/ffprobe on PATH", "ai: needs local AI models"]

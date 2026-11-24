@@ -1,8 +1,11 @@
 """Command line entry point.
 
-  movie-editor plan   --srt script.srt --out OUT [--sources FILE_OR_DIR ...]
-  movie-editor render --out OUT
-  movie-editor run    --srt script.srt --sources FILE_OR_DIR ... --out OUT
+  movie-editor run    --srt script.srt --movies FOLDER_OR_FILES --out OUT [--llm manual|none|openrouter|ollama|openai]
+  movie-editor index  --movies ...                      analyse films once (cached in the library)
+  movie-editor faces  --movies ...                      write face cluster sheets + persons.txt to name people
+  movie-editor faces  --apply persons.txt               save the names
+  movie-editor search "woman singing on a stage" --movies ...
+  movie-editor plan / render                            timeline only / render an existing timeline.json
 """
 from __future__ import annotations
 
@@ -11,10 +14,13 @@ import json
 import os
 import sys
 import time
+
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
 from collections import Counter
 from pathlib import Path
 
-from .allocation import spread_allocate
 from .media import MediaToolError, collect_sources, probe_audio_seconds, probe_source
 from .render import RenderSettings, concat_master, render_timeline
 from .segmentation import SegmentationConfig
@@ -22,17 +28,35 @@ from .srt import load_srt
 from .timebase import fps_to_str, ms_to_frame, parse_fps, seconds_to_frame
 from .timeline import Timeline, atomic_write_text, build_timeline
 
+REPO_DIR = Path(__file__).resolve().parents[1]
+EXIT_NEEDS_USER = 3
+
+
+def default_library() -> Path:
+    return Path(os.environ.get("AME_LIBRARY") or REPO_DIR.parent / "AME_library")
+
 
 def _parse_resolution(text: str) -> tuple[int, int]:
     w, h = text.lower().split("x")
     return int(w), int(h)
 
 
-def _add_common(p: argparse.ArgumentParser) -> None:
+# ------------------------------------------------------------------ argument groups
+def _add_out(p):
     p.add_argument("--out", required=True, type=Path, help="output project folder")
 
 
-def _add_plan_args(p: argparse.ArgumentParser) -> None:
+def _add_library(p):
+    p.add_argument("--library", type=Path, default=default_library(), help="analysed film library (shared by projects)")
+    p.add_argument("--index-workers", type=int, default=2)
+
+
+def _add_movies(p, required=True):
+    p.add_argument("--movies", "--sources", dest="movies", nargs="+", required=required, default=[],
+                   help="movie files or folders (name files like 'Gilda (1946).mkv')")
+
+
+def _add_plan_args(p):
     p.add_argument("--srt", required=True, type=Path)
     p.add_argument("--voice", type=Path, help="optional voice file; defines exact total length")
     p.add_argument("--tail-ms", type=int, default=0, help="extra footage after the last subtitle (no voice)")
@@ -40,17 +64,25 @@ def _add_plan_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--resolution", default="1920x1080")
     p.add_argument("--min-sec", type=float, default=3.0)
     p.add_argument("--max-sec", type=float, default=5.0)
-    p.add_argument("--sources", nargs="*", default=[], help="movie files or folders")
 
 
-def _add_render_args(p: argparse.ArgumentParser) -> None:
+def _add_render_args(p):
     p.add_argument("--workers", type=int, default=max(2, (os.cpu_count() or 8) // 4))
     p.add_argument("--crf", type=int, default=18)
     p.add_argument("--preset", default="medium")
     p.add_argument("--no-master", action="store_true")
 
 
-def cmd_plan(args: argparse.Namespace) -> Timeline:
+def _add_llm_args(p):
+    p.add_argument("--llm", default="manual", choices=["manual", "none", "openrouter", "ollama", "openai"],
+                   help="who reads the script: manual = you paste prompts into any chat AI (free)")
+    p.add_argument("--llm-model", default=None, help="e.g. anthropic/claude-sonnet-4.5, google/gemini-2.5-flash, qwen3:8b")
+    p.add_argument("--llm-budget", type=float, default=1.0, help="max USD spent on LLM calls per run")
+    p.add_argument("--replan", action="store_true", help="ignore an existing visual_plan.json")
+
+
+# ------------------------------------------------------------------ helpers
+def build_plan_timeline(args) -> Timeline:
     fps = parse_fps(args.fps)
     width, height = _parse_resolution(args.resolution)
     doc = load_srt(args.srt)
@@ -58,7 +90,6 @@ def cmd_plan(args: argparse.Namespace) -> Timeline:
         raise SystemExit(f"no valid subtitles in {args.srt}")
     counts = Counter(i.kind for i in doc.issues)
     print(f"srt: {len(doc.cues)} cues, end {doc.end_ms / 1000:.3f}s, issues {dict(counts) or 'none'}")
-
     if args.voice:
         seconds, exact = probe_audio_seconds(args.voice)
         total_frames = seconds_to_frame(seconds, fps)
@@ -67,43 +98,177 @@ def cmd_plan(args: argparse.Namespace) -> Timeline:
             print("warning: voice is shorter than the last subtitle")
     else:
         total_frames = ms_to_frame(doc.end_ms + args.tail_ms, fps)
-
     mid = int(round((args.min_sec + args.max_sec) / 2 * 1000))
     config = SegmentationConfig(min_ms=int(args.min_sec * 1000), max_ms=int(args.max_sec * 1000),
                                 pref_low_ms=mid - 500, pref_high_ms=mid + 500)
-    t0 = time.perf_counter()
     timeline = build_timeline(doc, fps, total_frames, width, height, config, str(args.srt))
     lengths = [c.frames for c in timeline.clips]
-    print(f"plan: {len(lengths)} clips, {total_frames} frames @ {fps_to_str(fps)}, "
-          f"min {min(lengths) / fps:.3f}s max {max(lengths) / fps:.3f}s avg {sum(lengths) / len(lengths) / fps:.3f}s "
-          f"({time.perf_counter() - t0:.1f}s)")
+    print(f"timeline: {len(lengths)} clips, {total_frames} frames @ {fps_to_str(fps)}, "
+          f"{min(lengths) / fps:.2f}-{max(lengths) / fps:.2f}s (avg {sum(lengths) / len(lengths) / fps:.2f}s)")
     for w in timeline.warnings:
         print(f"warning: {w}")
-
-    if args.sources:
-        infos = []
-        for path in collect_sources(args.sources):
-            try:
-                infos.append(probe_source(path))
-            except MediaToolError as exc:
-                print(f"skip source: {exc}")
-        for w in spread_allocate(timeline, infos):
-            timeline.warnings.append(w)
-        assigned = sum(1 for c in timeline.clips if c.status == "assigned")
-        print(f"allocate: {assigned} assigned, {len(timeline.clips) - assigned} placeholders from {len(infos)} sources")
-    else:
-        spread_allocate(timeline, [])
-
     args.out.mkdir(parents=True, exist_ok=True)
-    timeline.save(args.out)
     atomic_write_text(args.out / "srt_report.json", json.dumps(
         [{"kind": i.kind, "cue": i.cue_index, "message": i.message} for i in doc.issues], indent=1))
-    print(f"saved {args.out / 'timeline.json'}")
+    timeline._doc = doc  # type: ignore[attr-defined]
     return timeline
 
 
-def cmd_render(args: argparse.Namespace, timeline: Timeline | None = None) -> int:
+def prepare_library(args, with_faces: bool = True) -> tuple[object, list[int]]:
+    from .indexing.pipeline import index_sources
+    from .library import Library
+    from .stages import run_ai_stages
+
+    movies = collect_sources(args.movies)
+    if not movies:
+        raise SystemExit("no movie files found")
+    t0 = time.perf_counter()
+    results = index_sources(movies, args.library, workers=args.index_workers,
+                            progress=lambda m: print(f"index: {m}"))
+    ids = [r.source_id for r in results if r.status != "failed" and r.source_id is not None]
+    for r in results:
+        if r.status == "failed":
+            print(f"index: FAILED {r.path}: {r.error}")
+    lib = Library.open(args.library)
+    embedder = analyzer = None
+    from .ai.embedder import SiglipEmbedder
+    from .ai.models import ensure_hf_home
+    ensure_hf_home()
+    embedder = SiglipEmbedder()
+    if with_faces:
+        from .ai.faces import FaceAnalyzer
+        analyzer = FaceAnalyzer()
+    run_ai_stages(lib, ids, progress=lambda m: print(f"analyse: {m}"), embedder=embedder, analyzer=analyzer)
+    print(f"library: {len(ids)} films ready ({time.perf_counter() - t0:.0f}s)")
+    lib._embedder = embedder  # type: ignore[attr-defined]  reused for text queries
+    return lib, ids
+
+
+def make_llm_client(args, cache_dir: Path):
+    if args.llm in ("manual", "none"):
+        return None
+    from .script.llm_client import ChatClient, load_dotenv
+    load_dotenv(REPO_DIR / ".env")
+    defaults = {"openrouter": "google/gemini-2.5-flash", "openai": "gpt-4.1-mini", "ollama": "qwen3:8b"}
+    return ChatClient(args.llm, args.llm_model or defaults[args.llm], cache_dir, max_cost_usd=args.llm_budget)
+
+
+# ------------------------------------------------------------------ commands
+def cmd_run(args) -> int:
+    from .chapters import detect_chapters
+    from .match.assign import Assigner
+    from .report.html_report import write_missing, write_report
+    from .script.visual_plan import FilmInfo, build_visual_plan, load_plan, save_plan
+    from .stages import build_pool, thumb_resolver
+
+    timeline = build_plan_timeline(args)
+    doc = timeline._doc  # type: ignore[attr-defined]
+    lib, ids = prepare_library(args)
+
+    films, known = [], set()
+    from .stages import person_names, _film_label
+    names = person_names(lib)
+    for sid in ids:
+        src = lib.get_source(sid)
+        people = sorted({names[f.cluster_id] for f in lib.get_faces(sid) if f.cluster_id in names})
+        known.update(people)
+        films.append(FilmInfo(src.title, src.year, people))
+
+    plan_path = args.out / "visual_plan.json"
+    if plan_path.exists() and not args.replan:
+        beats = load_plan(plan_path)
+        print(f"plan: reusing {plan_path.name} ({len(beats)} beats; use --replan to rebuild)")
+    else:
+        client = make_llm_client(args, args.out / "llm" / "cache")
+        result = build_visual_plan(doc.valid_cues, detect_chapters(doc.valid_cues), films, args.llm,
+                                   args.out / "llm", client, sorted(known))
+        if result.pending_prompts:
+            print("\nACTION NEEDED: the script must be read by an AI chat (free).")
+            print(f"For each file below: open it, copy everything into ChatGPT / Claude / Gemini, and paste the JSON")
+            print("answer into the matching answer_*.json file in the same folder. Then run the same command again.")
+            for p in result.pending_prompts:
+                print(f"  {p}")
+            return EXIT_NEEDS_USER
+        beats = result.beats
+        for w in result.warnings:
+            print(f"plan warning: {w}")
+        save_plan(beats, plan_path)
+        if client:
+            u = client.usage
+            print(f"llm: {u.calls} calls ({u.cached} cached), {u.prompt_tokens}+{u.completion_tokens} tokens, ${u.cost_usd:.4f}")
+        print(f"plan: {len(beats)} beats saved to {plan_path.name} (edit it and re-run to adjust)")
+
+    pool, extras = build_pool(lib, ids)
+    print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
+          f"{len(pool.labeled_persons)} named people")
+    t0 = time.perf_counter()
+    stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts).run()  # type: ignore[attr-defined]
+    print(f"match: {stats.assigned} assigned, {stats.low_confidence} low confidence, {stats.placeholders} missing "
+          f"({time.perf_counter() - t0:.1f}s)")
+    for chapter, c in stats.per_chapter.items():
+        if c["missing"] or c["low"] > c["clips"] // 3:
+            print(f"  {chapter}: {c['clips']} clips, {c['missing']} missing, {c['low']} low confidence")
+    timeline.save(args.out)
+    write_report(timeline, beats, args.out, thumb_resolver(extras, timeline.fps))
+    write_missing(timeline, beats, args.out)
+    print(f"report: {args.out / 'report.html'}")
+    if args.no_render:
+        return 0
+    return cmd_render(args, timeline)
+
+
+def cmd_index(args) -> int:
+    prepare_library(args, with_faces=not args.no_faces)
+    return 0
+
+
+def cmd_faces(args) -> int:
+    from .library import Library
+    from .stages import apply_person_names, export_face_review
+    if args.apply:
+        with Library.open(args.library) as lib:
+            n = apply_person_names(lib, args.apply)
+        print(f"faces: saved {n} cluster names")
+        return 0
+    if not args.movies:
+        raise SystemExit("--movies is required (or --apply persons.txt)")
+    lib, ids = prepare_library(args)
+    path = export_face_review(lib, ids, args.library / "faces_review")
+    print(f"faces: open the pictures in {path.parent} and fill in {path}")
+    print(f"then run: movie-editor faces --apply \"{path}\"")
+    return 0
+
+
+def cmd_search(args) -> int:
+    import numpy as np
+    from .stages import build_pool
+    lib, ids = prepare_library(args, with_faces=False)
+    pool, extras = build_pool(lib, ids)
+    q = lib._embedder.embed_texts([args.query])[0]  # type: ignore[attr-defined]
+    sims = pool.embeddings @ q
+    best: dict[int, float] = {}
+    for i, shot in enumerate(pool.shots):
+        if shot.kf_rows and not ({"black", "credits"} & shot.flags):
+            best[i] = float(sims[shot.kf_rows].max())
+    for i in sorted(best, key=best.get, reverse=True)[:args.top]:
+        s = pool.shots[i]
+        print(f"{best[i]:.3f}  {s.film_label}  {s.start_ms / 1000:8.1f}s - {s.end_ms / 1000:8.1f}s  "
+              f"{','.join(sorted(s.flags)) or ''}  {extras.thumbs[s.shot_id][0][1] if extras.thumbs.get(s.shot_id) else ''}")
+    return 0
+
+
+def cmd_plan(args) -> int:
+    timeline = build_plan_timeline(args)
+    timeline.save(args.out)
+    print(f"saved {args.out / 'timeline.json'}")
+    return 0
+
+
+def cmd_render(args, timeline: Timeline | None = None) -> int:
     timeline = timeline or Timeline.load(args.out)
+    if all(c.status == "unassigned" for c in timeline.clips):
+        for c in timeline.clips:
+            c.status = "placeholder"
     settings = RenderSettings(timeline.fps, timeline.width, timeline.height, args.crf, args.preset)
     report = render_timeline(timeline, args.out, settings, workers=args.workers)
     timeline.save(args.out)
@@ -125,24 +290,35 @@ def cmd_render(args: argparse.Namespace, timeline: Timeline | None = None) -> in
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="movie-editor")
     sub = parser.add_subparsers(dest="command", required=True)
-    p_plan = sub.add_parser("plan", help="SRT -> timeline.json (no render)")
-    _add_common(p_plan)
-    _add_plan_args(p_plan)
-    p_render = sub.add_parser("render", help="render clips from timeline.json")
-    _add_common(p_render)
-    _add_render_args(p_render)
-    p_run = sub.add_parser("run", help="plan + render")
-    _add_common(p_run)
-    _add_plan_args(p_run)
-    _add_render_args(p_run)
+
+    p = sub.add_parser("run", help="SRT + movies -> numbered clips (full pipeline)")
+    _add_out(p); _add_plan_args(p); _add_movies(p); _add_library(p); _add_render_args(p); _add_llm_args(p)
+    p.add_argument("--no-render", action="store_true", help="stop after matching (review report.html first)")
+
+    p = sub.add_parser("index", help="analyse films into the library")
+    _add_movies(p); _add_library(p)
+    p.add_argument("--no-faces", action="store_true")
+
+    p = sub.add_parser("faces", help="name the people found in the films")
+    _add_movies(p, required=False); _add_library(p)
+    p.add_argument("--apply", type=Path, help="persons.txt filled in by you")
+
+    p = sub.add_parser("search", help="find shots by an English description")
+    p.add_argument("query")
+    _add_movies(p); _add_library(p)
+    p.add_argument("--top", type=int, default=15)
+
+    p = sub.add_parser("plan", help="SRT -> timeline.json only")
+    _add_out(p); _add_plan_args(p)
+
+    p = sub.add_parser("render", help="render clips from timeline.json")
+    _add_out(p); _add_render_args(p)
+
     args = parser.parse_args(argv)
+    handlers = {"run": cmd_run, "index": cmd_index, "faces": cmd_faces, "search": cmd_search,
+                "plan": cmd_plan, "render": cmd_render}
     try:
-        if args.command == "plan":
-            cmd_plan(args)
-            return 0
-        if args.command == "render":
-            return cmd_render(args)
-        return cmd_render(args, cmd_plan(args))
+        return handlers[args.command](args)
     except MediaToolError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

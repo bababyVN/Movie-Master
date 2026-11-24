@@ -63,12 +63,13 @@ class MatchConfig:
     margin_ms: int = 160
     excluded_flags: frozenset[str] = frozenset({"black", "credits", "blurry"})
     span_penalty: float = 0.08
-    dup_threshold: float = 0.95
+    dup_threshold: float = 0.97  # measured on a real film: >=0.97 are near-identical frames only
     neighbour_window: int = 3
     same_part_gap_ms: int = 120_000
     max_diversity_penalty: float = 0.12
     wrong_person_penalty: float = 0.5
     other_film_penalty: float = 0.5
+    subtitle_penalty: float = 0.3
     low_confidence: float = 0.35
     alternatives: int = 5
 
@@ -178,6 +179,9 @@ class Assigner:
         parts.append((cfg.w_quality, np.array([s.quality for s in shots], dtype=np.float32)))
         total_w = sum(w for w, _ in parts)
         score = sum(w * v for w, v in parts) / total_w
+        if cfg.subtitle_penalty:
+            subtitled = np.array(["subtitles" in s.flags for s in shots])
+            score = np.where(subtitled, score - cfg.subtitle_penalty, score)
         preferred = np.ones(n, dtype=bool)
         if wanted and wanted & self.pool.labeled_persons:
             # Right person first: other people are only a fallback once the confirmed shots run out.
@@ -432,7 +436,7 @@ class Assigner:
         duration = self._clip_duration_ms(clip)
         out = []
         for base, shot_index in self.candidates.get(pos, []):
-            if shot_index in self.used_shots:
+            if shot_index in self.used_shots or self._is_duplicate(shot_index):
                 continue
             window = self._window(shot_index, duration, int(self.best_time[pos][shot_index]))
             if window is None or not self._free(window):
