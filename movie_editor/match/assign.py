@@ -37,6 +37,7 @@ class PoolShot:
     has_face: bool = False
     kf_rows: list[int] = field(default_factory=list)
     kf_times: list[int] = field(default_factory=list)
+    phashes: list[int] = field(default_factory=list)  # perceptual hashes of the keyframes
 
 
 @dataclass
@@ -64,6 +65,7 @@ class MatchConfig:
     excluded_flags: frozenset[str] = frozenset({"black", "credits", "blurry"})
     span_penalty: float = 0.08
     dup_threshold: float = 0.97  # measured on a real film: >=0.97 are near-identical frames only
+    phash_max_distance: int = 8  # same still/frame with different captions: 0-2 bits; random pairs: >10
     neighbour_window: int = 3
     same_part_gap_ms: int = 120_000
     max_diversity_penalty: float = 0.12
@@ -138,6 +140,7 @@ class Assigner:
         self.usable = np.array([not (s.flags & config.excluded_flags) and bool(s.kf_rows) for s in pool.shots], dtype=bool)
         self.used_shots: set[int] = set()
         self.used_vectors: list[np.ndarray] = []
+        self.used_hashes: list[int] = []
         self.assignment: dict[int, tuple[Window, float]] = {}  # clip position -> (window, base score)
         self.candidates: dict[int, list[tuple[float, int]]] = {}
         self.best_time: dict[int, np.ndarray] = {}
@@ -222,6 +225,11 @@ class Assigner:
         if not self.used_vectors:
             return False
         shot = self.pool.shots[shot_index]
+        if shot.phashes and self.used_hashes:
+            h = shot.phashes[len(shot.phashes) // 2]
+            limit = self.cfg.phash_max_distance
+            if any((h ^ u).bit_count() <= limit for u in self.used_hashes):
+                return True
         vec = self.pool.embeddings[shot.kf_rows[len(shot.kf_rows) // 2]]
         return bool((np.stack(self.used_vectors) @ vec).max() >= self.cfg.dup_threshold)
 
@@ -247,11 +255,14 @@ class Assigner:
         self.used_shots.update(window.consumed)
         shot = self.pool.shots[window.shot_index]
         self.used_vectors.append(self.pool.embeddings[shot.kf_rows[len(shot.kf_rows) // 2]])
+        self.used_hashes.extend(shot.phashes)
 
     def _release(self, pos: int) -> None:
         window, _ = self.assignment.pop(pos)
         self.used_shots.difference_update(window.consumed)
         shot = self.pool.shots[window.shot_index]
+        for h in shot.phashes:
+            self.used_hashes.remove(h)
         vec = self.pool.embeddings[shot.kf_rows[len(shot.kf_rows) // 2]]
         for k, v in enumerate(self.used_vectors):
             if v is vec or np.array_equal(v, vec):

@@ -23,7 +23,16 @@ from .match.assign import FootagePool, PoolShot
 EMBEDDINGS_STAGE = "embeddings"
 FACES_STAGE = "faces"
 TEXT_STAGE = "text"
-TEXT_VERSION = "subs-v1"
+TEXT_VERSION = "subs-v1+phash-v1"
+
+
+def perceptual_hash(img: np.ndarray) -> int:
+    """63-bit DCT hash; robust to small overlays/captions, unlike semantic embeddings."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    small = cv2.resize(gray, (32, 32), interpolation=cv2.INTER_AREA).astype(np.float32)
+    coeffs = cv2.dct(small)[:8, :8].flatten()[1:]
+    bits = coeffs > np.median(coeffs)
+    return int("".join("1" if b else "0" for b in bits), 2)
 
 
 def _read(path: Path) -> np.ndarray | None:
@@ -65,12 +74,16 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
             lib.mark_stage_done(sid, EMBEDDINGS_STAGE, embedder.model_version)
 
         if lib.stage_version(sid, TEXT_STAGE) != TEXT_VERSION:
-            flagged = []
+            flagged, hashes = [], {}
             for k, p in zip(keyframes, paths):
                 img = _read(p)
-                if img is not None and has_burned_subtitles(img):
+                if img is None:
+                    continue
+                hashes[str(k.id)] = perceptual_hash(img)
+                if has_burned_subtitles(img):
                     flagged.append(k.id)
-            (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged}), encoding="utf-8")
+            (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged, "phash": hashes}),
+                                               encoding="utf-8")
             lib.mark_stage_done(sid, TEXT_STAGE, TEXT_VERSION)
             if len(flagged) > 0.2 * len(keyframes):
                 progress(f"warning: {src.title}: {len(flagged)}/{len(keyframes)} keyframes seem to have burned-in "
@@ -153,7 +166,7 @@ def export_face_review(lib: Library, source_ids: list[int], review_dir: Path, mi
     for sid, embs, faces, labels, label_to_db in per_source:
         src = lib.get_source(sid)
         film = _film_label(src)
-        sheet = review_dir / f"{_safe(film)}.jpg"
+        sheet = review_dir / f"{_safe(film)} [{sid}].jpg"
         keyframes = {k.id: k for k in lib.get_keyframes(sid)}
         crops = []
         for f in sorted(faces, key=lambda f: f.emb_row if f.emb_row is not None else -1):
@@ -230,7 +243,9 @@ def build_pool(lib: Library, source_ids: list[int]) -> tuple[FootagePool, PoolEx
         embs = np.asarray(load_embeddings(emb_path), dtype=np.float32)
         blocks.append(embs)
         text_path = lib.source_dir(sid) / "text.json"
-        subtitle_kf = set(json.loads(text_path.read_text(encoding="utf-8"))["subtitle_keyframes"]) if text_path.exists() else set()
+        text_info = json.loads(text_path.read_text(encoding="utf-8")) if text_path.exists() else {}
+        subtitle_kf = set(text_info.get("subtitle_keyframes", []))
+        phashes = {int(k): v for k, v in text_info.get("phash", {}).items()}
         kf_by_shot: dict[int, list] = {}
         for k in lib.get_keyframes(sid):
             kf_by_shot.setdefault(k.shot_id, []).append(k)
@@ -251,7 +266,8 @@ def build_pool(lib: Library, source_ids: list[int]) -> tuple[FootagePool, PoolEx
             shots.append(PoolShot(shot.id, sid, src.path, _film_label(src), shot.start_ms, shot.end_ms,
                                   frozenset(flags), float(shot.quality), shot.scene_group, persons,
                                   any(k.id in faces_by_kf for k in kfs),
-                                  [offset + k.emb_row for k in kfs], [k.t_ms for k in kfs]))
+                                  [offset + k.emb_row for k in kfs], [k.t_ms for k in kfs],
+                                  [phashes[k.id] for k in kfs if k.id in phashes]))
             thumbs[shot.id] = [(k.t_ms, lib.abspath(k.thumb_path)) for k in kf_by_shot.get(shot.id, [])]
         offset += len(embs)
     matrix = np.vstack(blocks) if blocks else np.zeros((0, 1), np.float32)

@@ -179,6 +179,17 @@ def test_short_shots_span_cuts_without_overlap():
     assert_no_overlap(tl)
 
 
+def test_same_image_with_different_captions_used_once():
+    # 10 shots of the same still photo (identical perceptual hash, different captions -> embeddings differ)
+    pool = make_pool([(1, "stage", [], [], 7000, i) for i in range(60)])
+    for i, shot in enumerate(pool.shots):
+        shot.phashes = [0x5A5A5A5A5A5A5A5A ^ (1 if i < 10 else (i * 0x9E3779B97F4A7C15) & ((1 << 63) - 1))] * 3
+    tl = timeline(1.5)
+    Assigner(tl, beats_for(tl, lambda f: ("stage", [], [])), pool, embed_texts).run()
+    used_copies = sum(1 for c in tl.clips if c.shot_id < 10)
+    assert used_copies <= 1
+
+
 def test_alternatives_are_unused_shots():
     pool = make_pool([(1, "stage", [], [], 7000, i) for i in range(100)])
     tl = timeline(1.0)
