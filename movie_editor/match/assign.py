@@ -38,6 +38,7 @@ class PoolShot:
     kf_rows: list[int] = field(default_factory=list)
     kf_times: list[int] = field(default_factory=list)
     phashes: list[int] = field(default_factory=list)  # perceptual hashes of the keyframes
+    folder: str | None = None  # sub-folder of the movies root ("07 - Bette Davis"); "_..." = shared
 
 
 @dataclass
@@ -69,8 +70,10 @@ class MatchConfig:
     neighbour_window: int = 3
     same_part_gap_ms: int = 120_000
     max_diversity_penalty: float = 0.12
+    folder_rotation_penalty: float = 0.4  # beats naming several stars: same folder as a neighbour
     wrong_person_penalty: float = 0.5
     other_film_penalty: float = 0.5
+    other_folder_penalty: float = 0.6
     subtitle_penalty: float = 0.3
     low_confidence: float = 0.35
     alternatives: int = 5
@@ -186,14 +189,32 @@ class Assigner:
             subtitled = np.array(["subtitles" in s.flags for s in shots])
             score = np.where(subtitled, score - cfg.subtitle_penalty, score)
         preferred = np.ones(n, dtype=bool)
+        in_folder = np.zeros(n, dtype=bool)
+        shared_fallback = np.zeros(n, dtype=bool)
+        if beat and beat.folders:
+            # Chapter lock: the chapter's own folder first, then shared folders ("_..."), other folders last.
+            allowed = set(beat.folders)
+            in_folder = np.array([s.folder in allowed for s in shots], dtype=bool)
+            if not (in_folder & self.usable).any():
+                in_folder[:] = False
+            else:
+                shared_fallback = ~in_folder & np.array([bool(s.folder) and s.folder.startswith("_") for s in shots])
+                score = np.where(in_folder | shared_fallback, score, score - cfg.other_folder_penalty)
+                preferred &= in_folder
         if wanted and wanted & self.pool.labeled_persons:
             # Right person first: other people are only a fallback once the confirmed shots run out.
             score = np.where(person > 0, score, score - cfg.wrong_person_penalty)
-            preferred &= person > 0
+            if (preferred & (person > 0) & self.usable).any():
+                preferred &= person > 0
         if film is not None and film.any():
             score = np.where(film > 0, score, score - cfg.other_film_penalty)
-            preferred &= film > 0
-        return np.where(self.usable, np.maximum(score, 0.001), -1.0), preferred
+            if (preferred & (film > 0) & self.usable).any():
+                preferred &= film > 0
+        # Tier: 3 = right folder+person+film, 2 = rest of the chapter's folder, 1 = shared folders, 0 = anything else.
+        tier = np.select([preferred, in_folder, shared_fallback], [3, 2, 1], 0).astype(np.int8)
+        # Keep penalised scores positive but still ordered (a flat floor would make fallbacks random).
+        score = np.where(score > 0.01, score, 0.01 * np.exp(np.minimum(score - 0.01, 0.0) * 4.0))
+        return np.where(self.usable, score, -1.0), tier
 
     def _clip_duration_ms(self, clip: TimelineClip) -> int:
         return round_half_up(Fraction(clip.frames) * 1000 / self.fps)
@@ -235,20 +256,25 @@ class Assigner:
 
     def _neighbour_penalty(self, pos: int, window: Window) -> float:
         shot = self.pool.shots[window.shot_index]
-        penalty = 0.0
+        beat = self.clip_beat.get(pos)
+        rotate_folders = bool(beat and len(beat.folders) > 1)  # a recap naming several stars: alternate them
+        penalty = rotation = 0.0
         for other in range(pos - self.cfg.neighbour_window, pos + self.cfg.neighbour_window + 1):
             if other == pos or other not in self.assignment:
                 continue
             o_shot = self.pool.shots[self.assignment[other][0].shot_index]
+            factor = 1.0 if abs(other - pos) == 1 else 0.5
+            if rotate_folders and shot.folder and o_shot.folder == shot.folder:
+                rotation += self.cfg.folder_rotation_penalty * factor
             if o_shot.source_id != shot.source_id:
                 continue
-            factor = 1.0 if abs(other - pos) == 1 else 0.5
             if o_shot.scene_group == shot.scene_group:
                 penalty += 0.12 * factor
             elif abs(o_shot.start_ms - shot.start_ms) < self.cfg.same_part_gap_ms:
                 penalty += 0.05 * factor
         # Diversity must never outweigh the right person/film (those terms are worth >= 0.15).
-        return min(penalty, self.cfg.max_diversity_penalty)
+        # Rotation between the stars of a recap is not capped: every option there is a right person.
+        return min(penalty, self.cfg.max_diversity_penalty) + rotation
 
     def _take(self, pos: int, window: Window, score: float) -> None:
         self.assignment[pos] = (window, score)
@@ -275,7 +301,7 @@ class Assigner:
         best, best_key = None, None
         preferred = self.preferred[pos]
         for base, shot_index in self.candidates.get(pos, []):
-            tier = bool(preferred[shot_index])
+            tier = int(preferred[shot_index])
             if best_key is not None and (tier < best_key[0] or (tier == best_key[0] and base <= best_key[1])):
                 break  # sorted by (tier, base); penalties only lower the score
             if shot_index in self.used_shots or self._is_duplicate(shot_index):
@@ -291,8 +317,8 @@ class Assigner:
     def _total(self, pos: int, window: Window, base: float) -> float:
         return base - self._neighbour_penalty(pos, window) - (self.cfg.span_penalty if window.spans_cut else 0.0)
 
-    def _key(self, pos: int, window: Window, base: float) -> tuple[bool, float]:
-        return bool(self.preferred[pos][window.shot_index]), self._total(pos, window, base)
+    def _key(self, pos: int, window: Window, base: float) -> tuple[int, float]:
+        return int(self.preferred[pos][window.shot_index]), self._total(pos, window, base)
 
     def _global_matching(self, positions: list[int]) -> dict[int, tuple[int, float]]:
         """Min-cost bipartite matching clips x shots (one shot per clip, one clip per shot).
@@ -319,12 +345,12 @@ class Assigner:
                     shot_of_column.append(shot_index)
                 rows.append(r)
                 cols.append(column_of[shot_index])
-                costs.append(2.0 - base)
+                costs.append(2.0 * (3 - int(self.preferred[pos][shot_index])) + 2.0 - base)
         n_real = len(shot_of_column)
         for r in range(len(positions)):
             rows.append(r)
             cols.append(n_real + r)
-            costs.append(2.0)
+            costs.append(9.0)  # above any real option: an empty clip is the last resort
         if not positions:
             return {}
         graph = csr_matrix((costs, (rows, cols)), shape=(len(positions), n_real + len(positions)))
@@ -370,8 +396,14 @@ class Assigner:
             if k <= 0:
                 self.candidates[pos] = []
                 continue
-            top = np.argpartition(-scores, k - 1)[:k]
-            top = top[np.lexsort((-scores[top], ~preferred[top]))]
+            picks = []
+            for tier in np.unique(preferred):  # top-k per tier, so a fallback tier always has candidates
+                idx = np.flatnonzero((preferred == tier) & (scores >= 0))
+                if idx.size:
+                    kk = min(k, idx.size)
+                    picks.append(idx[np.argpartition(-scores[idx], kk - 1)[:kk]])
+            top = np.concatenate(picks) if picks else np.zeros(0, dtype=np.int64)
+            top = top[np.lexsort((-scores[top], -preferred[top].astype(np.int16)))]
             self.candidates[pos] = [(float(scores[i]), int(i)) for i in top if scores[i] >= 0]
 
         def scarcity(pos: int) -> tuple[int, float]:

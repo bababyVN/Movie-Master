@@ -47,6 +47,7 @@ class Beat:
     shot: str = "any"
     archival: bool = False
     mentioned_missing_films: list[str] = field(default_factory=list)
+    folders: list[str] = field(default_factory=list)  # footage folders locked to this beat (set at run time)
 
 
 @dataclass
@@ -60,7 +61,7 @@ SYSTEM_PROMPT = """You are an experienced documentary editor. The narration belo
 
 Rules:
 1. Group consecutive cues into beats of roughly 6-20 seconds that share one visual idea. Every cue belongs to exactly one beat, in order, no gaps, no overlaps. Use the cue numbers.
-2. "persons": the real people who should be visible on screen (full names as written in the narration). Use [] if nobody specific fits.
+2. "persons": the real people who should be visible on screen (full names as written in the narration). Use [] if nobody specific fits. In an opening or closing summary that recalls several people, list all of them.
 3. "films": titles copied exactly from AVAILABLE FILMS that fit best. Prefer films named in the narration. [] if none is specific.
 4. "mentioned_films": films named in the narration (title + year if known), even if not available.
 5. "queries": 2-4 short English descriptions of a single film frame that could be shown, using only visible things: people, action, setting, clothing, expression, shot size. Never use names or abstract ideas. For abstract narration (contracts, lawsuits, studio politics) describe a fitting visual with the person, e.g. "woman with a serious determined expression, close-up".

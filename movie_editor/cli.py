@@ -165,11 +165,14 @@ def cmd_run(args) -> int:
     doc = timeline._doc  # type: ignore[attr-defined]
     lib, ids = prepare_library(args)
 
+    from .folders import apply_folder_locks, parse_folder, source_folder
     films, known = [], set()
     from .stages import person_names, _film_label
     names = person_names(lib)
+    folder_of: dict[int, str | None] = {}
     for sid in ids:
         src = lib.get_source(sid)
+        folder_of[sid] = source_folder(src.path, args.movies)
         people = sorted({names[f.cluster_id] for f in lib.get_faces(sid) if f.cluster_id in names})
         known.update(people)
         films.append(FilmInfo(src.title, src.year, people))
@@ -198,13 +201,35 @@ def cmd_run(args) -> int:
             print(f"llm: {u.calls} calls ({u.cached} cached), {u.prompt_tokens}+{u.completion_tokens} tokens, ${u.cost_usd:.4f}")
         print(f"plan: {len(beats)} beats saved to {plan_path.name} (edit it and re-run to adjust)")
 
-    pool, extras = build_pool(lib, ids)
+    groups = [parse_folder(name) for name in sorted({f for f in folder_of.values() if f})]
+    if groups:
+        for line in apply_folder_locks(beats, detect_chapters(doc.valid_cues), groups):
+            print(f"folders: {line}")
+    pool, extras = build_pool(lib, ids, folder_of)
     print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
           f"{len(pool.labeled_persons)} named people")
     t0 = time.perf_counter()
     stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts).run()  # type: ignore[attr-defined]
     print(f"match: {stats.assigned} assigned, {stats.low_confidence} low confidence, {stats.placeholders} missing "
           f"({time.perf_counter() - t0:.1f}s)")
+    if groups:
+        path_folder = {lib.get_source(sid).path: f for sid, f in folder_of.items()}
+        beat_by_id = {b.beat_id: b for b in beats}
+        inside = shared = outside = 0
+        for clip in timeline.clips:
+            beat = beat_by_id.get(clip.beat_id)
+            if clip.status != "assigned" or not beat or not beat.folders:
+                continue
+            folder = path_folder.get(clip.source_path)
+            if folder in beat.folders:
+                inside += 1
+            elif folder and folder.startswith("_"):
+                shared += 1
+            else:
+                outside += 1
+                print(f"  folder fallback: clip {clip.clip_id} ({clip.chapter}) took '{folder}' "
+                      f"- not enough footage in {beat.folders}")
+        print(f"folders: {inside} clips from the chapter's folder, {shared} from shared folders, {outside} from other folders")
     for chapter, c in stats.per_chapter.items():
         if c["missing"] or c["low"] > c["clips"] // 3:
             print(f"  {chapter}: {c['clips']} clips, {c['missing']} missing, {c['low']} low confidence")

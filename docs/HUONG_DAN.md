@@ -12,6 +12,23 @@
 - Ưu tiên bản **không có phụ đề in cứng** trên hình. Máy sẽ cảnh báo nếu phát hiện.
 - Mỗi phim chỉ phân tích **một lần**; lần sau dùng lại kho (`AME_library`).
 
+### Chia thư mục theo chương (khuyến nghị cho video Top N)
+```
+films\
+    01 - Olivia de Havilland\    Gone with the Wind (1939).mkv, The Heiress (1949).mkv ...
+    02 - Marilyn Monroe\         ...
+    07 - Bette Davis\            ...
+    _chung\                      newsreel, studio, đám đông: cảnh dùng chung
+```
+- Trỏ `--movies` vào thư mục **`films`** (thư mục cha).
+- Chương "Number 7, Bette Davis…" **chỉ lấy cảnh trong thư mục `07 - Bette Davis`**. Máy nối chương với thư mục
+  theo **tên người** trong tiêu đề chương; nếu tiêu đề không có tên thì nối theo **số**.
+- Câu nhắc tên ngôi sao khác (ví dụ đoạn tổng kết "Mae West fought…") lấy cảnh từ thư mục của người đó;
+  đoạn nhắc nhiều ngôi sao sẽ xen kẽ các thư mục.
+- Khi thư mục chương hết cảnh, máy dùng tiếp `_chung` (thư mục bắt đầu bằng `_`); thư mục của người khác chỉ là
+  lựa chọn cuối cùng và được in ra màn hình (`folder fallback: ...`) để anh/chị bổ sung phim.
+- Phần mở đầu (trước "Number …") không bị khóa: lấy cảnh hợp nhất từ mọi thư mục.
+
 ## 3. Gắn tên nhân vật (khuyến nghị, ~5 phút cho mỗi diễn viên)
 ```
 run.bat faces --movies "D:\Phim\Rita"

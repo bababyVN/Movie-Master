@@ -226,7 +226,8 @@ class PoolExtras:
     subtitle_shots: set[int]
 
 
-def build_pool(lib: Library, source_ids: list[int]) -> tuple[FootagePool, PoolExtras]:
+def build_pool(lib: Library, source_ids: list[int],
+               folders: dict[int, str | None] | None = None) -> tuple[FootagePool, PoolExtras]:
     from .ai.embedder import load_embeddings
 
     names = person_names(lib)
@@ -267,7 +268,8 @@ def build_pool(lib: Library, source_ids: list[int]) -> tuple[FootagePool, PoolEx
                                   frozenset(flags), float(shot.quality), shot.scene_group, persons,
                                   any(k.id in faces_by_kf for k in kfs),
                                   [offset + k.emb_row for k in kfs], [k.t_ms for k in kfs],
-                                  [phashes[k.id] for k in kfs if k.id in phashes]))
+                                  [phashes[k.id] for k in kfs if k.id in phashes],
+                                  (folders or {}).get(sid)))
             thumbs[shot.id] = [(k.t_ms, lib.abspath(k.thumb_path)) for k in kf_by_shot.get(shot.id, [])]
         offset += len(embs)
     matrix = np.vstack(blocks) if blocks else np.zeros((0, 1), np.float32)
