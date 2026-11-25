@@ -150,6 +150,17 @@ def test_folders_stock_and_download(tmp_path):
     assert "Gilda (1946)" in text and "đã tải" in text
 
 
+def test_youtube_trailer_choice():
+    from movie_editor.sources.fetch import pick_youtube_trailer
+    entries = [{"id": "a", "title": "Captain Blood (1935) Review", "duration": 200, "view_count": 9e6},
+               {"id": "b", "title": "Captain Blood 1960 Trailer", "duration": 120, "view_count": 9e6},
+               {"id": "c", "title": "Captain Blood - Full Movie", "duration": 7000},
+               {"id": "d", "title": "Captain Blood (1935) Official Trailer - Errol Flynn", "duration": 150, "view_count": 10},
+               {"id": "e", "title": "Captain Blood trailer", "duration": 140, "view_count": 5000}]
+    assert pick_youtube_trailer(entries, FilmNeed("Captain Blood", 1935))["id"] == "d"
+    assert pick_youtube_trailer(entries[:3], FilmNeed("Captain Blood", 1935)) is None
+
+
 def test_rate_limit_stops_photo_downloads_for_the_run(tmp_path):
     from movie_editor.sources.fetch import RateLimited
 

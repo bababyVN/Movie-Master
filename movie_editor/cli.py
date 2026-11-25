@@ -327,6 +327,12 @@ def cmd_sources(args) -> int:
         save_found(found, args.out / "sources_found.json")
         if args.fetch:
             stock = take_stock(root)
+    if args.youtube_trailers:
+        from .sources.fetch import fetch_youtube_trailers
+        got = fetch_youtube_trailers(needs, root, stock)
+        found.setdefault("youtube", []).extend(got)
+        print(f"youtube: {len(got)} trailers downloaded")
+        stock = take_stock(root)
     report = args.out / "sources_needed.md"
     write_report(needs, stock, found, report, args.fetch)
     from .sources.report import FOOTAGE_PER_MINUTE
@@ -464,6 +470,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--photos", type=int, default=6, help="photos per search")
     p.add_argument("--max-gb", type=float, default=20.0, help="download limit per run")
     p.add_argument("--offline", action="store_true", help="only compare the script with your folders, no searching")
+    p.add_argument("--youtube-trailers", action="store_true",
+                   help="download the trailer of every missing film from YouTube (fair use: your responsibility)")
 
     p = sub.add_parser("web-login", help="open the chat website once to log in (for --llm web)")
     _add_web_args(p)

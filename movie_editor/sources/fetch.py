@@ -288,6 +288,100 @@ def pick_archive_file(http: Http, found: Found, max_bytes: int) -> bool:
     return True
 
 
+# ------------------------------------------------------------------ YouTube trailers (opt-in)
+YOUTUBE_LICENCE = "YouTube - used under fair use, the user is responsible"
+
+
+def pick_youtube_trailer(entries: list[dict], film: FilmNeed) -> dict | None:
+    """Best search result: the film's name and 'trailer' in the title, no other year, 1-6 minutes long."""
+    key = _norm(film.title)
+    best, best_rank = None, None
+    for e in entries:
+        title = _norm(str(e.get("title") or ""))
+        duration = float(e.get("duration") or 0)
+        if f" {key} " not in f" {title} " or "trailer" not in title or not 45 <= duration <= 360:
+            continue
+        if _NOT_THE_FILM.search(title.replace(key, " ")) or re.search(r"\b(fan made|fanmade|concept|ai generated|4k remaster(ed)? comparison)\b", title):
+            continue
+        years = [int(y) for y in re.findall(r"\b(?:18|19|20)\d\d\b", title)]
+        if film.year and years and all(abs(y - film.year) > 1 for y in years):
+            continue  # a remake's trailer
+        rank = (bool(film.year and film.year in years), "official" in title, int(e.get("view_count") or 0))
+        if best_rank is None or rank > best_rank:
+            best, best_rank = e, rank
+    return best
+
+
+def search_youtube_trailer(film: FilmNeed) -> Found | None:
+    import yt_dlp
+    query = f"ytsearch8:{film.title} {film.year or ''} official trailer".strip()
+    with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True}) as ydl:
+        info = ydl.extract_info(query, download=False)
+    e = pick_youtube_trailer(info.get("entries") or [], film)
+    if not e:
+        return None
+    url = e.get("url") or f"https://www.youtube.com/watch?v={e['id']}"
+    return Found("trailer", film.label, str(e.get("title")), url, YOUTUBE_LICENCE, "youtube", film.year,
+                 download_url=url, author=str(e.get("channel") or e.get("uploader") or ""), persons=list(film.people))
+
+
+def download_youtube(url: str, dest: Path, max_bytes: int) -> int:
+    """Video only (the editor never uses source audio), H.264 up to 1080p when available."""
+    import yt_dlp
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    stem = dest.with_suffix("")
+    opts = {"quiet": True, "no_warnings": True, "noprogress": True, "outtmpl": str(stem) + ".%(ext)s",
+            "format": "bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]/b[height<=1080]/b",
+            "max_filesize": max_bytes, "retries": 3, "overwrites": False}
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(url, download=True)
+        saved = Path(ydl.prepare_filename(info))
+    if not saved.exists():
+        raise FetchError("YouTube download produced no file")
+    return saved.stat().st_size
+
+
+def fetch_youtube_trailers(needs: list[ChapterNeeds], root: Path, stock: dict[str, FolderStock],
+                           progress: Callable[[str], None] = print, max_file_mb: int = 500,
+                           only_named: bool = False) -> list[Found]:
+    """For every film of the plan that is not in the movies folder yet, download its trailer from YouTube."""
+    credits = root / "_sources.csv"
+    out: list[Found] = []
+    for n in needs:
+        for film in n.films:
+            if (only_named and not film.named) or film_location(film, stock) is not None:
+                continue
+            try:
+                found = search_youtube_trailer(film)
+            except Exception as exc:  # yt-dlp raises its own error types
+                progress(f"youtube: {film.label}: search failed ({str(exc)[:120]})")
+                continue
+            if found is None:
+                progress(f"youtube: {film.label}: no matching trailer")
+                continue
+            dest = root / n.folder / (_safe_name(film.label) + " - trailer.mp4")
+            try:
+                progress(f"youtube: {film.label} <- '{found.title[:70]}'")
+                download_youtube(found.download_url, dest, max_file_mb << 20)
+            except Exception as exc:
+                progress(f"youtube: {film.label}: download failed ({str(exc)[:120]})")
+                continue
+            saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
+            found.file = str(saved.relative_to(root))
+            Path(str(saved) + ".json").write_text(json.dumps(
+                {"persons": found.persons, "source": found.page_url, "licence": found.licence, "author": found.author,
+                 "searched_for": film.label, "chapter": n.label}, indent=1, ensure_ascii=False), encoding="utf-8")
+            _append_credit(credits, n, found)
+            stock.setdefault(n.folder, FolderStock()).videos.append((film.title, film.year, 0))
+            out.append(found)
+            time.sleep(2)
+    return out
+
+
+def _glob_escape(text: str) -> str:
+    return re.sub(r"([\[\]*?])", r"[\1]", text)
+
+
 # ------------------------------------------------------------------ Wikimedia Commons
 def _strip_html(text: str) -> str:
     return unescape(re.sub(r"<[^>]+>", " ", text or ""))
