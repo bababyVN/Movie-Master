@@ -29,6 +29,32 @@ films\
   lựa chọn cuối cùng và được in ra màn hình (`folder fallback: ...`) để anh/chị bổ sung phim.
 - Phần mở đầu (trước "Number …") không bị khóa: lấy cảnh hợp nhất từ mọi thư mục.
 
+### Ảnh
+- Ảnh (`.jpg`, `.png`…) để trong thư mục chương (ví dụ `05 - Kirk Douglas\photos\`) được dùng như **cảnh bù chỗ
+  thiếu**: thành clip 3–5 giây có zoom chậm. Footage luôn được ưu tiên; ảnh chỉ thắng khi nó có thứ footage không có
+  (ví dụ mặt Dalton Trumbo, phiên điều trần) và **tối đa 10% số clip**.
+- Máy biết ai có trong ảnh nhờ file `<tên ảnh>.json` (do lệnh `sources` tạo) hoặc **tên đầy đủ trong tên file**,
+  ví dụ `Hedda Hopper 1947.jpg`.
+- Ảnh chân dung một người còn được dùng làm **ảnh mẫu**: trong `persons.txt` sẽ hiện gợi ý `# looks like: ...` cho
+  các nhóm khuôn mặt giống người đó. Anh/chị vẫn phải tự ghi tên để xác nhận.
+
+### Tự tìm source còn thiếu (lệnh `sources`)
+```
+run.bat sources --srt kichban.srt --movies "F:\films" --out "F:\project" --llm web
+```
+(Hoặc bấm đúp `find_sources.bat`.) Kịch bản dạng `.txt` cũng được.
+1. AI đọc từng chương và lập danh sách: phim được nhắc + phim gợi ý thêm, sự kiện (phiên điều trần, vụ kiện…),
+   người cần ảnh.
+2. Máy so với thư mục phim: chương nào đủ footage (**4 phút footage cho mỗi phút lời dẫn**), chương nào thiếu.
+3. Máy tìm bản **miễn phí, hợp pháp** trên archive.org (phim, trailer, newsreel Universal) và Wikimedia Commons (ảnh).
+4. Kết quả: `sources_needed.md` trong thư mục project, ghi rõ từng phim: ✅ đã có · ⬇️ tải được ·
+   ⚠️ có nhưng chưa rõ bản quyền · ❌ anh/chị tự tìm.
+
+Thêm `--fetch` để **tải về luôn** vào đúng thư mục chương (tự đặt tên chuẩn `Tên (Năm)`), giới hạn `--max-gb 20`
+mỗi lần chạy. Mỗi file có ghi nguồn và giấy phép trong `_sources.csv` (ảnh CC BY/CC BY-SA cần **ghi công tác giả**
+trong mô tả video). File "chưa rõ bản quyền" chỉ tải khi thêm `--allow-unverified` (anh/chị tự kiểm tra).
+Máy **không** tải từ YouTube/Google Images. Sau khi tải, chạy `faces` để gắn tên cho phim mới.
+
 ## 3. Gắn tên nhân vật (khuyến nghị, ~5 phút cho mỗi diễn viên)
 ```
 run.bat faces --movies "D:\Phim\Rita"

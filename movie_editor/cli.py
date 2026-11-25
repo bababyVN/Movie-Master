@@ -5,6 +5,7 @@
   movie-editor faces  --movies ...                      write face cluster sheets + persons.txt to name people
   movie-editor faces  --apply persons.txt               save the names
   movie-editor search "woman singing on a stage" --movies ...
+  movie-editor sources --srt script.srt --movies ROOT --out OUT [--fetch]   list / download the sources the script needs
   movie-editor plan / render                            timeline only / render an existing timeline.json
 """
 from __future__ import annotations
@@ -275,6 +276,73 @@ def cmd_run(args) -> int:
     return cmd_render(args, timeline)
 
 
+def cmd_sources(args) -> int:
+    """Script -> list of needed sources per chapter -> search free archives -> (optionally) download."""
+    from .chapters import detect_chapters
+    from .sources.fetch import FetchSettings, Http, assign_folders, collect_sources_for, save_found, take_stock
+    from .sources.report import write_report
+    from .sources.research import load_needs, research_chapters, save_needs
+
+    if args.srt.suffix.lower() == ".srt":
+        cues = load_srt(args.srt).valid_cues
+    else:  # plain script text: timings estimated at 150 words per minute
+        from .synthetic import text_to_cues
+        cues = text_to_cues(args.srt.read_text(encoding="utf-8"))
+    chapters = detect_chapters(cues)
+    root = Path(args.movies[0])
+    args.out.mkdir(parents=True, exist_ok=True)
+    plan_path = args.out / "sources_plan.json"
+    if plan_path.exists() and not args.replan:
+        needs = load_needs(plan_path)
+        print(f"sources: reusing {plan_path.name} ({len(needs)} chapters; use --replan to rebuild)")
+    else:
+        client = make_llm_client(args, args.out / "llm" / "cache")
+        web_client = None
+        if args.llm == "web":
+            from .script.web_chat import WebChatClient
+            web_client = WebChatClient(args.web_site, args.browser_profile)
+        try:
+            needs, pending, warnings = research_chapters(cues, chapters, args.llm, args.out / "llm", client, web_client)
+        finally:
+            if web_client is not None:
+                web_client.close()
+        for w in warnings:
+            print(f"sources warning: {w}")
+        if pending:
+            print("\nACTION NEEDED: paste each prompt below into ChatGPT / Claude / Gemini and save the JSON answer")
+            print("into the matching research_answer_*.json file. Then run the same command again.")
+            for p in pending:
+                print(f"  {p}")
+            return EXIT_NEEDS_USER
+        save_needs(needs, plan_path)
+    assign_folders(needs, root)
+    stock = take_stock(root)
+    found = {}
+    if not args.offline:
+        settings = FetchSettings(download=args.fetch, allow_unverified=args.allow_unverified,
+                                 photos_per_query=args.photos, max_total_gb=args.max_gb)
+        found = collect_sources_for(needs, root, stock, settings, Http())
+        save_found(found, args.out / "sources_found.json")
+        if args.fetch:
+            stock = take_stock(root)
+    report = args.out / "sources_needed.md"
+    write_report(needs, stock, found, report, args.fetch)
+    from .sources.report import FOOTAGE_PER_MINUTE
+    print(f"{'chapter':<8} {'folder':<32} {'narr':>5} {'need':>6} {'have':>6} {'photos':>6}")
+    for n in needs:
+        s = stock.get(n.folder)
+        have, photos = (s.video_ms, s.photos) if s else (0, 0)
+        print(f"{n.label:<8} {n.folder[:32]:<32} {n.narration_ms / 60000:>5.1f} "
+              f"{n.narration_ms * FOOTAGE_PER_MINUTE / 60000:>6.1f} {have / 60000:>6.1f} {photos:>6}")
+    if found:
+        kinds = Counter(f.kind for items in found.values() for f in items)
+        ok = Counter(f.kind for items in found.values() for f in items if f.status == "ok")
+        got = sum(1 for items in found.values() for f in items if f.file)
+        print("found: " + ", ".join(f"{k} {ok[k]}/{v} free" for k, v in kinds.items()) + (f"; {got} downloaded" if args.fetch else ""))
+    print(f"report: {report}")
+    return 0
+
+
 def cmd_web_login(args) -> int:
     from .script.web_chat import WebChatClient, WebChatError
     with WebChatClient(args.web_site, args.browser_profile) as client:
@@ -384,6 +452,17 @@ def main(argv: list[str] | None = None) -> int:
     _add_movies(p); _add_library(p)
     p.add_argument("--top", type=int, default=15)
 
+    p = sub.add_parser("sources", help="list the sources the script needs; search / download free ones")
+    p.add_argument("--srt", required=True, type=Path, help="script as .srt or plain .txt")
+    p.add_argument("--movies", nargs=1, required=True, help="movies root folder (one sub-folder per chapter)")
+    _add_out(p); _add_llm_args(p)
+    p.add_argument("--fetch", action="store_true", help="download the free sources into the chapter folders")
+    p.add_argument("--allow-unverified", action="store_true",
+                   help="also download archive.org items without a clear licence (check them yourself)")
+    p.add_argument("--photos", type=int, default=6, help="photos per search")
+    p.add_argument("--max-gb", type=float, default=20.0, help="download limit per run")
+    p.add_argument("--offline", action="store_true", help="only compare the script with your folders, no searching")
+
     p = sub.add_parser("web-login", help="open the chat website once to log in (for --llm web)")
     _add_web_args(p)
     p.add_argument("--test", action="store_true", help="also send a tiny test prompt")
@@ -396,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     handlers = {"run": cmd_run, "index": cmd_index, "faces": cmd_faces, "search": cmd_search,
-                "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login}
+                "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login, "sources": cmd_sources}
     try:
         return handlers[args.command](args)
     except MediaToolError as exc:
