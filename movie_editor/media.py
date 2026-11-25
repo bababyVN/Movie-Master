@@ -11,6 +11,11 @@ from pathlib import Path
 from .timebase import parse_fps, round_half_up
 
 VIDEO_EXTENSIONS = {".mp4", ".mkv", ".mov", ".avi", ".m4v", ".webm", ".mpg", ".mpeg", ".wmv", ".ts", ".flv"}
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}
+
+
+def is_image(path: str | Path) -> bool:
+    return Path(path).suffix.lower() in IMAGE_EXTENSIONS
 
 
 class MediaToolError(RuntimeError):
@@ -84,12 +89,14 @@ def probe_audio_seconds(path: str | Path) -> tuple[Fraction, bool]:
     return Fraction(duration), False
 
 
-def collect_sources(paths: list[str | Path]) -> list[Path]:
+def collect_sources(paths: list[str | Path], images: bool = True) -> list[Path]:
+    """Video files (and photos, unless images=False) under the given folders/files."""
+    wanted = VIDEO_EXTENSIONS | (IMAGE_EXTENSIONS if images else set())
     found: list[Path] = []
     for item in paths:
         p = Path(item)
         if p.is_dir():
-            found.extend(sorted(f for f in p.rglob("*") if f.suffix.lower() in VIDEO_EXTENSIONS and f.is_file()))
+            found.extend(sorted(f for f in p.rglob("*") if f.suffix.lower() in wanted and f.is_file()))
         elif p.is_file():
             found.append(p)
         else:

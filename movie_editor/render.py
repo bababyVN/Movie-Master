@@ -13,7 +13,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Callable
 
-from .media import find_tool, ffprobe_json, run_tool
+from .media import find_tool, ffprobe_json, is_image, run_tool
 from .timebase import format_seconds, fps_to_str, parse_fps
 from .timeline import Timeline, TimelineClip, atomic_write_text
 
@@ -116,6 +116,32 @@ def build_clip_command(src: str, start_ms: int, frames: int, out: Path, settings
     return cmd
 
 
+PHOTO_ZOOM = 0.08  # slow Ken Burns zoom over the clip: 8 %
+
+
+def build_photo_command(src: str, frames: int, out: Path, settings: RenderSettings, zoom_in: bool = True) -> list[str]:
+    """Still photo -> clip with a slow centred zoom. Fit inside the frame (black bars like pillarboxed film),
+    upscaled 2x before zoompan so the motion is smooth instead of stepping by whole pixels."""
+    w, h = settings.width, settings.height
+    fps = fps_to_str(settings.fps)
+    n = max(frames - 1, 1)
+    z = f"1+{PHOTO_ZOOM}*on/{n}" if zoom_in else f"{1 + PHOTO_ZOOM}-{PHOTO_ZOOM}*on/{n}"
+    vf = ",".join([
+        "format=rgb24",  # JPEGs decode as full-range yuvj; going through RGB gives normal tv-range yuv420p
+        f"scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos",
+        f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black",
+        "setsar=1",
+        f"scale={2 * w}:{2 * h}:flags=bicubic",
+        f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps={fps}",
+        "setsar=1",
+        "scale=out_range=tv",
+        "format=yuv420p",
+        "setparams=range=tv",
+    ])
+    return [find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y", "-loop", "1",
+            "-framerate", fps, "-i", src, "-vf", vf, *_encode_args(settings, frames), "-f", "mp4", str(out)]
+
+
 def _filter_path(path: Path) -> str:
     return "'" + str(path).replace("\\", "/").replace(":", "\\:").replace("'", "") + "'"
 
@@ -157,7 +183,11 @@ def render_one(clip: TimelineClip, clips_dir: Path, settings: RenderSettings) ->
     tmp = clips_dir / (clip.filename[:-4] + ".part.mp4")
     started = time.perf_counter()
     errors: list[str] = []
-    if clip.status == "assigned" and clip.source_path:
+    if clip.status == "assigned" and clip.source_path and is_image(clip.source_path):
+        attempts = [("photo", {})]
+        builder = lambda kw: build_photo_command(clip.source_path, clip.frames, tmp, settings,  # noqa: E731
+                                                 zoom_in=clip.clip_id % 2 == 1)
+    elif clip.status == "assigned" and clip.source_path:
         attempts = [("fast_seek", dict(accurate_seek=False, pad=False)),
                     ("accurate_seek", dict(accurate_seek=True, pad=False)),
                     ("pad_last_frame", dict(accurate_seek=True, pad=True))]

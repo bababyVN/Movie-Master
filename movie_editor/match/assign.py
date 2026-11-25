@@ -75,8 +75,16 @@ class MatchConfig:
     other_film_penalty: float = 0.5
     other_folder_penalty: float = 0.6
     subtitle_penalty: float = 0.3
+    # Photos only fill gaps: footage of the same tier wins unless it fits clearly worse, and at most
+    # max_photo_share of the clips may be photos (the ones whose replacement would lose the most stay).
+    photo_penalty: float = 0.12
+    max_photo_share: float = 0.10
+    photo_neighbour_penalty: float = 0.10
     low_confidence: float = 0.35
     alternatives: int = 5
+
+
+MAX_TIER = 7  # (folder/person/film tier 0-3) * 2 + (1 = footage, 0 = photo)
 
 
 @dataclass
@@ -93,6 +101,7 @@ class MatchStats:
     placeholders: int = 0
     low_confidence: int = 0
     locked: int = 0
+    photos: int = 0
     per_source: dict[str, int] = field(default_factory=dict)
     per_chapter: dict[str, dict[str, int]] = field(default_factory=dict)
 
@@ -141,6 +150,9 @@ class Assigner:
         self.fps: Fraction = timeline.fps
         self.embed_texts = embed_texts
         self.usable = np.array([not (s.flags & config.excluded_flags) and bool(s.kf_rows) for s in pool.shots], dtype=bool)
+        self.is_photo = np.array(["photo" in s.flags for s in pool.shots], dtype=bool)
+        self.no_photos = False
+        self.photo_clips = 0
         self.used_shots: set[int] = set()
         self.used_vectors: list[np.ndarray] = []
         self.used_hashes: list[int] = []
@@ -188,6 +200,8 @@ class Assigner:
         if cfg.subtitle_penalty:
             subtitled = np.array(["subtitles" in s.flags for s in shots])
             score = np.where(subtitled, score - cfg.subtitle_penalty, score)
+        if cfg.photo_penalty:
+            score = np.where(self.is_photo, score - cfg.photo_penalty, score)
         preferred = np.ones(n, dtype=bool)
         in_folder = np.zeros(n, dtype=bool)
         shared_fallback = np.zeros(n, dtype=bool)
@@ -212,6 +226,10 @@ class Assigner:
                 preferred &= film > 0
         # Tier: 3 = right folder+person+film, 2 = rest of the chapter's folder, 1 = shared folders, 0 = anything else.
         tier = np.select([preferred, in_folder, shared_fallback], [3, 2, 1], 0).astype(np.int8)
+        # Each tier is split in two: footage above photos. A photo only wins when it has something the footage
+        # lacks (the right person/film/folder), or in archival beats (real events) where photos are as good.
+        footage_first = ~self.is_photo | bool(beat and beat.archival)
+        tier = (tier * 2 + footage_first).astype(np.int8)
         # Keep penalised scores positive but still ordered (a flat floor would make fallbacks random).
         score = np.where(score > 0.01, score, 0.01 * np.exp(np.minimum(score - 0.01, 0.0) * 4.0))
         return np.where(self.usable, score, -1.0), tier
@@ -266,6 +284,8 @@ class Assigner:
             factor = 1.0 if abs(other - pos) == 1 else 0.5
             if rotate_folders and shot.folder and o_shot.folder == shot.folder:
                 rotation += self.cfg.folder_rotation_penalty * factor
+            if self.is_photo[window.shot_index] and self.is_photo[self.assignment[other][0].shot_index]:
+                penalty += self.cfg.photo_neighbour_penalty * factor
             if o_shot.source_id != shot.source_id:
                 continue
             if o_shot.scene_group == shot.scene_group:
@@ -304,7 +324,8 @@ class Assigner:
             tier = int(preferred[shot_index])
             if best_key is not None and (tier < best_key[0] or (tier == best_key[0] and base <= best_key[1])):
                 break  # sorted by (tier, base); penalties only lower the score
-            if shot_index in self.used_shots or self._is_duplicate(shot_index):
+            if shot_index in self.used_shots or (self.no_photos and self.is_photo[shot_index]) \
+                    or self._is_duplicate(shot_index):
                 continue
             window = self._window(shot_index, duration, int(self.best_time[pos][shot_index]))
             if window is None or not self._free(window):
@@ -345,12 +366,12 @@ class Assigner:
                     shot_of_column.append(shot_index)
                 rows.append(r)
                 cols.append(column_of[shot_index])
-                costs.append(2.0 * (3 - int(self.preferred[pos][shot_index])) + 2.0 - base)
+                costs.append(1.5 * (MAX_TIER - int(self.preferred[pos][shot_index])) + 2.0 - base)
         n_real = len(shot_of_column)
         for r in range(len(positions)):
             rows.append(r)
             cols.append(n_real + r)
-            costs.append(9.0)  # above any real option: an empty clip is the last resort
+            costs.append(1.5 * MAX_TIER + 4.0)  # above any real option: an empty clip is the last resort
         if not positions:
             return {}
         graph = csr_matrix((costs, (rows, cols)), shape=(len(positions), n_real + len(positions)))
@@ -440,8 +461,43 @@ class Assigner:
             else:
                 self._take(pos, current_window, current_base)
 
+        self._limit_photos(len(free_positions))
+        stats.photos = self.photo_clips
         self._write_back(stats)
         return stats
+
+    def _limit_photos(self, n_free: int) -> None:
+        """Replace photos by footage until at most max_photo_share of the clips are photos.
+        Photos whose best footage replacement would lose the most (tier first, then score) are kept."""
+        limit = int(self.cfg.max_photo_share * n_free)
+        positions = [p for p, (w, _) in self.assignment.items() if self.is_photo[w.shot_index]]
+        if len(positions) > limit:
+            self.no_photos = True
+            losses = []
+            for pos in positions:
+                window, base = self.assignment[pos]
+                tier, total = self._key(pos, window, base)
+                self._release(pos)
+                alt = self._best_option(pos)
+                self._take(pos, window, base)
+                alt_tier, alt_total = self._key(pos, alt[0], alt[1]) if alt else (-1, -9.0)
+                losses.append((tier - alt_tier, total - alt_total, pos))
+            ranked = [pos for *_, pos in sorted(losses, reverse=True)]
+            keep: list[int] = []
+            for pos in ranked:  # biggest loss first, preferably not next to another kept photo
+                if len(keep) < limit and all(abs(pos - k) > 1 for k in keep):
+                    keep.append(pos)
+            keep += [p for p in ranked if p not in keep][:limit - len(keep)]
+            for pos in [p for p in ranked if p not in keep]:
+                window, base = self.assignment[pos]
+                self._release(pos)
+                alt = self._best_option(pos)
+                if alt:
+                    self._take(pos, alt[0], alt[1])
+                else:
+                    self._take(pos, window, base)  # nothing else left: an on-topic photo beats an empty clip
+            self.no_photos = False
+        self.photo_clips = sum(1 for w, _ in self.assignment.values() if self.is_photo[w.shot_index])
 
     def _write_back(self, stats: MatchStats) -> None:
         for pos, clip in enumerate(self.tl.clips):

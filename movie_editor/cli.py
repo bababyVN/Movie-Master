@@ -180,15 +180,23 @@ def cmd_run(args) -> int:
 
     from .folders import apply_folder_locks, parse_folder, source_folder
     films, known = [], set()
-    from .stages import person_names, _film_label
+    from .media import is_image
+    from .stages import person_names, photo_sidecar
     names = person_names(lib)
     folder_of: dict[int, str | None] = {}
+    photo_count = 0
     for sid in ids:
         src = lib.get_source(sid)
         folder_of[sid] = source_folder(src.path, args.movies)
+        if is_image(src.path):  # photos are gap fillers, not films: only their people are told to the AI
+            photo_count += 1
+            known.update(p for p in photo_sidecar(src.path).get("persons", []) if isinstance(p, str))
+            continue
         people = sorted({names[f.cluster_id] for f in lib.get_faces(sid) if f.cluster_id in names})
         known.update(people)
         films.append(FilmInfo(src.title, src.year, people))
+    if photo_count:
+        print(f"photos: {photo_count} (used only where footage is missing, at most 10% of the clips)")
 
     plan_path = args.out / "visual_plan.json"
     if plan_path.exists() and not args.replan:
@@ -230,13 +238,13 @@ def cmd_run(args) -> int:
     if groups:
         for line in apply_folder_locks(beats, detect_chapters(doc.valid_cues), groups):
             print(f"folders: {line}")
-    pool, extras = build_pool(lib, ids, folder_of)
+    pool, extras = build_pool(lib, ids, folder_of, {p.lower() for b in beats for p in b.persons})
     print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
           f"{len(pool.labeled_persons)} named people")
     t0 = time.perf_counter()
     stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts).run()  # type: ignore[attr-defined]
-    print(f"match: {stats.assigned} assigned, {stats.low_confidence} low confidence, {stats.placeholders} missing "
-          f"({time.perf_counter() - t0:.1f}s)")
+    print(f"match: {stats.assigned} assigned ({stats.photos} photos), {stats.low_confidence} low confidence, "
+          f"{stats.placeholders} missing ({time.perf_counter() - t0:.1f}s)")
     if groups:
         path_folder = {lib.get_source(sid).path: f for sid, f in folder_of.items()}
         beat_by_id = {b.beat_id: b for b in beats}

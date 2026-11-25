@@ -18,9 +18,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from ..library.db import Library, Source, UNUSABLE_FLAGS
+from ..library.db import KeyframeRecord, Library, ShotRecord, Source, UNUSABLE_FLAGS
 from ..library.fingerprint import fingerprint_file
-from ..media import collect_sources
+from ..media import collect_sources, is_image
 from ..timebase import fps_to_str
 from . import keyframes as _kf, quality as _q, scenes as _sc
 from .analyze import SAMPLE_MS, THUMB_WIDTH, FilmAnalysis, analyze_film
@@ -65,7 +65,39 @@ class IndexResult:
                 f"{self.shots} shots, {self.usable_shots} usable, {self.keyframes} keyframes{extra}")
 
 
+PHOTO_MS = 6000  # a photo is stored as one still "shot" long enough for any 3-5 s clip
+PHOTO_THUMB_MAX = 640
+PHOTO_VERSION = "photo-1"
+
+
+def read_image(path: str | Path):
+    import cv2
+    import numpy as np
+    data = np.fromfile(str(path), dtype=np.uint8)
+    img = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
+    if img is None:
+        raise RuntimeError(f"cannot read image {path}")
+    return img
+
+
+def analyze_photo(path: str | Path, thumbs_dir: Path, thumbs_rel: str) -> FilmAnalysis:
+    import cv2
+    t0 = time.time()
+    img = read_image(path)
+    h, w = img.shape[:2]
+    scale = min(1.0, PHOTO_THUMB_MAX / max(h, w))
+    thumb = cv2.resize(img, (max(1, round(w * scale)), max(1, round(h * scale))), interpolation=cv2.INTER_AREA)
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+    name = f"00000_{PHOTO_MS // 2:09d}.jpg"
+    _kf.write_jpeg(thumbs_dir / name, thumb)
+    shots = [ShotRecord(0, 0, PHOTO_MS, {"photo"}, 0.7, 0.0, 0)]
+    return FilmAnalysis(shots, [KeyframeRecord(0, PHOTO_MS // 2, f"{thumbs_rel}/{name}")], PHOTO_MS, 1, None,
+                        time.time() - t0)
+
+
 def _worker(path: str, tmp_dir: str, thumbs_rel: str, settings: CutSettings, hwaccel: str) -> FilmAnalysis:
+    if is_image(path):
+        return analyze_photo(path, Path(tmp_dir), thumbs_rel)
     return analyze_film(path, Path(tmp_dir), thumbs_rel, settings=settings, hwaccel=hwaccel)
 
 
@@ -95,7 +127,10 @@ def index_sources(paths: list[str | Path], library_dir: str | Path, workers: int
             try:
                 fp = fingerprint_file(f)
                 existing = lib.find_source(fp)
-                if existing is None:
+                if existing is None and is_image(f):
+                    h, w = read_image(f).shape[:2]
+                    src, _ = lib.get_or_create_source(f, fp, duration_ms=PHOTO_MS, fps=None, width=w, height=h)
+                elif existing is None:
                     p = probe_video(f)
                     src, _ = lib.get_or_create_source(f, fp, duration_ms=p.duration_ms,
                                                       fps=fps_to_str(p.fps) if p.fps else None,
@@ -113,9 +148,10 @@ def index_sources(paths: list[str | Path], library_dir: str | Path, workers: int
             if src.id in results or src.id in [s.id for s in todo]:
                 continue  # same content listed twice
             order.append(src.id)
-            if not force and src.stages.get(SHOTS_STAGE) == version:
+            if not force and src.stages.get(SHOTS_STAGE) == (PHOTO_VERSION if is_image(f) else version):
                 results[src.id] = _stats(lib, src, "cached")
-                say(results[src.id].summary())
+                if not is_image(f):
+                    say(results[src.id].summary())
             else:
                 lib.clear_stage(src.id, SHOTS_STAGE)
                 todo.append(src)
@@ -126,9 +162,11 @@ def index_sources(paths: list[str | Path], library_dir: str | Path, workers: int
             if final.exists():
                 shutil.rmtree(final)
             tmp.rename(final)
-            lib.replace_shots_and_keyframes(src.id, analysis.shots, analysis.keyframes, SHOTS_STAGE, version)
+            lib.replace_shots_and_keyframes(src.id, analysis.shots, analysis.keyframes, SHOTS_STAGE,
+                                            PHOTO_VERSION if is_image(src.path) else version)
             results[src.id] = _stats(lib, lib.get_source(src.id), "indexed", analysis.elapsed_s)
-            say(results[src.id].summary())
+            if not is_image(src.path):
+                say(results[src.id].summary())
 
         def fail(src: Source, e: Exception) -> None:
             results[src.id] = IndexResult(src.path, src.id, src.title, "failed", src.duration_ms, error=str(e)[:300])
@@ -139,7 +177,14 @@ def index_sources(paths: list[str | Path], library_dir: str | Path, workers: int
             sdir = lib.source_dir(src.id)
             tmp = sdir / "thumbs.tmp"
             shutil.rmtree(tmp, ignore_errors=True)
-            jobs.append((src, (src.path, str(tmp), f"sources/{src.id}/thumbs", settings, hwaccel)))
+            args = (src.path, str(tmp), f"sources/{src.id}/thumbs", settings, hwaccel)
+            if is_image(src.path):  # photos are quick: no worker process
+                try:
+                    finish(src, _worker(*args))
+                except Exception as e:
+                    fail(src, e)
+                continue
+            jobs.append((src, args))
             say(f"indexing {src.title} ({src.duration_ms / 60000:.1f} min) ...")
         if workers <= 1 or len(jobs) <= 1:
             for src, args in jobs:
@@ -156,4 +201,7 @@ def index_sources(paths: list[str | Path], library_dir: str | Path, workers: int
                         finish(src, fut.result())
                     except Exception as e:
                         fail(src, e)
+        photos = [r for r in results.values() if r.status != "failed" and is_image(r.path)]
+        if photos:
+            say(f"{len(photos)} photos ready ({sum(r.status == 'indexed' for r in photos)} new)")
     return [results[i] for i in order if i in results]

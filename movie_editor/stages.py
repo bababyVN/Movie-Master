@@ -19,6 +19,7 @@ import numpy as np
 
 from .library import Library
 from .match.assign import FootagePool, PoolShot
+from .media import is_image
 
 EMBEDDINGS_STAGE = "embeddings"
 FACES_STAGE = "faces"
@@ -116,6 +117,26 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
                                                          encoding="utf-8")
 
 
+# ---------------------------------------------------------------- photos
+def photo_sidecar(path: str | Path) -> dict:
+    """Metadata written next to a downloaded photo: '<photo file>.json' (persons, source url, licence)."""
+    side = Path(str(path) + ".json")
+    if not side.exists():
+        return {}
+    try:
+        return json.loads(side.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def photo_persons(path: str | Path, known: set[str]) -> set[str]:
+    """People on a photo, lower-case: from its sidecar, or a known name written in the file name."""
+    found = {p.lower() for p in photo_sidecar(path).get("persons", []) if isinstance(p, str)}
+    stem = " " + re.sub(r"[^a-z0-9]+", " ", Path(path).stem.lower()) + " "
+    found |= {k for k in known if f" {re.sub(r'[^a-z0-9]+', ' ', k)} " in stem}
+    return found
+
+
 # ---------------------------------------------------------------- person naming workflow
 def _film_label(src) -> str:
     return f"{src.title} ({src.year})" if src.year else src.title
@@ -146,8 +167,18 @@ def export_face_review(lib: Library, source_ids: list[int], review_dir: Path, mi
     names = person_names(lib)
     named_centroids: list[tuple[str, np.ndarray]] = []
     per_source = []
+    known = {n.lower(): n for n in names.values()}
     for sid in source_ids:
         embs, faces, label_to_db = _cluster_info(lib, sid)
+        src = lib.get_source(sid)
+        if is_image(src.path):
+            # A photo labelled with exactly one person and showing exactly one face is a reference picture
+            # for suggestions. Photos are not listed for naming: they take their people from the sidecar.
+            people = photo_persons(src.path, set(known))
+            if len(people) == 1 and len(embs) == 1:
+                person = next(iter(people))
+                named_centroids.append((known.get(person, person.title()), embs[0] / np.linalg.norm(embs[0])))
+            continue
         db_to_label = {v: k for k, v in label_to_db.items()}
         labels = np.full(len(embs), -1, dtype=np.int64)
         for f in faces:
@@ -226,11 +257,13 @@ class PoolExtras:
     subtitle_shots: set[int]
 
 
-def build_pool(lib: Library, source_ids: list[int],
-               folders: dict[int, str | None] | None = None) -> tuple[FootagePool, PoolExtras]:
+def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | None] | None = None,
+               extra_known: set[str] | None = None) -> tuple[FootagePool, PoolExtras]:
+    """extra_known: lower-case names (e.g. from the script plan) that may be written in photo file names."""
     from .ai.embedder import load_embeddings
 
     names = person_names(lib)
+    known = {n.lower() for n in names.values()} | set(extra_known or ())
     shots: list[PoolShot] = []
     blocks: list[np.ndarray] = []
     offset = 0
@@ -257,9 +290,11 @@ def build_pool(lib: Library, source_ids: list[int],
             name = names.get(f.cluster_id) if f.cluster_id is not None else None
             if name:
                 persons_by_kf.setdefault(f.keyframe_id, set()).add(name.lower())
+        extra_persons = frozenset(photo_persons(src.path, known)) if is_image(src.path) else frozenset()
         for shot in lib.get_shots(sid):
             kfs = [k for k in kf_by_shot.get(shot.id, []) if k.emb_row is not None]
             persons = frozenset().union(*(persons_by_kf.get(k.id, set()) for k in kfs)) if kfs else frozenset()
+            persons |= extra_persons
             flags = set(shot.flags)
             if kfs and sum(k.id in subtitle_kf for k in kfs) * 2 >= len(kfs):
                 flags.add("subtitles")
