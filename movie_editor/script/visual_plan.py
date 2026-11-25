@@ -256,4 +256,4 @@ def save_plan(beats: list[Beat], path: Path) -> None:
 
 
 def load_plan(path: Path) -> list[Beat]:
-    return [Beat(**row) for row in json.loads(path.read_text(encoding="utf-8"))]
+    return [Beat(**row) for row in json.loads(path.read_text(encoding="utf-8-sig"))]  # -sig: files saved by Notepad

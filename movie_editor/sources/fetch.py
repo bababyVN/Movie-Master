@@ -31,6 +31,8 @@ USER_AGENT = "AIMovieEditor/0.1 (documentary rough-cut tool; personal use" + (
 PD_YEAR = date.today().year - 96  # US: works published 95+ years ago are public domain (1930 in 2026)
 COMMONS_WIDTH = 1920  # one of Wikimedia's standard thumbnail sizes (others are rate limited)
 PHOTO_PAUSE_S = 1.0
+MIN_SPEED_BPS = 100 << 10  # a download slower than this over STALL_WINDOW_S is abandoned
+STALL_WINDOW_S = 60
 VIDEO_EXT = (".mp4", ".mkv", ".avi", ".mov", ".mpeg", ".mpg", ".m4v", ".webm")
 
 
@@ -117,12 +119,20 @@ class Http:
         self._wait()
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         done, next_report = 0, 100 << 20
+        window_start, window_bytes = time.monotonic(), 0
         with urllib.request.urlopen(req, timeout=self.timeout_s) as r, part.open("wb") as out:
             while True:
-                chunk = r.read(1 << 20)
+                chunk = r.read(64 << 10)
                 if not chunk:
                     break
                 done += len(chunk)
+                window_bytes += len(chunk)
+                if time.monotonic() - window_start >= STALL_WINDOW_S:
+                    if window_bytes < MIN_SPEED_BPS * STALL_WINDOW_S:
+                        out.close()
+                        part.unlink(missing_ok=True)
+                        raise FetchError(f"too slow ({window_bytes // STALL_WINDOW_S // 1024} KB/s), skipped")
+                    window_start, window_bytes = time.monotonic(), 0
                 if done > max_bytes:
                     out.close()
                     part.unlink(missing_ok=True)

@@ -161,7 +161,7 @@ def save_needs(needs: list[ChapterNeeds], path: Path) -> None:
 
 def load_needs(path: Path) -> list[ChapterNeeds]:
     out = []
-    for row in json.loads(path.read_text(encoding="utf-8")):
+    for row in json.loads(path.read_text(encoding="utf-8-sig")):  # -sig: files saved by Notepad
         row["films"] = [FilmNeed(**f) for f in row.get("films", [])]
         row["events"] = [EventNeed(**e) for e in row.get("events", [])]
         out.append(ChapterNeeds(**row))
