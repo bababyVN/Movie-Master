@@ -221,6 +221,11 @@ class Assigner:
             score = np.where(person > 0, score, score - cfg.wrong_person_penalty)
             if (preferred & (person > 0) & self.usable).any():
                 preferred &= person > 0
+        elif wanted:
+            # Nobody wanted is labelled yet: still never show a DIFFERENT known star (Rita Hayworth in the Mary
+            # Pickford chapter would tell the viewer the wrong story). Unlabelled footage is the fallback.
+            other_star = np.array([bool(s.persons) and not (s.persons & wanted) for s in shots], dtype=bool)
+            score = np.where(other_star, score - cfg.wrong_person_penalty, score)
         if film is not None and film.any():
             score = np.where(film > 0, score, score - cfg.other_film_penalty)
             if (preferred & (film > 0) & self.usable).any():
