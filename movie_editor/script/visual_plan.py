@@ -163,7 +163,9 @@ def parse_answer(answer: str, cues: list[Cue], chapter: Chapter, films: list[Fil
                 film_names.append(film.label)
             elif not film and name not in missing:
                 missing.append(name)
-        persons = [p for p in src.get("persons") or [] if isinstance(p, str)] or chapter_persons or _chapter_person(chapter)
+        persons = [p for p in src.get("persons") or [] if isinstance(p, str)]
+        if not persons and not src.get("archival"):  # a real event with nobody named stays about the event
+            persons = chapter_persons or _chapter_person(chapter)
         queries = [q for q in src.get("queries") or [] if isinstance(q, str) and q.strip()][:4]
         shot = str(src.get("shot") or "any").lower()
         beats.append(Beat(start_id + len(beats), chapter.label, group[0].start_ms, group[-1].end_ms, group[0].index,
