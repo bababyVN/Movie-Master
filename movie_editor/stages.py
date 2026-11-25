@@ -68,7 +68,8 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
 
         if embedder is not None and lib.stage_version(sid, EMBEDDINGS_STAGE) != embedder.model_version:
             from .ai.embedder import save_embeddings
-            progress(f"embeddings: {src.title} ({len(paths)} keyframes)")
+            if not is_image(src.path):
+                progress(f"embeddings: {src.title} ({len(paths)} keyframes)")
             embs = embedder.embed_images(paths)
             save_embeddings(out_dir / "embeddings.npy", embs)
             lib.set_keyframe_emb_rows({k.id: row for row, k in enumerate(keyframes)})
@@ -86,7 +87,7 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
             (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged, "phash": hashes}),
                                                encoding="utf-8")
             lib.mark_stage_done(sid, TEXT_STAGE, TEXT_VERSION)
-            if len(flagged) > 0.2 * len(keyframes):
+            if len(flagged) > 0.2 * len(keyframes) and not is_image(src.path):
                 progress(f"warning: {src.title}: {len(flagged)}/{len(keyframes)} keyframes seem to have burned-in "
                          "subtitles; a clean copy of this film would give better footage")
 
@@ -95,7 +96,8 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
             version = f"{analyzer.model_version}/cluster-default"
             if lib.stage_version(sid, FACES_STAGE) == version:
                 continue
-            progress(f"faces: {src.title}")
+            if not is_image(src.path):
+                progress(f"faces: {src.title}")
             rows, vectors = [], []
             for k, p in zip(keyframes, paths):
                 for det in analyzer.analyze(p):

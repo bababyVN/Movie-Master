@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -24,7 +25,9 @@ from typing import Callable
 
 from .research import ChapterNeeds, EventNeed, FilmNeed
 
-USER_AGENT = "AIMovieEditor/0.1 (documentary rough-cut tool; personal use)"
+# Wikimedia asks automated clients to name themselves with a way to contact the operator.
+USER_AGENT = "AIMovieEditor/0.1 (documentary rough-cut tool; personal use" + (
+    f"; {os.environ['AME_CONTACT']}" if os.environ.get("AME_CONTACT") else "") + ")"
 PD_YEAR = date.today().year - 96  # US: works published 95+ years ago are public domain (1930 in 2026)
 COMMONS_WIDTH = 1920  # one of Wikimedia's standard thumbnail sizes (others are rate limited)
 PHOTO_PAUSE_S = 1.0
@@ -413,24 +416,38 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         with credits.open(encoding="utf-8-sig", newline="") as fh:
             seen_urls = {row.get("source", "") for row in csv.DictReader(fh)}
     results: dict[str, list[Found]] = {}
-    photos_blocked = False
+    photos_blocked = commons_blocked = False
     for n in needs:
         progress(f"sources: {n.label} {n.star or n.title[:40]} -> folder '{n.folder}'")
         items: list[Found] = []
-        try:
-            for film in n.films:
-                if film_location(film, stock) is not None:
-                    continue
-                items += search_film(http, film)
-            for event in n.events:
-                items += search_newsreels(http, event, settings.newsreels_per_event)
-            queries = list(dict.fromkeys(n.photo_queries + [e.photo_query for e in n.events if e.photo_query]))
-            years = [f.year for f in n.films if f.year] + [e.year for e in n.events if e.year]
-            latest = max(years) + 10 if years else None
-            for q in queries:
+
+        def attempt(search, *a, **kw) -> list[Found]:
+            try:
+                return search(http, *a, **kw)
+            except FetchError as exc:  # one failed search does not stop the others
+                progress(f"sources: {n.label}: {exc}")
+                return []
+
+        for film in n.films:
+            if film_location(film, stock) is None:
+                items += attempt(search_film, film)
+        for event in n.events:
+            items += attempt(search_newsreels, event, settings.newsreels_per_event)
+        queries = list(dict.fromkeys(n.photo_queries + [e.photo_query for e in n.events if e.photo_query]))
+        years = [f.year for f in n.films if f.year] + [e.year for e in n.events if e.year]
+        latest = max(years) + 10 if years else None
+        for q in queries:
+            if commons_blocked:
+                break
+            try:
                 items += search_photos(http, q, n.people, settings.photos_per_query, latest_year=latest)
-        except FetchError as exc:
-            progress(f"sources: {n.label}: {exc}")
+            except FetchError as exc:
+                if "429" in str(exc):
+                    commons_blocked = photos_blocked = True
+                    progress("sources: Wikimedia Commons is rate limiting this computer: photo search skipped for "
+                             "this run - run the same command again in an hour")
+                else:
+                    progress(f"sources: {n.label}: {exc}")
         unique, urls = [], set()
         for f in items:  # the same photo can come back for several queries
             if f.page_url not in urls:

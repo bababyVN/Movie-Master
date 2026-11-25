@@ -153,7 +153,9 @@ def prepare_library(args, with_faces: bool = True) -> tuple[object, list[int]]:
         from .ai.faces import FaceAnalyzer
         analyzer = FaceAnalyzer()
     run_ai_stages(lib, ids, progress=lambda m: print(f"analyse: {m}"), embedder=embedder, analyzer=analyzer)
-    print(f"library: {len(ids)} films ready ({time.perf_counter() - t0:.0f}s)")
+    from .media import is_image
+    photos = sum(1 for r in results if r.source_id in ids and is_image(r.path))
+    print(f"library: {len(ids) - photos} films and {photos} photos ready ({time.perf_counter() - t0:.0f}s)")
     lib._embedder = embedder  # type: ignore[attr-defined]  reused for text queries
     return lib, ids
 
