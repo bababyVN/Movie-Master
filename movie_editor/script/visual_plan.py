@@ -3,6 +3,7 @@
 Modes:
   none      heuristic plan, no LLM (offline, for tests and fallbacks)
   manual    writes prompt files; the user pastes them into any chat LLM and saves the answers
+  web       like manual, but the prompts are sent to ChatGPT / Gemini / Claude in the browser automatically
   openrouter / openai / ollama   automatic via an OpenAI-compatible API (cached, spend-limited)
 """
 from __future__ import annotations
@@ -195,8 +196,10 @@ def heuristic_beats(cues: list[Cue], chapter: Chapter, films: list[FilmInfo], st
 
 
 def build_visual_plan(cues: list[Cue], chapters: list[Chapter], films: list[FilmInfo], mode: str, work_dir: Path,
-                      client: ChatClient | None = None, known_persons: list[str] | None = None) -> PlanResult:
+                      client: ChatClient | None = None, known_persons: list[str] | None = None,
+                      web_client=None, progress=print) -> PlanResult:
     work_dir.mkdir(parents=True, exist_ok=True)
+    web_failed = False
     known_persons = known_persons or []
     result = PlanResult([])
     chapter_starts = [c.start_ms for c in chapters]
@@ -215,10 +218,19 @@ def build_visual_plan(cues: list[Cue], chapters: list[Chapter], films: list[Film
             continue
         user = _user_prompt(chapter.title, chunk, films, known_persons)
         name = f"{n:02d}_{chapter.label}"
-        if mode == "manual":
+        if mode in ("manual", "web"):
             answer_path = work_dir / f"answer_{name}.json"
             prompt_path = work_dir / f"prompt_{name}.txt"
-            prompt_path.write_text(SYSTEM_PROMPT + "\n\n" + user + "\n", encoding="utf-8")
+            prompt_text = SYSTEM_PROMPT + "\n\n" + user + "\n"
+            prompt_path.write_text(prompt_text, encoding="utf-8")
+            if (not answer_path.exists() or not answer_path.read_text(encoding="utf-8").strip()) \
+                    and mode == "web" and web_client is not None and not web_failed:
+                try:
+                    progress(f"web: sending {prompt_path.name} ({n}/{len(groups)})")
+                    answer_path.write_text(web_client.ask(prompt_text), encoding="utf-8")
+                except Exception as exc:  # keep going in manual mode for whatever is left
+                    web_failed = True
+                    result.warnings.append(f"web chat stopped at {prompt_path.name}: {exc}")
             if not answer_path.exists() or not answer_path.read_text(encoding="utf-8").strip():
                 answer_path.touch()
                 result.pending_prompts.append(prompt_path)

@@ -73,9 +73,22 @@ def _add_render_args(p):
     p.add_argument("--no-master", action="store_true")
 
 
+def default_browser_profile() -> Path:
+    return Path(os.environ.get("AME_BROWSER_PROFILE") or REPO_DIR.parent / "AME_browser")
+
+
+def _add_web_args(p):
+    p.add_argument("--web-site", default="chatgpt", choices=["chatgpt", "gemini", "claude"],
+                   help="chat website used by --llm web")
+    p.add_argument("--browser-profile", type=Path, default=default_browser_profile(),
+                   help="browser profile that keeps your chat login")
+
+
 def _add_llm_args(p):
-    p.add_argument("--llm", default="manual", choices=["manual", "none", "openrouter", "ollama", "openai"],
-                   help="who reads the script: manual = you paste prompts into any chat AI (free)")
+    p.add_argument("--llm", default="manual", choices=["manual", "web", "none", "openrouter", "ollama", "openai"],
+                   help="who reads the script: manual = you paste prompts into any chat AI (free); "
+                        "web = sent automatically to ChatGPT/Gemini/Claude in your browser (experimental)")
+    _add_web_args(p)
     p.add_argument("--llm-model", default=None, help="e.g. anthropic/claude-sonnet-4.5, google/gemini-2.5-flash, qwen3:8b")
     p.add_argument("--llm-budget", type=float, default=1.0, help="max USD spent on LLM calls per run")
     p.add_argument("--replan", action="store_true", help="ignore an existing visual_plan.json")
@@ -145,7 +158,7 @@ def prepare_library(args, with_faces: bool = True) -> tuple[object, list[int]]:
 
 
 def make_llm_client(args, cache_dir: Path):
-    if args.llm in ("manual", "none"):
+    if args.llm in ("manual", "none", "web"):
         return None
     from .script.llm_client import ChatClient, load_dotenv
     load_dotenv(REPO_DIR / ".env")
@@ -183,9 +196,21 @@ def cmd_run(args) -> int:
         print(f"plan: reusing {plan_path.name} ({len(beats)} beats; use --replan to rebuild)")
     else:
         client = make_llm_client(args, args.out / "llm" / "cache")
-        result = build_visual_plan(doc.valid_cues, detect_chapters(doc.valid_cues), films, args.llm,
-                                   args.out / "llm", client, sorted(known))
+        web_client = None
+        if args.llm == "web":
+            from .script.web_chat import WebChatClient
+            web_client = WebChatClient(args.web_site, args.browser_profile)
+        try:
+            result = build_visual_plan(doc.valid_cues, detect_chapters(doc.valid_cues), films, args.llm,
+                                       args.out / "llm", client, sorted(known), web_client=web_client)
+        finally:
+            if web_client is not None:
+                web_client.close()
+        if web_client is not None and web_client.calls:
+            print(f"web: {web_client.calls} prompts answered by {web_client.site.name}")
         if result.pending_prompts:
+            for w in result.warnings:
+                print(f"plan warning: {w}")
             print("\nACTION NEEDED: the script must be read by an AI chat (free).")
             print(f"For each file below: open it, copy everything into ChatGPT / Claude / Gemini, and paste the JSON")
             print("answer into the matching answer_*.json file in the same folder. Then run the same command again.")
@@ -240,6 +265,24 @@ def cmd_run(args) -> int:
     if args.no_render:
         return 0
     return cmd_render(args, timeline)
+
+
+def cmd_web_login(args) -> int:
+    from .script.web_chat import WebChatClient, WebChatError
+    with WebChatClient(args.web_site, args.browser_profile) as client:
+        try:
+            client._start()
+            client.page.goto(client.site.url, wait_until="domcontentloaded")
+            print(f"web: log in to {client.site.name} in the browser window if asked ...")
+            client._wait_for_input()
+            print(f"web: {client.site.name} chat box found - login OK (saved in {args.browser_profile})")
+            if args.test:
+                answer = client.ask('Answer with JSON only: {"ok": true, "sum": <the value of 2+3>}')
+                print(f"web: test answer {answer}")
+        except WebChatError as exc:
+            print(f"web: {exc}")
+            return 1
+    return 0
 
 
 def cmd_index(args) -> int:
@@ -333,6 +376,10 @@ def main(argv: list[str] | None = None) -> int:
     _add_movies(p); _add_library(p)
     p.add_argument("--top", type=int, default=15)
 
+    p = sub.add_parser("web-login", help="open the chat website once to log in (for --llm web)")
+    _add_web_args(p)
+    p.add_argument("--test", action="store_true", help="also send a tiny test prompt")
+
     p = sub.add_parser("plan", help="SRT -> timeline.json only")
     _add_out(p); _add_plan_args(p)
 
@@ -341,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     handlers = {"run": cmd_run, "index": cmd_index, "faces": cmd_faces, "search": cmd_search,
-                "plan": cmd_plan, "render": cmd_render}
+                "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login}
     try:
         return handlers[args.command](args)
     except MediaToolError as exc:

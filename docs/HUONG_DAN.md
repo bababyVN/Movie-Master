@@ -48,6 +48,7 @@ Chế độ `--llm`:
 | Chế độ | Chi phí | Cách dùng |
 |---|---|---|
 | `manual` (mặc định) | 0 USD | Máy tạo file `llm\prompt_*.txt`. Copy toàn bộ vào ChatGPT/Claude/Gemini, dán câu trả lời JSON vào file `answer_*.json` cùng tên, rồi chạy lại lệnh. |
+| `web` (thử nghiệm) | 0 USD | App tự gửi prompt vào **ChatGPT / Gemini / Claude** trên Chrome của anh/chị và tự lấy câu trả lời. Chọn trang bằng `--web-site chatgpt` (hoặc `gemini`, `claude`). Lần đầu chạy `run.bat web-login --web-site claude` để đăng nhập (ChatGPT dùng được cả khi chưa đăng nhập). ⚠️ Điều khoản của các trang này không cho phép tự động hóa: **có rủi ro bị khóa tài khoản**, nên dùng tài khoản phụ. Nếu trang đòi xác minh/captcha, app dừng chờ anh/chị bấm tay. Nếu hết lượt hoặc lỗi giữa chừng, các prompt còn lại chuyển sang chế độ dán tay. |
 | `openrouter` | vài cent/video | Điền `OPENROUTER_API_KEY` trong `.env`. Chọn model bằng `--llm-model` (tên model xem tại openrouter.ai/models, ví dụ `google/gemini-2.5-flash`). Giới hạn chi phí `--llm-budget 1.0`. |
 | `ollama` | 0 USD | Cần cài Ollama và model, ví dụ `--llm-model qwen3:8b`. Chất lượng thấp hơn. |
 | `none` | 0 USD | Không dùng LLM, chất lượng chọn cảnh thấp nhất. |
