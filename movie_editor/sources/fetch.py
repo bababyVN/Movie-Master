@@ -333,9 +333,17 @@ def download_youtube(url: str, dest: Path, max_bytes: int) -> int:
     opts = {"quiet": True, "no_warnings": True, "noprogress": True, "outtmpl": str(stem) + ".%(ext)s",
             "format": "bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]/b[height<=1080]/b",
             "max_filesize": max_bytes, "retries": 3, "overwrites": False}
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(url, download=True)
-        saved = Path(ydl.prepare_filename(info))
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(url, download=True)
+            saved = Path(ydl.prepare_filename(info))
+    except Exception as exc:
+        if "403" not in str(exc):
+            raise
+        time.sleep(5)  # YouTube sometimes refuses one format: try the plain combined format once
+        with yt_dlp.YoutubeDL({**opts, "format": "b[height<=1080]/b"}) as ydl:
+            info = ydl.extract_info(url, download=True)
+            saved = Path(ydl.prepare_filename(info))
     if not saved.exists():
         raise FetchError("YouTube download produced no file")
     return saved.stat().st_size

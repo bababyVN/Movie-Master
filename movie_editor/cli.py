@@ -440,6 +440,11 @@ def cmd_render(args, timeline: Timeline | None = None) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # titles with emoji must not crash a Windows console
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = argparse.ArgumentParser(prog="movie-editor")
     sub = parser.add_subparsers(dest="command", required=True)
 
