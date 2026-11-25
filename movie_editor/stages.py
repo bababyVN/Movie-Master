@@ -24,7 +24,7 @@ from .media import is_image
 EMBEDDINGS_STAGE = "embeddings"
 FACES_STAGE = "faces"
 TEXT_STAGE = "text"
-TEXT_VERSION = "subs-v1+phash-v1"
+TEXT_VERSION = "subs-v1+phash-v1+blank-v1"
 
 
 def perceptual_hash(img: np.ndarray) -> int:
@@ -56,6 +56,36 @@ def has_burned_subtitles(img: np.ndarray) -> bool:
     return bool(cols > 0.12 and rows.max() > 0.04 * band.shape[1])
 
 
+def is_blank(img: np.ndarray) -> bool:
+    """Nearly featureless frame (grey/coloured card, fog, fade): very low contrast and almost no edges."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    return float(gray.std()) < 9.0 and float(cv2.Laplacian(gray, cv2.CV_32F).var()) < 25.0
+
+
+# Zero-shot "title card / on-screen text" detection with the SigLIP embeddings that already exist.
+# Measured on trailers and film: pure title cards and intertitles score >= 0.04, real scenes <= 0.02.
+TITLE_CARD_PROBES = ["a title card with big letters", "text on a screen", "an intertitle with written words",
+                     "a caption with text over a picture", "a movie poster with a title"]
+SCENE_REFERENCES = ["a scene from a movie with people", "a black and white film still of actors",
+                    "people talking in a room"]
+TITLE_CARD_THRESHOLD = 0.035
+
+
+def flag_title_cards(pool, embed_texts: Callable, threshold: float = TITLE_CARD_THRESHOLD) -> int:
+    """Add the flag 'text' to shots where any keyframe looks like a title card / text overlay. Returns count."""
+    if not len(pool.shots) or pool.embeddings.shape[0] == 0:
+        return 0
+    probes = np.asarray(embed_texts(TITLE_CARD_PROBES), np.float32)
+    refs = np.asarray(embed_texts(SCENE_REFERENCES), np.float32)
+    score = (pool.embeddings @ probes.T).max(1) - (pool.embeddings @ refs.T).max(1)
+    count = 0
+    for shot in pool.shots:
+        if shot.kf_rows and float(score[shot.kf_rows].max()) > threshold:
+            shot.flags = shot.flags | {"text"}
+            count += 1
+    return count
+
+
 def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str], None] = print,
                   embedder=None, analyzer=None) -> None:
     for sid in source_ids:
@@ -76,7 +106,7 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
             lib.mark_stage_done(sid, EMBEDDINGS_STAGE, embedder.model_version)
 
         if lib.stage_version(sid, TEXT_STAGE) != TEXT_VERSION:
-            flagged, hashes = [], {}
+            flagged, blank, hashes = [], [], {}
             for k, p in zip(keyframes, paths):
                 img = _read(p)
                 if img is None:
@@ -84,8 +114,10 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
                 hashes[str(k.id)] = perceptual_hash(img)
                 if has_burned_subtitles(img):
                     flagged.append(k.id)
-            (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged, "phash": hashes}),
-                                               encoding="utf-8")
+                if is_blank(img):
+                    blank.append(k.id)
+            (out_dir / "text.json").write_text(json.dumps({"subtitle_keyframes": flagged, "blank_keyframes": blank,
+                                                           "phash": hashes}), encoding="utf-8")
             lib.mark_stage_done(sid, TEXT_STAGE, TEXT_VERSION)
             if len(flagged) > 0.2 * len(keyframes) and not is_image(src.path):
                 progress(f"warning: {src.title}: {len(flagged)}/{len(keyframes)} keyframes seem to have burned-in "
@@ -281,6 +313,7 @@ def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | Non
         text_path = lib.source_dir(sid) / "text.json"
         text_info = json.loads(text_path.read_text(encoding="utf-8")) if text_path.exists() else {}
         subtitle_kf = set(text_info.get("subtitle_keyframes", []))
+        blank_kf = set(text_info.get("blank_keyframes", []))
         phashes = {int(k): v for k, v in text_info.get("phash", {}).items()}
         kf_by_shot: dict[int, list] = {}
         for k in lib.get_keyframes(sid):
@@ -301,6 +334,8 @@ def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | Non
             if kfs and sum(k.id in subtitle_kf for k in kfs) * 2 >= len(kfs):
                 flags.add("subtitles")
                 subtitle_shots.add(shot.id)
+            if kfs and sum(k.id in blank_kf for k in kfs) * 2 >= len(kfs):
+                flags.add("blank")
             shots.append(PoolShot(shot.id, sid, src.path, _film_label(src), shot.start_ms, shot.end_ms,
                                   frozenset(flags), float(shot.quality), shot.scene_group, persons,
                                   any(k.id in faces_by_kf for k in kfs),

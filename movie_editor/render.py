@@ -206,16 +206,33 @@ def render_one(clip: TimelineClip, clips_dir: Path, settings: RenderSettings) ->
                 continue
             check = verify_clip(tmp, clip.frames, settings)
             if check.ok:
-                os.replace(tmp, out)
+                _retry_windows_lock(lambda: os.replace(tmp, out))
                 status = "padded" if kw.get("pad") else "ok"
                 return ClipOutcome(clip.filename, status, name, check.frames, errors, time.perf_counter() - started)
             errors.append(f"{name}: {'; '.join(check.problems)}")
         return ClipOutcome(clip.filename, "failed", "", None, errors, time.perf_counter() - started)
     finally:
-        if tmp.exists():
-            tmp.unlink()
+        _remove_quietly(tmp)
         if clip.status != "assigned":
-            (clips_dir / (clip.filename[:-4] + ".placeholder.txt")).unlink(missing_ok=True)
+            _remove_quietly(clips_dir / (clip.filename[:-4] + ".placeholder.txt"))
+
+
+def _retry_windows_lock(action, attempts: int = 10, wait_s: float = 0.5):
+    """Windows: a virus scanner or indexer may hold a fresh file for a moment; wait instead of failing."""
+    for attempt in range(attempts):
+        try:
+            return action()
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(wait_s)
+
+
+def _remove_quietly(path: Path) -> None:
+    try:
+        _retry_windows_lock(lambda: path.unlink(missing_ok=True))
+    except OSError:
+        pass  # a leftover temp file is harmless: it is cleaned at the start of the next render
 
 
 def render_timeline(timeline: Timeline, out_dir: Path, settings: RenderSettings, workers: int = 6,
@@ -223,7 +240,7 @@ def render_timeline(timeline: Timeline, out_dir: Path, settings: RenderSettings,
     clips_dir = out_dir / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
     for stale in clips_dir.glob("*.part.mp4"):
-        stale.unlink()
+        _remove_quietly(stale)
     state_path = out_dir / "render_state.json"
     state: dict = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     lock = threading.Lock()
@@ -247,7 +264,10 @@ def render_timeline(timeline: Timeline, out_dir: Path, settings: RenderSettings,
         futures = {executor.submit(render_one, clip, clips_dir, settings): clip for clip in todo}
         for future in as_completed(futures):
             clip = futures[future]
-            outcome = future.result()
+            try:
+                outcome = future.result()
+            except OSError as exc:  # e.g. a file locked by CapCut / a virus scanner: retry on the next run
+                outcome = ClipOutcome(clip.filename, "failed", "", None, [f"{type(exc).__name__}: {exc}"])
             clip.render_status = outcome.status
             with lock:
                 state[clip.filename] = {"hash": clip_hash(clip, settings), "status": outcome.status,
@@ -300,7 +320,7 @@ def concat_master(timeline: Timeline, out_dir: Path, settings: RenderSettings) -
         tmp.unlink(missing_ok=True)
         return {"ok": False, "error": result.stderr.strip()[-500:]}
     check = verify_clip(tmp, timeline.total_frames, settings, decode=False)
-    os.replace(tmp, master)
+    _retry_windows_lock(lambda: os.replace(tmp, master))
     list_path.unlink(missing_ok=True)
     return {"ok": check.ok, "frames": check.frames, "expected_frames": timeline.total_frames,
             "problems": check.problems}

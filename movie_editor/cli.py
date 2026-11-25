@@ -242,6 +242,10 @@ def cmd_run(args) -> int:
         for line in apply_folder_locks(beats, detect_chapters(doc.valid_cues), groups):
             print(f"folders: {line}")
     pool, extras = build_pool(lib, ids, folder_of, {p.lower() for b in beats for p in b.persons})
+    from .stages import flag_title_cards
+    cards = flag_title_cards(pool, lib._embedder.embed_texts)  # type: ignore[attr-defined]
+    blank = sum(1 for s in pool.shots if "blank" in s.flags)
+    print(f"pool: skipping {cards} shots with title cards / on-screen text and {blank} blank shots")
     print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
           f"{len(pool.labeled_persons)} named people")
     t0 = time.perf_counter()

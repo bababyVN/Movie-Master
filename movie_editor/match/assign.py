@@ -62,8 +62,9 @@ class MatchConfig:
     w_film: float = 0.15
     w_quality: float = 0.05
     top_k: int = 60
+    folder_top_k: int = 400  # candidates per clip from the chapter's own folder (tiers 2-3)
     margin_ms: int = 160
-    excluded_flags: frozenset[str] = frozenset({"black", "credits", "blurry"})
+    excluded_flags: frozenset[str] = frozenset({"black", "credits", "blurry", "text", "blank"})
     span_penalty: float = 0.08
     dup_threshold: float = 0.97  # measured on a real film: >=0.97 are near-identical frames only
     phash_max_distance: int = 8  # same still/frame with different captions: 0-2 bits; random pairs: >10
@@ -413,7 +414,7 @@ class Assigner:
             scores, best_t, preferred = vector_cache[key]
             self.best_time[pos] = best_t
             self.preferred[pos] = preferred
-            k = min(self.cfg.top_k, int(self.usable.sum()))
+            k = min(self.cfg.top_k, int(self.usable.sum()))  # per tier; see folder_top_k below
             if k <= 0:
                 self.candidates[pos] = []
                 continue
@@ -421,7 +422,9 @@ class Assigner:
             for tier in np.unique(preferred):  # top-k per tier, so a fallback tier always has candidates
                 idx = np.flatnonzero((preferred == tier) & (scores >= 0))
                 if idx.size:
-                    kk = min(k, idx.size)
+                    # The chapter's own folder gets a much deeper list: a long chapter must be able to use all of
+                    # its footage before anything from another folder is considered.
+                    kk = min(self.cfg.folder_top_k if tier >= 4 else k, idx.size)
                     picks.append(idx[np.argpartition(-scores[idx], kk - 1)[:kk]])
             top = np.concatenate(picks) if picks else np.zeros(0, dtype=np.int64)
             top = top[np.lexsort((-scores[top], -preferred[top].astype(np.int16)))]
