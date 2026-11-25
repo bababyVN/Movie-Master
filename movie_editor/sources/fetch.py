@@ -184,6 +184,10 @@ def _title_query(title: str) -> str:
     return 'title:("' + re.sub(r'["\\]', " ", title).strip() + '")'
 
 
+_NOT_THE_FILM = re.compile(r"\b(review|reviews|making of|making off|clip|clips|extrait|scene|scenes|taping|reaction|"
+                           r"tribute|explained|analysis|re imagined|remake|parody|podcast|commentary|audio|radio)\b")
+
+
 def search_film(http: Http, film: FilmNeed) -> list[Found]:
     """Best film copy and best trailer for one film (each may be missing)."""
     docs = _ia_search(http, f"{_title_query(film.title)} AND mediatype:movies")
@@ -195,6 +199,11 @@ def search_film(http: Http, film: FilmNeed) -> list[Found]:
         if f" {key} " not in f" {nt} " or "colorized" in nt or "colourized" in nt:
             continue
         year = _item_year(d)
+        if _NOT_THE_FILM.search(nt.replace(key, " ")):
+            continue  # reviews, making-of, clips: not usable as the film
+        title_years = [int(y) for y in re.findall(r"\b(?:18|19|20)\d\d\b", nt)]
+        if film.year and title_years and all(abs(y - film.year) > 1 for y in title_years):
+            continue  # "Road House (1989) Trailer" for the 1948 film
         if "trailer" in nt:
             # "Cover Girl 1944 720p Trailer", "ROMAN HOLIDAY trailer": the title must start with the film's name
             if not re.match(rf"^(?:\d{{4}} )?{re.escape(key)}\b", nt):
@@ -217,15 +226,22 @@ def search_film(http: Http, film: FilmNeed) -> list[Found]:
     return out
 
 
-def search_newsreels(http: Http, event: EventNeed, limit: int = 2) -> list[Found]:
+def search_newsreels(http: Http, event: EventNeed, limit: int = 2, people: list[str] | None = None) -> list[Found]:
+    """Universal Newsreels for an event: its keywords first; if nothing, a person named in the event + year."""
     words = re.sub(r'["\\()]', " ", event.newsreel_query or event.what).split()
     if not words:
         return []
-    query = "(" + " AND ".join(words[:5]) + ") AND collection:(universal_newsreels)"
-    if event.year:
-        query += f" AND year:[{event.year - 1} TO {event.year + 1}]"
+    years = f" AND year:[{event.year - 1} TO {event.year + 1}]" if event.year else ""
+    queries = ["(" + " AND ".join(words[:4]) + ")"]
+    named = [p for p in people or [] if _norm(p) and f" {_norm(p)} " in f" {_norm(event.what)} "]
+    queries += [f'"{p}"' for p in named[:2]]
+    docs: list[dict] = []
+    for q in queries:
+        docs = _ia_search(http, f"{q} AND collection:(universal_newsreels){years}", rows=limit * 3)
+        if docs:
+            break
     out = []
-    for d in _ia_search(http, query, rows=limit * 3):
+    for d in docs:
         year = _item_year(d)
         status, licence = archive_licence(d.get("licenseurl"), year)
         out.append(Found("newsreel", event.what, str(d.get("title") or d["identifier"]),
@@ -432,7 +448,7 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
             if film_location(film, stock) is None:
                 items += attempt(search_film, film)
         for event in n.events:
-            items += attempt(search_newsreels, event, settings.newsreels_per_event)
+            items += attempt(search_newsreels, event, settings.newsreels_per_event, n.people)
         queries = list(dict.fromkeys(n.photo_queries + [e.photo_query for e in n.events if e.photo_query]))
         years = [f.year for f in n.films if f.year] + [e.year for e in n.events if e.year]
         latest = max(years) + 10 if years else None

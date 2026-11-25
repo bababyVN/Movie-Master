@@ -70,7 +70,11 @@ def test_film_search_rejects_wrong_uploads():
             {"identifier": "colour", "title": "Champion 1949 colorized", "year": "1949", "downloads": 99999},
             {"identifier": "tr", "title": "Champion 1949 Trailer", "downloads": 5,
              "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"},
-            {"identifier": "tr2", "title": "Show Champion trailer", "downloads": 50}]
+            {"identifier": "tr2", "title": "Show Champion trailer", "downloads": 50},
+            {"identifier": "rev", "title": "Champion (1949) - Movie Review", "year": "1949", "downloads": 99999,
+             "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"},
+            {"identifier": "tr3", "title": "Champion (1989) Trailer", "downloads": 99999,
+             "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"}]
     found = search_film(StubHttp(ia_docs=docs), FilmNeed("Champion", 1949, ["Kirk Douglas"]))
     assert [(f.kind, f.identifier, f.status) for f in found] == [("film", "champ", "unverified"), ("trailer", "tr", "ok")]
 
