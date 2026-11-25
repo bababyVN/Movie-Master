@@ -35,6 +35,10 @@ class FetchError(RuntimeError):
     pass
 
 
+class RateLimited(FetchError):
+    """The site wants us to stop for a long time: skip that site for the rest of the run."""
+
+
 @dataclass
 class Found:
     kind: str  # film | trailer | newsreel | photo
@@ -97,6 +101,8 @@ class Http:
                     raise FetchError(f"HTTP {exc.code}") from exc
                 wait = exc.headers.get("Retry-After", "")
                 wait_s = int(wait) if wait.isdigit() else 15 * (attempt + 1)
+                if wait_s > 120:
+                    raise RateLimited(f"the server asks to wait {wait_s // 60} min") from exc
                 if progress:
                     progress(f"  server busy, waiting {wait_s}s ...")
                 time.sleep(min(wait_s, 120))
@@ -407,6 +413,7 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         with credits.open(encoding="utf-8-sig", newline="") as fh:
             seen_urls = {row.get("source", "") for row in csv.DictReader(fh)}
     results: dict[str, list[Found]] = {}
+    photos_blocked = False
     for n in needs:
         progress(f"sources: {n.label} {n.star or n.title[:40]} -> folder '{n.folder}'")
         items: list[Found] = []
@@ -435,6 +442,8 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         for f in unique:
             if f.status != "ok" and not settings.allow_unverified:
                 continue
+            if f.kind == "photo" and photos_blocked:
+                continue
             if f.page_url in seen_urls:
                 f.file = "(downloaded before)"
                 continue
@@ -459,6 +468,13 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
                      "searched_for": f.need, "chapter": n.label}, indent=1, ensure_ascii=False), encoding="utf-8")
                 _append_credit(credits, n, f)
                 seen_urls.add(f.page_url)
+            except RateLimited as exc:
+                if f.kind == "photo":
+                    photos_blocked = True
+                    progress(f"sources: Wikimedia is rate limiting ({exc}): no more photos this run - "
+                             "run the same command again later, downloaded files are kept")
+                else:
+                    progress(f"sources: failed {f.title[:60]}: {exc}")
             except (FetchError, OSError) as exc:
                 progress(f"sources: failed {f.title[:60]}: {exc}")
     return results

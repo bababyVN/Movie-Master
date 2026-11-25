@@ -146,6 +146,24 @@ def test_folders_stock_and_download(tmp_path):
     assert "Gilda (1946)" in text and "đã tải" in text
 
 
+def test_rate_limit_stops_photo_downloads_for_the_run(tmp_path):
+    from movie_editor.sources.fetch import RateLimited
+
+    class Limited(StubHttp):
+        def download(self, url, dest, max_bytes, progress=None):
+            self.downloads.append(url)
+            raise RateLimited("wait 10 min")
+
+    root = tmp_path / "films"
+    root.mkdir()
+    cues = text_to_cues(SCRIPT)
+    needs, _, _ = research_chapters(cues, detect_chapters(cues), "none", tmp_path / "llm")
+    assign_folders(needs, root)
+    http = Limited(commons_pages=[_page("Rita Hayworth 1944.jpg"), _page("Rita Hayworth 1946.jpg")])
+    collect_sources_for(needs, root, {}, FetchSettings(download=True), http, progress=lambda m: None)
+    assert len(http.downloads) == 1
+
+
 def test_unverified_items_need_permission(tmp_path):
     root = tmp_path / "films"
     root.mkdir()
