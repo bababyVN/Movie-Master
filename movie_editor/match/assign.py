@@ -467,7 +467,7 @@ class Assigner:
         return result
 
     # ---------- main ----------
-    def run(self) -> MatchStats:
+    def _prepare_candidates(self) -> list[int]:
         clips = self.tl.clips
         for pos, clip in enumerate(clips):
             mid = frame_to_ms((clip.start_frame + clip.end_frame) // 2, self.fps)
@@ -475,15 +475,11 @@ class Assigner:
         beat_scores = self._beat_scores()
         empty_t = np.zeros(len(self.pool.shots), dtype=np.int64)
         vector_cache: dict[tuple[int | None, int | None], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
-        stats = MatchStats()
+        locked_positions: list[int] = []
 
         for pos, clip in enumerate(clips):
             if clip.locked:
-                stats.locked += 1
-                if clip.shot_id is not None:
-                    for i, s in enumerate(self.pool.shots):
-                        if s.shot_id == clip.shot_id:
-                            self.used_shots.add(i)
+                locked_positions.append(pos)
                 continue
             beat = self.clip_beat[pos]
             key = beat.beat_id if beat else None
@@ -512,6 +508,47 @@ class Assigner:
             top = np.concatenate(picks) if picks else np.zeros(0, dtype=np.int64)
             top = top[np.lexsort((-scores[top], -preferred[top].astype(np.int16)))]
             self.candidates[pos] = [(float(scores[i]), int(i)) for i in top if scores[i] >= 0]
+        return locked_positions
+
+    def hydrate_from_timeline(self) -> None:
+        """Populate candidate lists and current assignments from an already-matched Timeline (for VLM rerank)."""
+        self._prepare_candidates()
+        shot_by_id = {s.shot_id: i for i, s in enumerate(self.pool.shots)}
+        margin = self.cfg.margin_ms
+        for pos, clip in enumerate(self.tl.clips):
+            if clip.status != "assigned" or clip.shot_id not in shot_by_id:
+                continue
+            shot_index = shot_by_id[clip.shot_id]
+            start_ms = clip.source_start_ms if clip.source_start_ms is not None else self.pool.shots[shot_index].start_ms
+            duration = self._clip_duration_ms(clip)
+            end_ms = start_ms + duration
+            consumed = [shot_index]
+            cursor = shot_index
+            while self.pool.shots[cursor].end_ms - margin < end_ms:
+                nxt = self.pool.next_in_source[cursor]
+                if nxt is None:
+                    break
+                cursor = nxt
+                consumed.append(cursor)
+            spans_cut = len(consumed) > 1 or clip.confidence == "spans_cut"
+            window = Window(shot_index, start_ms, tuple(consumed), spans_cut)
+            if clip.locked:
+                self.used_shots.update(window.consumed)
+                continue
+            base = float(clip.match_score) if clip.match_score is not None else 0.5
+            self._take(pos, window, base)
+
+    def run(self) -> MatchStats:
+        clips = self.tl.clips
+        stats = MatchStats()
+        locked_positions = self._prepare_candidates()
+        for pos in locked_positions:
+            clip = clips[pos]
+            stats.locked += 1
+            if clip.shot_id is not None:
+                for i, s in enumerate(self.pool.shots):
+                    if s.shot_id == clip.shot_id:
+                        self.used_shots.add(i)
 
         def scarcity(pos: int) -> tuple[int, float]:
             cands = self.candidates.get(pos, [])

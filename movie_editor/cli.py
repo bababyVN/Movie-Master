@@ -90,13 +90,25 @@ def _add_web_args(p):
 
 
 def _add_llm_args(p):
-    p.add_argument("--llm", default="manual", choices=["manual", "web", "none", "openrouter", "ollama", "openai"],
+    p.add_argument("--llm", default="manual",
+                   choices=["manual", "web", "none", "gemini", "openrouter", "ollama", "openai"],
                    help="who reads the script: manual = you paste prompts into any chat AI (free); "
                         "web = sent automatically to ChatGPT/Gemini/Claude in your browser (experimental)")
     _add_web_args(p)
-    p.add_argument("--llm-model", default=None, help="e.g. anthropic/claude-sonnet-4.5, google/gemini-2.5-flash, qwen3:8b")
+    p.add_argument("--llm-model", default=None, help="e.g. gemini-2.5-flash, anthropic/claude-sonnet-4.5, qwen3:8b")
     p.add_argument("--llm-budget", type=float, default=1.0, help="max USD spent on LLM calls per run")
     p.add_argument("--replan", action="store_true", help="ignore an existing visual_plan.json")
+
+
+def _add_vlm_args(p, default_vlm: str = "none"):
+    p.add_argument("--vlm", default=default_vlm, choices=["none", "manual", "gemini", "openrouter", "openai", "ollama"],
+                   help="AI Director contact-sheet reranker (none | manual | gemini | openrouter | openai | ollama)")
+    p.add_argument("--vlm-model", default=None, help="vision model override (e.g. gemini-2.5-flash, qwen2.5vl:7b)")
+    p.add_argument("--vlm-scope", default="smart", choices=["smart", "all", "low"],
+                   help="which clips to review: smart (openings + uncertain, default), all, or low")
+    p.add_argument("--vlm-budget", type=float, default=1.0, help="max USD spent on VLM reranking per run")
+    p.add_argument("--vlm-batch", type=int, default=5, help="clips per contact sheet image")
+    p.add_argument("--vlm-candidates", type=int, default=6, help="candidate shots per clip on the sheet")
 
 
 # ------------------------------------------------------------------ helpers
@@ -178,8 +190,71 @@ def make_llm_client(args, cache_dir: Path):
         return None
     from .script.llm_client import ChatClient, load_dotenv
     load_dotenv(REPO_DIR / ".env")
-    defaults = {"openrouter": "google/gemini-2.5-flash", "openai": "gpt-4.1-mini", "ollama": "qwen3:8b"}
+    defaults = {
+        "gemini": "gemini-2.5-flash",
+        "openrouter": "google/gemini-2.5-flash",
+        "openai": "gpt-4.1-mini",
+        "ollama": "qwen3:8b",
+    }
     return ChatClient(args.llm, args.llm_model or defaults[args.llm], cache_dir, max_cost_usd=args.llm_budget)
+
+
+def make_vlm_client(args, cache_dir: Path):
+    if args.vlm in ("none", "manual"):
+        return None
+    from .script.llm_client import ChatClient, load_dotenv
+    load_dotenv(REPO_DIR / ".env")
+    defaults = {
+        "gemini": "gemini-2.5-flash",
+        "openrouter": "google/gemini-2.5-flash",
+        "openai": "gpt-4.1-mini",
+        "ollama": "qwen2.5vl:7b",
+    }
+    return ChatClient(args.vlm, args.vlm_model or defaults[args.vlm], cache_dir, max_cost_usd=args.vlm_budget)
+
+
+def _thumb_for_shot(extras):
+    def resolve(shot_id: int, target_ms: int):
+        options = extras.thumbs.get(shot_id)
+        if not options:
+            return None
+        return min(options, key=lambda o: abs(o[0] - target_ms))[1]
+    return resolve
+
+
+def _run_vlm_rerank(args, assigner, extras, timeline: Timeline, beats) -> bool:
+    """Run VLM contact-sheet reranker if enabled. Returns True when waiting for manual user answers."""
+    from .match.vlm_rerank import RerankConfig, rerank_timeline
+    from .report.html_report import write_missing, write_report
+    from .stages import thumb_resolver
+
+    if getattr(args, "vlm", "none") == "none":
+        return False
+    cfg = RerankConfig(scope=args.vlm_scope, batch_size=args.vlm_batch, num_candidates=args.vlm_candidates)
+    vlm_client = make_vlm_client(args, args.out / "vlm" / "cache")
+    t0 = time.perf_counter()
+    vstats = rerank_timeline(assigner, _thumb_for_shot(extras), args.vlm, args.out / "vlm",
+                             client=vlm_client, config=cfg)
+    for w in vstats.warnings:
+        print(f"vlm warning: {w}")
+    print(f"vlm: reviewed {vstats.selected_clips} clips in {vstats.batches_total} sheet(s) -> "
+          f"{vstats.swapped} swapped, {vstats.kept} kept, {vstats.rejected} rejected, {vstats.skipped} skipped "
+          f"({time.perf_counter() - t0:.1f}s)")
+    if vlm_client:
+        u = vlm_client.usage
+        print(f"vlm api: {u.calls} calls ({u.cached} cached), "
+              f"{u.prompt_tokens}+{u.completion_tokens} tokens, ${u.cost_usd:.4f}")
+    timeline.save(args.out)
+    write_report(timeline, beats, args.out, thumb_resolver(extras, timeline.fps))
+    write_missing(timeline, beats, args.out)
+    if vstats.pending_sheets:
+        print("\nACTION NEEDED: AI Director contact sheets generated for manual review (free).")
+        print("For each sheet below, upload sheet_XXX.jpg + paste prompt_XXX.txt into Gemini/ChatGPT,")
+        print("and save the JSON reply into the matching answer_XXX.json file, then re-run the same command:")
+        for sp in vstats.pending_sheets:
+            print(f"  {sp}  ->  {sp.with_name(sp.name.replace('sheet_', 'answer_').replace('.jpg', '.json'))}")
+        return True
+    return False
 
 
 # ------------------------------------------------------------------ commands
@@ -264,7 +339,8 @@ def cmd_run(args) -> int:
     print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
           f"{len(pool.labeled_persons)} named people")
     t0 = time.perf_counter()
-    stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts, config=profile.match).run()  # type: ignore[attr-defined]
+    assigner = Assigner(timeline, beats, pool, lib._embedder.embed_texts, config=profile.match)  # type: ignore[attr-defined]
+    stats = assigner.run()
     mz = sum(1 for c in timeline.clips if c.micro_zoom)
     sizes = Counter(s.shot_size for s in pool.shots)
     print(f"pool shot sizes: {dict(sizes)}")
@@ -294,10 +370,46 @@ def cmd_run(args) -> int:
     timeline.save(args.out)
     write_report(timeline, beats, args.out, thumb_resolver(extras, timeline.fps))
     write_missing(timeline, beats, args.out)
+    if _run_vlm_rerank(args, assigner, extras, timeline, beats):
+        print(f"report: {args.out / 'report.html'}")
+        return EXIT_NEEDS_USER
     print(f"report: {args.out / 'report.html'}")
     if args.no_render:
         return 0
     return cmd_render(args, timeline)
+
+
+def cmd_rerank(args) -> int:
+    from .chapters import detect_chapters
+    from .folders import apply_folder_locks, parse_folder, source_folder
+    from .match.assign import Assigner
+    from .script.visual_plan import load_plan
+    from .srt import load_srt
+    from .stages import build_pool, flag_title_cards
+
+    profile = get_mode(getattr(args, "mode", DEFAULT_MODE))
+    timeline = Timeline.load(args.out)
+    plan_path = args.out / "visual_plan.json"
+    beats = load_plan(plan_path) if plan_path.exists() else []
+    lib, ids = prepare_library(args, with_faces=False)
+    folder_of = {sid: source_folder(lib.get_source(sid).path, args.movies) for sid in ids}
+    groups = [parse_folder(name) for name in sorted({f for f in folder_of.values() if f})]
+    if groups and beats:
+        srt_path = Path(timeline.srt_path) if timeline.srt_path else None
+        chapters = detect_chapters(load_srt(srt_path).valid_cues) if srt_path and srt_path.is_file() else []
+        if chapters:
+            apply_folder_locks(beats, chapters, groups)
+    pool, extras = build_pool(lib, ids, folder_of, {p.lower() for b in beats for p in b.persons})
+    flag_title_cards(pool, lib._embedder.embed_texts)  # type: ignore[attr-defined]
+    assigner = Assigner(timeline, beats, pool, lib._embedder.embed_texts, config=profile.match)  # type: ignore[attr-defined]
+    assigner.hydrate_from_timeline()
+    if _run_vlm_rerank(args, assigner, extras, timeline, beats):
+        print(f"report: {args.out / 'report.html'}")
+        return EXIT_NEEDS_USER
+    print(f"report: {args.out / 'report.html'}")
+    if args.render:
+        return cmd_render(args, timeline)
+    return 0
 
 
 def cmd_sources(args) -> int:
@@ -472,7 +584,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("run", help="SRT + movies -> numbered clips (full pipeline)")
     _add_out(p); _add_plan_args(p); _add_movies(p); _add_library(p); _add_render_args(p); _add_llm_args(p)
+    _add_vlm_args(p, default_vlm="none")
     p.add_argument("--no-render", action="store_true", help="stop after matching (review report.html first)")
+
+    p = sub.add_parser("rerank", help="run AI Director visual rerank on an existing timeline.json")
+    _add_out(p); _add_movies(p); _add_library(p); _add_render_args(p)
+    p.add_argument("--mode", default=DEFAULT_MODE, choices=MODE_NAMES, help="matching mode profile")
+    _add_vlm_args(p, default_vlm="manual")
+    p.add_argument("--render", action="store_true", help="re-render swapped clips after reranking")
 
     p = sub.add_parser("index", help="analyse films into the library")
     _add_movies(p); _add_library(p)
@@ -511,8 +630,9 @@ def main(argv: list[str] | None = None) -> int:
     _add_out(p); _add_render_args(p)
 
     args = parser.parse_args(argv)
-    handlers = {"run": cmd_run, "index": cmd_index, "faces": cmd_faces, "search": cmd_search,
-                "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login, "sources": cmd_sources}
+    handlers = {"run": cmd_run, "rerank": cmd_rerank, "index": cmd_index, "faces": cmd_faces,
+                "search": cmd_search, "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login,
+                "sources": cmd_sources}
     try:
         return handlers[args.command](args)
     except MediaToolError as exc:

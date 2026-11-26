@@ -21,6 +21,7 @@ h1{font-size:20px} h2{font-size:16px;margin-top:28px;border-bottom:1px solid #33
 .card.low{border-color:#c90} .card.missing{border-color:#d33} .card.spans_cut{border-color:#557}
 .ph{width:230px;height:130px;background:#402020;display:flex;align-items:center;justify-content:center;color:#f88}
 .n{color:#fff;font-weight:bold} .muted{color:#999} .narr{max-height:58px;overflow:hidden}
+.vlm-kept{color:#6d9} .vlm-swapped{color:#5cf;font-weight:bold} .vlm-rejected{color:#f84;font-weight:bold}
 """
 
 
@@ -57,11 +58,17 @@ def write_report(timeline: Timeline, beats: list[Beat], out_dir: Path,
         if clip.status == "assigned" and clip.source_start_ms is not None:
             src = f"{html.escape(clip.film or Path(clip.source_path or '').name)} @ {format_timestamp(clip.source_start_ms)}"
         score = f" · score {clip.match_score:.2f}" if clip.match_score is not None else ""
+        vlm_html = ""
+        if clip.vlm_status:
+            vlm_cls = f"vlm-{clip.vlm_status}" if clip.vlm_status in ("kept", "swapped", "rejected") else "muted"
+            reason = f": {html.escape(clip.vlm_reason)}" if clip.vlm_reason else ""
+            vlm_html = f"<div class='{vlm_cls}'>AI Director ({html.escape(clip.vlm_status)}){reason}</div>"
         parts.append(
             f"<div class='card {state}'>{image}<div><span class='n'>{html.escape(clip.filename)}</span> "
             f"<span class='muted'>{format_timestamp(frame_to_ms(clip.start_frame, fps))} · "
             f"{clip.frames / fps:.2f}s{score}</span></div><div class='muted'>{src}</div>"
             f"<div class='narr'>{html.escape(clip.narration)}</div>"
+            f"{vlm_html}"
             f"<div class='muted'>{html.escape(' | '.join(clip.queries[:2]))}</div></div>")
     if current_chapter is not None:
         parts.append("</div>")

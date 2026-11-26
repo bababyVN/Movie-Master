@@ -40,6 +40,8 @@ class TimelineClip:
     queries: list[str] = field(default_factory=list)
     alternatives: list[dict] = field(default_factory=list)
     micro_zoom: bool = False
+    vlm_status: str = ""  # "" | kept | swapped | rejected
+    vlm_reason: str = ""
 
     @property
     def frames(self) -> int:
