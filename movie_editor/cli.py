@@ -20,11 +20,12 @@ os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 from .media import MediaToolError, collect_sources, probe_audio_seconds, probe_source
+from .modes import DEFAULT_MODE, MODE_NAMES, get_mode
 from .render import RenderSettings, concat_master, render_timeline
-from .segmentation import SegmentationConfig
 from .srt import load_srt
 from .timebase import fps_to_str, ms_to_frame, parse_fps, seconds_to_frame
 from .timeline import Timeline, atomic_write_text, build_timeline
@@ -58,13 +59,16 @@ def _add_movies(p, required=True):
 
 
 def _add_plan_args(p):
+    p.add_argument("--mode", default=DEFAULT_MODE, choices=MODE_NAMES,
+                   help="editing style: top15 (fast documentary, default), review (1.4-4.8s chronological movie review), "
+                        "cinematic (emotional essay), classic (legacy 3-5s)")
     p.add_argument("--srt", required=True, type=Path)
     p.add_argument("--voice", type=Path, help="optional voice file; defines exact total length")
     p.add_argument("--tail-ms", type=int, default=0, help="extra footage after the last subtitle (no voice)")
     p.add_argument("--fps", default="24")
     p.add_argument("--resolution", default="1920x1080")
-    p.add_argument("--min-sec", type=float, default=3.0)
-    p.add_argument("--max-sec", type=float, default=5.0)
+    p.add_argument("--min-sec", type=float, default=None, help="override minimum clip duration in seconds")
+    p.add_argument("--max-sec", type=float, default=None, help="override maximum clip duration in seconds")
 
 
 def _add_render_args(p):
@@ -97,6 +101,8 @@ def _add_llm_args(p):
 
 # ------------------------------------------------------------------ helpers
 def build_plan_timeline(args) -> Timeline:
+    profile = get_mode(getattr(args, "mode", DEFAULT_MODE))
+    print(f"mode: {profile.name} - {profile.description}")
     fps = parse_fps(args.fps)
     width, height = _parse_resolution(args.resolution)
     doc = load_srt(args.srt)
@@ -112,9 +118,16 @@ def build_plan_timeline(args) -> Timeline:
             print("warning: voice is shorter than the last subtitle")
     else:
         total_frames = ms_to_frame(doc.end_ms + args.tail_ms, fps)
-    mid = int(round((args.min_sec + args.max_sec) / 2 * 1000))
-    config = SegmentationConfig(min_ms=int(args.min_sec * 1000), max_ms=int(args.max_sec * 1000),
-                                pref_low_ms=mid - 500, pref_high_ms=mid + 500)
+    config = profile.segmentation
+    if args.min_sec is not None or args.max_sec is not None:
+        min_ms = int(round(args.min_sec * 1000)) if args.min_sec is not None else config.min_ms
+        max_ms = int(round(args.max_sec * 1000)) if args.max_sec is not None else config.max_ms
+        if max_ms < min_ms:
+            max_ms = min_ms
+        mid = (min_ms + max_ms) // 2
+        span = max(250, (max_ms - min_ms) // 4)
+        config = replace(config, min_ms=min_ms, max_ms=max_ms,
+                         pref_low_ms=max(min_ms, mid - span), pref_high_ms=min(max_ms, mid + span))
     timeline = build_timeline(doc, fps, total_frames, width, height, config, str(args.srt))
     lengths = [c.frames for c in timeline.clips]
     print(f"timeline: {len(lengths)} clips, {total_frames} frames @ {fps_to_str(fps)}, "
@@ -177,6 +190,7 @@ def cmd_run(args) -> int:
     from .script.visual_plan import FilmInfo, build_visual_plan, load_plan, save_plan
     from .stages import build_pool, thumb_resolver
 
+    profile = get_mode(getattr(args, "mode", DEFAULT_MODE))
     timeline = build_plan_timeline(args)
     doc = timeline._doc  # type: ignore[attr-defined]
     lib, ids = prepare_library(args)
@@ -213,7 +227,8 @@ def cmd_run(args) -> int:
             web_client = WebChatClient(args.web_site, args.browser_profile)
         try:
             result = build_visual_plan(doc.valid_cues, detect_chapters(doc.valid_cues), films, args.llm,
-                                       args.out / "llm", client, sorted(known), web_client=web_client)
+                                       args.out / "llm", client, sorted(known), web_client=web_client,
+                                       system_prompt=profile.system_prompt)
         finally:
             if web_client is not None:
                 web_client.close()
@@ -249,9 +264,12 @@ def cmd_run(args) -> int:
     print(f"pool: {len(pool.shots)} shots, {pool.embeddings.shape[0]} keyframes, "
           f"{len(pool.labeled_persons)} named people")
     t0 = time.perf_counter()
-    stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts).run()  # type: ignore[attr-defined]
-    print(f"match: {stats.assigned} assigned ({stats.photos} photos), {stats.low_confidence} low confidence, "
-          f"{stats.placeholders} missing ({time.perf_counter() - t0:.1f}s)")
+    stats = Assigner(timeline, beats, pool, lib._embedder.embed_texts, config=profile.match).run()  # type: ignore[attr-defined]
+    mz = sum(1 for c in timeline.clips if c.micro_zoom)
+    sizes = Counter(s.shot_size for s in pool.shots)
+    print(f"pool shot sizes: {dict(sizes)}")
+    print(f"match: {stats.assigned} assigned ({stats.photos} photos, {mz} micro-zoom), "
+          f"{stats.low_confidence} low confidence, {stats.placeholders} missing ({time.perf_counter() - t0:.1f}s)")
     if groups:
         path_folder = {lib.get_source(sid).path: f for sid, f in folder_of.items()}
         beat_by_id = {b.beat_id: b for b in beats}

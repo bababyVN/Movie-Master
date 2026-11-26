@@ -39,6 +39,7 @@ class TimelineClip:
     persons: list[str] = field(default_factory=list)
     queries: list[str] = field(default_factory=list)
     alternatives: list[dict] = field(default_factory=list)
+    micro_zoom: bool = False
 
     @property
     def frames(self) -> int:

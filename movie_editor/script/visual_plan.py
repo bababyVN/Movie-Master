@@ -49,6 +49,8 @@ class Beat:
     archival: bool = False
     mentioned_missing_films: list[str] = field(default_factory=list)
     folders: list[str] = field(default_factory=list)  # footage folders locked to this beat (set at run time)
+    visual_focus: str = "auto"  # person | scene | action | auto
+    transition_to_next: bool = False
 
 
 @dataclass
@@ -164,14 +166,19 @@ def parse_answer(answer: str, cues: list[Cue], chapter: Chapter, films: list[Fil
             elif not film and name not in missing:
                 missing.append(name)
         persons = [p for p in src.get("persons") or [] if isinstance(p, str)]
-        if not persons and not src.get("archival"):  # a real event with nobody named stays about the event
+        transition_to_next = bool(src.get("transition_to_next", False))
+        if not persons and not src.get("archival") and not transition_to_next:  # real events/teasers keep no fallback star
             persons = chapter_persons or _chapter_person(chapter)
         queries = [q for q in src.get("queries") or [] if isinstance(q, str) and q.strip()][:4]
         shot = str(src.get("shot") or "any").lower()
+        visual_focus = str(src.get("visual_focus") or "auto").lower()
+        if visual_focus not in ("person", "scene", "action", "auto"):
+            visual_focus = "auto"
         beats.append(Beat(start_id + len(beats), chapter.label, group[0].start_ms, group[-1].end_ms, group[0].index,
                           group[-1].index, " ".join(c.text for c in group), persons, film_names,
                           queries or [_fallback_query(group)], str(src.get("mood") or ""),
-                          shot if shot in ("close-up", "medium", "wide") else "any", bool(src.get("archival")), missing))
+                          shot if shot in ("close-up", "medium", "wide") else "any", bool(src.get("archival")),
+                          missing, visual_focus=visual_focus, transition_to_next=transition_to_next))
         pos = end + 1
     return beats, warnings
 
@@ -199,10 +206,11 @@ def heuristic_beats(cues: list[Cue], chapter: Chapter, films: list[FilmInfo], st
 
 def build_visual_plan(cues: list[Cue], chapters: list[Chapter], films: list[FilmInfo], mode: str, work_dir: Path,
                       client: ChatClient | None = None, known_persons: list[str] | None = None,
-                      web_client=None, progress=print) -> PlanResult:
+                      web_client=None, progress=print, system_prompt: str | None = None) -> PlanResult:
     work_dir.mkdir(parents=True, exist_ok=True)
     web_failed = False
     known_persons = known_persons or []
+    active_prompt = system_prompt or SYSTEM_PROMPT
     result = PlanResult([])
     chapter_starts = [c.start_ms for c in chapters]
     groups: list[tuple[Chapter, list[Cue]]] = []
@@ -223,7 +231,7 @@ def build_visual_plan(cues: list[Cue], chapters: list[Chapter], films: list[Film
         if mode in ("manual", "web"):
             answer_path = work_dir / f"answer_{name}.json"
             prompt_path = work_dir / f"prompt_{name}.txt"
-            prompt_text = SYSTEM_PROMPT + "\n\n" + user + "\n"
+            prompt_text = active_prompt + "\n\n" + user + "\n"
             prompt_path.write_text(prompt_text, encoding="utf-8")
             if (not answer_path.exists() or not answer_path.read_text(encoding="utf-8").strip()) \
                     and mode == "web" and web_client is not None and not web_failed:
@@ -240,7 +248,7 @@ def build_visual_plan(cues: list[Cue], chapters: list[Chapter], films: list[Film
             answer = answer_path.read_text(encoding="utf-8")
         else:
             assert client is not None, "an API client is required for this mode"
-            answer = client.complete(SYSTEM_PROMPT, user)
+            answer = client.complete(active_prompt, user)
         try:
             beats, warnings = parse_answer(answer, chunk, chapter, films, start_id)
             result.warnings.extend(warnings)
@@ -256,4 +264,6 @@ def save_plan(beats: list[Beat], path: Path) -> None:
 
 
 def load_plan(path: Path) -> list[Beat]:
-    return [Beat(**row) for row in json.loads(path.read_text(encoding="utf-8-sig"))]  # -sig: files saved by Notepad
+    allowed = Beat.__dataclass_fields__.keys()
+    return [Beat(**{k: v for k, v in row.items() if k in allowed})
+            for row in json.loads(path.read_text(encoding="utf-8-sig"))]  # -sig: files saved by Notepad

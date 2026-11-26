@@ -83,18 +83,28 @@ def verify_clip(path: Path, expected_frames: int, settings: RenderSettings, deco
     return VerifyResult(not problems, frames, problems)
 
 
-def _video_filter(settings: RenderSettings, pad: bool) -> str:
+def _video_filter(settings: RenderSettings, pad: bool, micro_zoom: bool = False,
+                  frames: int = 0, zoom_in: bool = True) -> str:
     w, h = settings.width, settings.height
+    fps = fps_to_str(settings.fps)
     chain = [
         "setpts=PTS-STARTPTS",
-        f"fps={fps_to_str(settings.fps)}",
+        f"fps={fps}",
         "scale=trunc(iw*sar/2)*2:ih",
         "setsar=1",
         f"scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos",
         f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black",
         "setsar=1",
-        "format=yuv420p",
     ]
+    if micro_zoom and frames > 1:
+        n = max(frames - 1, 1)
+        z = f"1+0.04*on/{n}" if zoom_in else f"1.04-0.04*on/{n}"
+        chain.extend([
+            f"scale={2 * w}:{2 * h}:flags=bicubic",
+            f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps={fps}",
+            "setsar=1",
+        ])
+    chain.append("format=yuv420p")
     if pad:
         chain.append("tpad=stop=-1:stop_mode=clone")
     return ",".join(chain)
@@ -108,11 +118,13 @@ def _encode_args(settings: RenderSettings, frames: int) -> list[str]:
 
 
 def build_clip_command(src: str, start_ms: int, frames: int, out: Path, settings: RenderSettings,
-                       accurate_seek: bool = False, pad: bool = False) -> list[str]:
+                       accurate_seek: bool = False, pad: bool = False,
+                       micro_zoom: bool = False, zoom_in: bool = True) -> list[str]:
     ss = format_seconds(Fraction(start_ms, 1000))
     cmd = [find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y"]
     cmd += ["-i", src, "-ss", ss] if accurate_seek else ["-ss", ss, "-i", src]
-    cmd += ["-map", "0:v:0", "-vf", _video_filter(settings, pad), *_encode_args(settings, frames), "-f", "mp4", str(out)]
+    vf = _video_filter(settings, pad, micro_zoom=micro_zoom, frames=frames, zoom_in=zoom_in)
+    cmd += ["-map", "0:v:0", "-vf", vf, *_encode_args(settings, frames), "-f", "mp4", str(out)]
     return cmd
 
 
@@ -165,6 +177,8 @@ def placeholder_text(clip: TimelineClip) -> str:
 def clip_hash(clip: TimelineClip, settings: RenderSettings) -> str:
     payload = {"src": clip.source_path, "ss": clip.source_start_ms, "frames": clip.frames, "status": clip.status,
                "text": clip.narration if clip.status != "assigned" else "", **settings.key()}
+    if clip.micro_zoom:
+        payload["mz"] = True
     return hashlib.sha1(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
@@ -188,9 +202,16 @@ def render_one(clip: TimelineClip, clips_dir: Path, settings: RenderSettings) ->
         builder = lambda kw: build_photo_command(clip.source_path, clip.frames, tmp, settings,  # noqa: E731
                                                  zoom_in=clip.clip_id % 2 == 1)
     elif clip.status == "assigned" and clip.source_path:
-        attempts = [("fast_seek", dict(accurate_seek=False, pad=False)),
-                    ("accurate_seek", dict(accurate_seek=True, pad=False)),
-                    ("pad_last_frame", dict(accurate_seek=True, pad=True))]
+        if clip.micro_zoom:
+            zi = clip.clip_id % 2 == 1
+            attempts = [("fast_seek_mz", dict(accurate_seek=False, pad=False, micro_zoom=True, zoom_in=zi)),
+                        ("accurate_seek_mz", dict(accurate_seek=True, pad=False, micro_zoom=True, zoom_in=zi)),
+                        ("accurate_seek", dict(accurate_seek=True, pad=False, micro_zoom=False)),
+                        ("pad_last_frame", dict(accurate_seek=True, pad=True, micro_zoom=False))]
+        else:
+            attempts = [("fast_seek", dict(accurate_seek=False, pad=False)),
+                        ("accurate_seek", dict(accurate_seek=True, pad=False)),
+                        ("pad_last_frame", dict(accurate_seek=True, pad=True))]
         builder = lambda kw: build_clip_command(clip.source_path, clip.source_start_ms or 0, clip.frames, tmp, settings, **kw)  # noqa: E731
     else:
         text_file = clips_dir / (clip.filename[:-4] + ".placeholder.txt")
@@ -217,7 +238,7 @@ def render_one(clip: TimelineClip, clips_dir: Path, settings: RenderSettings) ->
             _remove_quietly(clips_dir / (clip.filename[:-4] + ".placeholder.txt"))
 
 
-def _retry_windows_lock(action, attempts: int = 10, wait_s: float = 0.5):
+def _retry_windows_lock(action, attempts: int = 20, wait_s: float = 0.25):
     """Windows: a virus scanner or indexer may hold a fresh file for a moment; wait instead of failing."""
     for attempt in range(attempts):
         try:
@@ -225,7 +246,7 @@ def _retry_windows_lock(action, attempts: int = 10, wait_s: float = 0.5):
         except PermissionError:
             if attempt == attempts - 1:
                 raise
-            time.sleep(wait_s)
+            time.sleep(min(2.0, wait_s * (1.25 ** attempt)))
 
 
 def _remove_quietly(path: Path) -> None:

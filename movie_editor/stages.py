@@ -291,6 +291,18 @@ class PoolExtras:
     subtitle_shots: set[int]
 
 
+def _estimate_shot_size(faces_in_shot: list, thumb_h: int) -> str:
+    """Classify shot framing from detected face height relative to thumbnail height."""
+    if not faces_in_shot:
+        return "wide"
+    max_frac = max(f.h / max(1, thumb_h) for f in faces_in_shot)
+    if max_frac >= 0.30:
+        return "close-up"
+    if max_frac >= 0.14:
+        return "medium"
+    return "wide"
+
+
 def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | None] | None = None,
                extra_known: set[str] | None = None) -> tuple[FootagePool, PoolExtras]:
     """extra_known: lower-case names (e.g. from the script plan) that may be written in photo file names."""
@@ -319,29 +331,63 @@ def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | Non
         for k in lib.get_keyframes(sid):
             kf_by_shot.setdefault(k.shot_id, []).append(k)
         persons_by_kf: dict[int, set[str]] = {}
-        faces_by_kf: set[int] = set()
+        faces_by_kf: dict[int, list] = {}
         for f in lib.get_faces(sid):
-            faces_by_kf.add(f.keyframe_id)
+            faces_by_kf.setdefault(f.keyframe_id, []).append(f)
             name = names.get(f.cluster_id) if f.cluster_id is not None else None
             if name:
                 persons_by_kf.setdefault(f.keyframe_id, set()).add(name.lower())
         extra_persons = frozenset(photo_persons(src.path, known)) if is_image(src.path) else frozenset()
+        if is_image(src.path):
+            scale = min(1.0, 640 / max(1, src.width, src.height)) if max(src.width, src.height) > 0 else 1.0
+            thumb_h = max(1, round(src.height * scale)) if src.height > 0 else 360
+        else:
+            tw = min(384, src.width) if src.width > 0 else 384
+            thumb_h = max(1, round(tw * src.height / src.width)) if src.width > 0 and src.height > 0 else 288
+
+        srt_cues = []
+        srt_path = Path(src.path).with_suffix(".srt")
+        if not is_image(src.path) and srt_path.is_file():
+            try:
+                from .srt import load_srt
+                srt_cues = load_srt(srt_path).valid_cues
+            except Exception:
+                srt_cues = []
+        cue_idx = 0
+
         for shot in lib.get_shots(sid):
             kfs = [k for k in kf_by_shot.get(shot.id, []) if k.emb_row is not None]
             persons = frozenset().union(*(persons_by_kf.get(k.id, set()) for k in kfs)) if kfs else frozenset()
             persons |= extra_persons
+            shot_faces = [f for k in kfs for f in faces_by_kf.get(k.id, [])]
             flags = set(shot.flags)
             if kfs and sum(k.id in subtitle_kf for k in kfs) * 2 >= len(kfs):
                 flags.add("subtitles")
                 subtitle_shots.add(shot.id)
             if kfs and sum(k.id in blank_kf for k in kfs) * 2 >= len(kfs):
                 flags.add("blank")
+            sub_text = ""
+            if srt_cues:
+                while cue_idx < len(srt_cues) and srt_cues[cue_idx].end_ms <= shot.start_ms:
+                    cue_idx += 1
+                j = cue_idx
+                parts = []
+                while j < len(srt_cues) and srt_cues[j].start_ms < shot.end_ms:
+                    if srt_cues[j].end_ms > shot.start_ms:
+                        parts.append(srt_cues[j].text)
+                    j += 1
+                if parts:
+                    sub_text = " ".join(parts)[:400]
             shots.append(PoolShot(shot.id, sid, src.path, _film_label(src), shot.start_ms, shot.end_ms,
                                   frozenset(flags), float(shot.quality), shot.scene_group, persons,
                                   any(k.id in faces_by_kf for k in kfs),
                                   [offset + k.emb_row for k in kfs], [k.t_ms for k in kfs],
                                   [phashes[k.id] for k in kfs if k.id in phashes],
-                                  (folders or {}).get(sid)))
+                                  (folders or {}).get(sid),
+                                  motion=float(shot.motion),
+                                  shot_size=_estimate_shot_size(shot_faces, thumb_h),
+                                  source_duration_ms=int(src.duration_ms),
+                                  subtitle_text=sub_text))
             thumbs[shot.id] = [(k.t_ms, lib.abspath(k.thumb_path)) for k in kf_by_shot.get(shot.id, [])]
         offset += len(embs)
     matrix = np.vstack(blocks) if blocks else np.zeros((0, 1), np.float32)

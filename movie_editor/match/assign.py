@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from fractions import Fraction
+import math
+import re
 from typing import Callable
 
 import numpy as np
@@ -39,6 +41,10 @@ class PoolShot:
     kf_times: list[int] = field(default_factory=list)
     phashes: list[int] = field(default_factory=list)  # perceptual hashes of the keyframes
     folder: str | None = None  # sub-folder of the movies root ("07 - Bette Davis"); "_..." = shared
+    motion: float = 0.0
+    shot_size: str = "unknown"  # close-up | medium | wide | unknown
+    source_duration_ms: int = 0
+    subtitle_text: str = ""
 
 
 @dataclass
@@ -83,6 +89,15 @@ class MatchConfig:
     photo_neighbour_penalty: float = 0.10
     low_confidence: float = 0.35
     alternatives: int = 5
+    w_shot: float = 0.0
+    w_motion: float = 0.0
+    w_source_srt: float = 0.0
+    person_hard_tier: bool = True
+    shot_rhythm_penalty: float = 0.0
+    monotonic_weight: float = 0.0
+    monotonic_sigma: float = 0.22
+    backward_jump_penalty: float = 0.14
+    micro_zoom_static: bool = False
 
 
 MAX_TIER = 7  # (folder/person/film tier 0-3) * 2 + (1 = footage, 0 = photo)
@@ -144,6 +159,35 @@ def _normalise(rel: np.ndarray, usable: np.ndarray) -> np.ndarray:
     return np.clip((rel - lo) / (hi - lo), 0.0, 1.0).astype(np.float32)
 
 
+_STOPWORDS = frozenset({
+    "that", "this", "with", "from", "they", "them", "their", "have", "were", "been", "what", "when", "where",
+    "which", "would", "could", "should", "about", "there", "into", "your", "just", "than", "then", "also",
+    "more", "some", "only", "very", "after", "before", "will", "while", "being", "through", "between",
+})
+
+
+def _keywords(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]{4,}", text.lower()) if w not in _STOPWORDS}
+
+
+def _shot_size_score(target: str, actual: str) -> float:
+    if target in ("any", "unknown", "") or actual in ("unknown", ""):
+        return 0.5
+    if target == actual:
+        return 1.0
+    if {target, actual} in ({"close-up", "medium"}, {"medium", "wide"}):
+        return 0.5
+    return 0.1
+
+
+def _motion_score(motion: float) -> float:
+    if motion < 0.6:
+        return 0.2
+    if motion <= 12.0:
+        return 0.6 + 0.4 * ((motion - 0.6) / 11.4)
+    return max(0.5, 1.0 - 0.03 * (motion - 12.0))
+
+
 class Assigner:
     def __init__(self, timeline: Timeline, beats: list[Beat], pool: FootagePool,
                  embed_texts: Callable[[list[str]], np.ndarray], config: MatchConfig = MatchConfig()):
@@ -152,6 +196,7 @@ class Assigner:
         self.embed_texts = embed_texts
         self.usable = np.array([not (s.flags & config.excluded_flags) and bool(s.kf_rows) for s in pool.shots], dtype=bool)
         self.is_photo = np.array(["photo" in s.flags for s in pool.shots], dtype=bool)
+        self.shot_keywords = [_keywords(s.subtitle_text) for s in pool.shots] if config.w_source_srt > 0 else []
         self.no_photos = False
         self.photo_clips = 0
         self.used_shots: set[int] = set()
@@ -178,24 +223,49 @@ class Assigner:
             out[beat.beat_id] = (_normalise(rel, self.usable), best_t)
         return out
 
-    def _score_vector(self, beat: Beat | None, rel: np.ndarray | None) -> np.ndarray:
+    def _score_vector(self, beat: Beat | None, rel: np.ndarray | None,
+                      timeline_frac: float | None = None) -> tuple[np.ndarray, np.ndarray]:
         cfg, shots = self.cfg, self.pool.shots
         n = len(shots)
         parts: list[tuple[float, np.ndarray]] = []
         parts.append((cfg.w_rel, rel if rel is not None else np.zeros(n, dtype=np.float32)))
         wanted = {p.lower() for p in (beat.persons if beat else [])}
+        is_scene_focus = bool(beat and beat.visual_focus == "scene")
+        person = None
         if wanted:
             if wanted & self.pool.labeled_persons:
                 person = np.array([1.0 if s.persons & wanted else 0.0 for s in shots], dtype=np.float32)
             else:  # nobody labelled yet: prefer shots with a visible face
                 person = np.array([0.5 if s.has_face else 0.0 for s in shots], dtype=np.float32)
-            parts.append((cfg.w_person, person))
+            if not is_scene_focus:
+                parts.append((cfg.w_person, person))
         film = None
         if beat and beat.films:
             films = set(beat.films)
             film = np.array([1.0 if s.film_label in films else 0.0 for s in shots], dtype=np.float32)
             parts.append((cfg.w_film, film))
         parts.append((cfg.w_quality, np.array([s.quality for s in shots], dtype=np.float32)))
+        if cfg.w_shot > 0:
+            target_shot = beat.shot if beat else "any"
+            parts.append((cfg.w_shot, np.array([_shot_size_score(target_shot, s.shot_size) for s in shots], dtype=np.float32)))
+        if cfg.w_motion > 0:
+            parts.append((cfg.w_motion, np.array([_motion_score(s.motion) for s in shots], dtype=np.float32)))
+        if cfg.w_source_srt > 0 and beat and beat.text:
+            b_kw = _keywords(beat.text)
+            if b_kw:
+                srt_sc = np.array(
+                    [min(1.0, len(b_kw & sk) / max(1, min(len(b_kw), 4))) if sk else 0.0 for sk in self.shot_keywords],
+                    dtype=np.float32,
+                )
+                parts.append((cfg.w_source_srt, srt_sc))
+        if cfg.monotonic_weight > 0 and timeline_frac is not None:
+            sigma = max(1e-3, cfg.monotonic_sigma)
+            chrono = np.array(
+                [math.exp(-(((s.start_ms / s.source_duration_ms) - timeline_frac) / sigma) ** 2)
+                 if s.source_duration_ms > 0 else 0.5 for s in shots],
+                dtype=np.float32,
+            )
+            parts.append((cfg.monotonic_weight, chrono))
         total_w = sum(w for w, _ in parts)
         score = sum(w * v for w, v in parts) / total_w
         if cfg.subtitle_penalty:
@@ -216,16 +286,13 @@ class Assigner:
                 shared_fallback = ~in_folder & np.array([bool(s.folder) and s.folder.startswith("_") for s in shots])
                 score = np.where(in_folder | shared_fallback, score, score - cfg.other_folder_penalty)
                 preferred &= in_folder
-        if wanted and wanted & self.pool.labeled_persons:
-            # Right person first: other people are only a fallback once the confirmed shots run out.
-            score = np.where(person > 0, score, score - cfg.wrong_person_penalty)
-            if (preferred & (person > 0) & self.usable).any():
-                preferred &= person > 0
-        elif wanted:
-            # Nobody wanted is labelled yet: still never show a DIFFERENT known star (Rita Hayworth in the Mary
-            # Pickford chapter would tell the viewer the wrong story). Unlabelled footage is the fallback.
+        if wanted:
+            # Penalise ONLY shots confirmed to show a DIFFERENT person; unlabelled shots stay available as clean B-roll/fallback.
             other_star = np.array([bool(s.persons) and not (s.persons & wanted) for s in shots], dtype=bool)
             score = np.where(other_star, score - cfg.wrong_person_penalty, score)
+            if cfg.person_hard_tier and not is_scene_focus and (wanted & self.pool.labeled_persons):
+                if person is not None and (preferred & (person > 0) & self.usable).any():
+                    preferred &= person > 0
         if film is not None and film.any():
             score = np.where(film > 0, score, score - cfg.other_film_penalty)
             if (preferred & (film > 0) & self.usable).any():
@@ -282,25 +349,33 @@ class Assigner:
         shot = self.pool.shots[window.shot_index]
         beat = self.clip_beat.get(pos)
         rotate_folders = bool(beat and len(beat.folders) > 1)  # a recap naming several stars: alternate them
-        penalty = rotation = 0.0
+        penalty = rotation = rhythm = chrono_pen = 0.0
         for other in range(pos - self.cfg.neighbour_window, pos + self.cfg.neighbour_window + 1):
             if other == pos or other not in self.assignment:
                 continue
             o_shot = self.pool.shots[self.assignment[other][0].shot_index]
             factor = 1.0 if abs(other - pos) == 1 else 0.5
+            if abs(other - pos) == 1 and self.cfg.shot_rhythm_penalty > 0:
+                if shot.shot_size in ("close-up", "wide") and o_shot.shot_size == shot.shot_size:
+                    rhythm += self.cfg.shot_rhythm_penalty
             if rotate_folders and shot.folder and o_shot.folder == shot.folder:
                 rotation += self.cfg.folder_rotation_penalty * factor
             if self.is_photo[window.shot_index] and self.is_photo[self.assignment[other][0].shot_index]:
                 penalty += self.cfg.photo_neighbour_penalty * factor
             if o_shot.source_id != shot.source_id:
                 continue
-            if o_shot.scene_group == shot.scene_group:
-                penalty += 0.12 * factor
-            elif abs(o_shot.start_ms - shot.start_ms) < self.cfg.same_part_gap_ms:
-                penalty += 0.05 * factor
+            if self.cfg.monotonic_weight > 0:
+                if (other < pos and shot.start_ms < o_shot.start_ms) or (other > pos and shot.start_ms > o_shot.start_ms):
+                    chrono_pen += self.cfg.backward_jump_penalty * factor
+            else:
+                if o_shot.scene_group == shot.scene_group:
+                    penalty += 0.12 * factor
+                elif abs(o_shot.start_ms - shot.start_ms) < self.cfg.same_part_gap_ms:
+                    penalty += 0.05 * factor
         # Diversity must never outweigh the right person/film (those terms are worth >= 0.15).
         # Rotation between the stars of a recap is not capped: every option there is a right person.
-        return min(penalty, self.cfg.max_diversity_penalty) + rotation
+        chrono_cap = self.cfg.backward_jump_penalty * 1.5
+        return min(penalty, self.cfg.max_diversity_penalty) + rotation + rhythm + min(chrono_pen, chrono_cap)
 
     def _take(self, pos: int, window: Window, score: float) -> None:
         self.assignment[pos] = (window, score)
@@ -399,7 +474,7 @@ class Assigner:
             self.clip_beat[pos] = beat_for_clip(self.beats, mid)
         beat_scores = self._beat_scores()
         empty_t = np.zeros(len(self.pool.shots), dtype=np.int64)
-        vector_cache: dict[int | None, np.ndarray] = {}
+        vector_cache: dict[tuple[int | None, int | None], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
         stats = MatchStats()
 
         for pos, clip in enumerate(clips):
@@ -412,11 +487,14 @@ class Assigner:
                 continue
             beat = self.clip_beat[pos]
             key = beat.beat_id if beat else None
-            if key not in vector_cache:
+            bucket = round((pos / max(1, len(clips) - 1)) * 50) if self.cfg.monotonic_weight > 0 else None
+            cache_key = (key, bucket)
+            if cache_key not in vector_cache:
                 rel, best_t = beat_scores.get(key, (None, empty_t)) if key is not None else (None, empty_t)
-                scores, preferred = self._score_vector(beat, rel)
-                vector_cache[key] = (scores, best_t, preferred)
-            scores, best_t, preferred = vector_cache[key]
+                t_frac = (bucket / 50.0) if bucket is not None else None
+                scores, preferred = self._score_vector(beat, rel, timeline_frac=t_frac)
+                vector_cache[cache_key] = (scores, best_t, preferred)
+            scores, best_t, preferred = vector_cache[cache_key]
             self.best_time[pos] = best_t
             self.preferred[pos] = preferred
             k = min(self.cfg.top_k, int(self.usable.sum()))  # per tier; see folder_top_k below
@@ -517,6 +595,7 @@ class Assigner:
             if pos not in self.assignment:
                 clip.status, clip.source_path, clip.source_start_ms = "placeholder", None, None
                 clip.shot_id, clip.match_score, clip.confidence = None, None, "missing"
+                clip.micro_zoom = False
                 stats.placeholders += 1
                 chapter_stats["missing"] += 1
             else:
@@ -527,6 +606,7 @@ class Assigner:
                 clip.match_score = round(base, 4)
                 clip.film = shot.film_label
                 clip.confidence = "low" if base < self.cfg.low_confidence else ("spans_cut" if window.spans_cut else "ok")
+                clip.micro_zoom = bool(self.cfg.micro_zoom_static and "static" in shot.flags and "photo" not in shot.flags)
                 stats.assigned += 1
                 stats.per_source[shot.film_label] = stats.per_source.get(shot.film_label, 0) + 1
                 if base < self.cfg.low_confidence:

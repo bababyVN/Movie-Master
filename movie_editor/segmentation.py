@@ -32,6 +32,9 @@ class SegmentationConfig:
     pref_high_ms: int = 4500
     snap_window_ms: int = 450
     sentence_cut_cost: float = 0.0
+    clause_cut_cost: float | None = None
+    pause_cut_cost: float | None = None
+    pause_min_ms: int = 250
     line_cut_cost: float = 0.35
     free_cut_cost: float = 1.0
     length_weight: float = 1.0
@@ -44,6 +47,11 @@ class SegmentationConfig:
         return min_f, max_f, low, high
 
 
+def _ends_clause(text: str) -> bool:
+    stripped = text.rstrip(" \"')]}»”’")
+    return bool(stripped) and stripped.endswith((",", ";", ":", "—", "–", "-"))
+
+
 def is_feasible(n: int, min_f: int, max_f: int) -> bool:
     if n == 0:
         return True
@@ -54,15 +62,29 @@ def is_feasible(n: int, min_f: int, max_f: int) -> bool:
 def build_cut_costs(total_frames: int, cues: list[Cue], fps: Fraction, config: SegmentationConfig) -> list[float]:
     costs = [config.free_cut_cost] * (total_frames + 1)
     window = max(1, ms_to_frame(config.snap_window_ms, fps))
+
+    def apply(point: int, base: float) -> None:
+        for delta in range(-window, window + 1):
+            frame = point + delta
+            if 0 < frame < total_frames:
+                value = base + (config.free_cut_cost - base) * abs(delta) / (window + 1)
+                if value < costs[frame]:
+                    costs[frame] = value
+
     for cue in cues:
-        end_base = config.sentence_cut_cost if cue.ends_sentence else config.line_cut_cost
-        for point, base in ((ms_to_frame(cue.end_ms, fps), end_base), (ms_to_frame(cue.start_ms, fps), config.line_cut_cost)):
-            for delta in range(-window, window + 1):
-                frame = point + delta
-                if 0 < frame < total_frames:
-                    value = base + (config.free_cut_cost - base) * abs(delta) / (window + 1)
-                    if value < costs[frame]:
-                        costs[frame] = value
+        if cue.ends_sentence:
+            end_base = config.sentence_cut_cost
+        elif config.clause_cut_cost is not None and _ends_clause(cue.text):
+            end_base = config.clause_cut_cost
+        else:
+            end_base = config.line_cut_cost
+        apply(ms_to_frame(cue.end_ms, fps), end_base)
+        apply(ms_to_frame(cue.start_ms, fps), config.line_cut_cost)
+
+    if config.pause_cut_cost is not None:
+        for a, b in zip(cues, cues[1:]):
+            if b.start_ms - a.end_ms >= config.pause_min_ms:
+                apply(ms_to_frame((a.end_ms + b.start_ms) // 2, fps), config.pause_cut_cost)
     return costs
 
 

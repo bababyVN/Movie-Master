@@ -19,6 +19,10 @@ from .chapters import Chapter
 from .script.visual_plan import Beat
 
 _FOLDER_RE = re.compile(r"^\s*(\d{1,3})(?:\s*[-._)]+\s*|\s+|$)(.*)$")
+_TEASER_RE = re.compile(
+    r"\b(the next star|next actor|next actress|next performer|next on our list|next person|the next icon|coming up next)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -78,11 +82,37 @@ def apply_folder_locks(beats: list[Beat], chapters: list[Chapter], groups: list[
     """Set Beat.folders for every beat; return human-readable lines describing the links."""
     by_label = {c.label: c for c in chapters}
     homes = {c.label: chapter_folder(c, groups) for c in chapters}
+    next_chapter_map = {chapters[i].label: chapters[i + 1] for i in range(len(chapters) - 1)}
     person_folder = {_norm(g.name): g.key for g in groups if not g.shared and g.name}
     for beat in beats:
         named = [person_folder[_norm(p)] for p in beat.persons if _norm(p) in person_folder]
         home = homes.get(beat.chapter)
         beat.folders = list(dict.fromkeys(named)) or ([home.key] if home else [])
+
+    # Unlock chapter-end teaser beats that introduce the upcoming chapter's star.
+    beats_by_ch: dict[str, list[Beat]] = {}
+    for beat in beats:
+        beats_by_ch.setdefault(beat.chapter, []).append(beat)
+    for ch_label, ch_beats in beats_by_ch.items():
+        next_ch = next_chapter_map.get(ch_label)
+        next_home = homes.get(next_ch.label) if next_ch else None
+        if next_home is None:
+            continue
+        home = homes.get(ch_label)
+        home_person_norm = _norm(home.name) if home and home.name else ""
+        tail_start = max(0, len(ch_beats) - 2)
+        teaser_started = False
+        for idx, beat in enumerate(ch_beats):
+            in_tail = idx >= tail_start
+            if beat.transition_to_next or (in_tail and _TEASER_RE.search(beat.text)):
+                teaser_started = True
+            if (beat.transition_to_next or (in_tail and teaser_started)) and (
+                not home_person_norm or not _contains(_norm(beat.text), home_person_norm)
+            ):
+                beat.folders = [next_home.key]
+                if home_person_norm:
+                    beat.persons = [p for p in beat.persons if _norm(p) != home_person_norm]
+
     lines = []
     for label, chapter in by_label.items():
         if not any(b.chapter == label for b in beats):
