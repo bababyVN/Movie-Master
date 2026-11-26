@@ -345,3 +345,27 @@ def concat_master(timeline: Timeline, out_dir: Path, settings: RenderSettings) -
     list_path.unlink(missing_ok=True)
     return {"ok": check.ok, "frames": check.frames, "expected_frames": timeline.total_frames,
             "problems": check.problems}
+
+
+def mux_voice(video_path: Path, voice_path: Path, out_path: Path) -> Path:
+    """Mux an audio/voice track onto ``video_path`` (stream-copy video, AAC audio, -shortest)."""
+    video_path = Path(video_path)
+    voice_path = Path(voice_path)
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_name(out_path.name + ".part.mp4")
+    cmd = [
+        find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+        "-i", str(video_path), "-i", str(voice_path),
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        "-shortest", "-movflags", "+faststart", "-f", "mp4", str(tmp),
+    ]
+    try:
+        result = run_tool(cmd)
+        if result.returncode != 0:
+            raise RuntimeError(f"ffmpeg voice mux failed: {result.stderr.strip()[-400:]}")
+        _retry_windows_lock(lambda: os.replace(tmp, out_path))
+    finally:
+        _remove_quietly(tmp)
+    return out_path

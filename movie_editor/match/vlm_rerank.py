@@ -6,17 +6,114 @@ action, expression, setting and framing best fit the narration and surrounding s
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import shlex
+import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFont
 
+from ..script.llm_client import LLMUsage
 from ..script.visual_plan import Beat
 from .assign import Assigner, Window
+
+CLI_VLM_PRESETS: dict[str, list[str]] = {
+    "codex": ["codex", "exec", "-i", "{image}", "-"],
+    "claude": ["claude", "-p", "--output-format", "text"],
+    "gemini-cli": ["gemini", "-p", "{prompt_stdin_hint}"],
+}
+
+
+class CliVisionClient:
+    """Invoke a local Agent CLI (Codex CLI, Claude Code, Gemini CLI, or custom command) with disk caching."""
+
+    def __init__(self, cmd_spec: str, cache_dir: Path, timeout_s: int = 300):
+        self.cmd_spec = cmd_spec.strip()
+        self.cache_dir = Path(cache_dir)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.timeout_s = timeout_s
+        self.usage = LLMUsage()
+
+    def _build_argv(self, img_path: Path, prompt_path: Path | None) -> list[str]:
+        low = self.cmd_spec.lower()
+        if low in CLI_VLM_PRESETS:
+            raw_tokens = list(CLI_VLM_PRESETS[low])
+        else:
+            raw_tokens = []
+            for tok in shlex.split(self.cmd_spec, posix=False):
+                if len(tok) >= 2 and tok[0] == tok[-1] and tok[0] in ('"', "'"):
+                    tok = tok[1:-1]
+                raw_tokens.append(tok)
+        out: list[str] = []
+        for tok in raw_tokens:
+            tok = tok.replace("{image}", str(img_path))
+            if prompt_path is not None:
+                tok = tok.replace("{prompt}", str(prompt_path))
+            tok = tok.replace("{prompt_stdin_hint}", "Review the attached image and answer the prompt on stdin.")
+            out.append(tok)
+        return out
+
+    def complete_vision(self, system: str, user: str, images: list[Path | bytes], temperature: float = 0.1) -> str:
+        raw_images = [img.read_bytes() if isinstance(img, Path) else bytes(img) for img in images]
+        img_hashes = [hashlib.sha256(b).hexdigest()[:16] for b in raw_images]
+        key = hashlib.sha256(
+            json.dumps(["cli", self.cmd_spec, system, user, img_hashes]).encode()
+        ).hexdigest()
+        cache_file = self.cache_dir / f"{key}.json"
+        if cache_file.exists():
+            self.usage.cached += 1
+            return json.loads(cache_file.read_text(encoding="utf-8"))["content"]
+
+        tmp_paths: list[Path] = []
+        try:
+            if images and isinstance(images[0], Path):
+                img_path = images[0]
+            else:
+                fd, tmp_name = tempfile.mkstemp(suffix=".jpg", prefix="ame_vlm_")
+                os.close(fd)
+                img_path = Path(tmp_name)
+                img_path.write_bytes(raw_images[0] if raw_images else b"")
+                tmp_paths.append(img_path)
+
+            full_prompt = system + "\n\n" + user + f"\n\n[Image file: {img_path}]\n"
+            prompt_path: Path | None = None
+            if "{prompt}" in self.cmd_spec:
+                fd_p, tmp_p = tempfile.mkstemp(suffix=".txt", prefix="ame_prompt_")
+                os.close(fd_p)
+                prompt_path = Path(tmp_p)
+                prompt_path.write_text(full_prompt, encoding="utf-8")
+                tmp_paths.append(prompt_path)
+
+            argv = self._build_argv(img_path, prompt_path)
+            proc = subprocess.run(
+                argv,
+                input=full_prompt,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=self.timeout_s,
+            )
+            if proc.returncode != 0:
+                err = (proc.stderr or proc.stdout or "").strip()[-300:]
+                raise RuntimeError(f"CLI VLM failed (exit {proc.returncode}): {err}")
+            content = proc.stdout.strip()
+        finally:
+            for p in tmp_paths:
+                try:
+                    p.unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+        self.usage.calls += 1
+        cache_file.write_text(json.dumps({"content": content}), encoding="utf-8")
+        return content
 
 VLM_SYSTEM_PROMPT = """You are a senior film director and video editor reviewing rough-cut footage candidates.
 Each image shows a grid of candidate frames for consecutive clips in the video:

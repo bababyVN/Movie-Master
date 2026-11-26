@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Movie Auto Editor — Studio UI</title>
+<style>
+  :root{--bg:#12131a;--panel:#1b1d28;--card:#222534;--border:#2f3448;--text:#e6e8f0;--muted:#9aa0b4;--accent:#4fa8ff;--ok:#4cd48c;--warn:#f5b74a;--bad:#f26b6b;--swap:#4be2ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+  .pill{padding:3px 9px;border-radius:999px;font-size:12px;background:#2a2f44;color:var(--muted)}
+  .pill.running{background:#1c3b5c;color:#7ec8ff} .pill.done{background:#183d2e;color:var(--ok)}
+  .pill.needs_user{background:#453618;color:var(--warn)} .pill.failed{background:#461e24;color:var(--bad)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  input,select,textarea{background:#141620;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:13px}
+  input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--border);background:#282c3f;color:var(--text);padding:7px 13px;border-radius:6px;font-size:13px;font-weight:600}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);color:#0b111a;border-color:var(--accent)}
+  button.warn{background:#3e2f16;color:var(--warn);border-color:#694e1f}
+  button.danger{background:#442026;color:var(--bad);border-color:#6d2b34}
+  .tabs{display:flex;gap:4px;padding:10px 18px 0;background:var(--panel);border-bottom:1px solid var(--border)}
+  .tab{padding:9px 16px;border-radius:8px 8px 0 0;background:transparent;border:none;color:var(--muted);font-weight:600}
+  .tab.active{background:var(--bg);color:var(--text);border:1px solid var(--border);border-bottom:1px solid var(--bg);margin-bottom:-1px}
+  main{padding:16px 18px;max-width:1600px;margin:0 auto}
+  .hidden{display:none!important}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:960px){.grid-2{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .box h3{margin:0 0 10px;font-size:14px;color:#fff}
+  label.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:10px}
+  .mode-card{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--card);cursor:pointer;text-align:left}
+  .mode-card.active{border-color:var(--accent);background:#1b2b42}
+  .mode-card .t{font-weight:700;color:#fff;font-size:13px} .mode-card .d{font-size:11px;color:var(--muted);margin-top:3px}
+  pre.log{background:#0d0e13;border:1px solid var(--border);border-radius:8px;padding:10px;height:320px;overflow:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.45;margin:8px 0 0;white-space:pre-wrap}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;background:var(--panel);padding:10px 14px;border-radius:10px;border:1px solid var(--border)}
+  .stat-b{font-size:12px;color:var(--muted)} .stat-b b{color:#fff;font-size:14px}
+  .clips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px}
+  .clip-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .clip-card.low{border-color:#b8861e} .clip-card.missing{border-color:#b53838} .clip-card.pending{border-color:var(--swap)}
+  .clip-top{display:flex;gap:10px}
+  .clip-thumb{width:170px;height:96px;object-fit:contain;background:#000;border-radius:6px;cursor:pointer;flex-shrink:0}
+  .clip-meta{flex:1;min-width:0;font-size:12px}
+  .clip-title{font-weight:700;color:#fff;display:flex;justify-content:space-between;gap:6px;align-items:center}
+  .tag{font-size:11px;padding:1px 6px;border-radius:4px;background:#2f3448;color:var(--muted)}
+  .tag.ok{color:var(--ok)} .tag.low{color:var(--warn)} .tag.swapped{color:var(--swap)} .tag.pending{background:#183a47;color:var(--swap)}
+  .narr{font-size:12px;color:#d6daea;line-height:1.35;max-height:50px;overflow:auto}
+  .vlm-note{font-size:11px;color:var(--swap)}
+  .alts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .alt-btn{padding:2px;background:#151722;border:1px solid var(--border);border-radius:5px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .alt-btn:hover{border-color:var(--swap);transform:translateY(-1px)}
+  .alt-btn img{width:100%;height:44px;object-fit:cover;border-radius:3px;background:#000}
+  .alt-btn span{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .sheets-strip{display:flex;gap:10px;overflow:auto;padding:8px 0}
+  .sheets-strip img{height:110px;border-radius:6px;border:1px solid var(--border);cursor:pointer}
+  .callout{padding:10px 12px;border-radius:8px;background:#2d2514;border:1px solid #755b22;color:#ffd98e;font-size:12px;margin-top:8px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-inner{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;max-width:92vw;max-height:90vh;display:flex;flex-direction:column;gap:10px}
+  .modal-inner video,.modal-inner img{max-width:85vw;max-height:76vh;background:#000;border-radius:6px}
+  .face-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #262a3a}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🎬 AI Movie Auto Editor <span id="job-pill" class="pill">idle</span></div>
+  <div class="row">
+    <select id="project-select" style="max-width:240px"><option value="">-- Chọn dự án gần đây --</option></select>
+    <input id="project-input" placeholder="Hoặc dán đường dẫn folder out..." style="width:270px">
+    <button onclick="loadProject()">Tải dự án</button>
+    <button id="btn-master" class="hidden" onclick="playMaster()">▶ Xem Master</button>
+    <button id="btn-voice-master" class="hidden primary" onclick="playMasterVoice()">🔊 Xem Master + Voice</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="run" onclick="switchTab('run')">1. Chạy dự án</button>
+  <button class="tab" data-tab="review" onclick="switchTab('review')">2. Duyệt &amp; Đổi cảnh</button>
+  <button class="tab" data-tab="faces" onclick="switchTab('faces')">3. Khuôn mặt</button>
+</div>
+
+<main>
+  <!-- TAB 1: RUN -->
+  <section id="tab-run">
+    <div class="grid-2">
+      <div class="box">
+        <h3>Đầu vào &amp; Phong cách dựng</h3>
+        <label class="field">File phụ đề (.srt)
+          <input id="f-srt" placeholder="C:\Users\...\script.srt">
+        </label>
+        <label class="field">File Voice (RevoVoice .wav/.mp3 — tùy chọn, giúp khóa thời lượng &amp; ghép tiếng)
+          <input id="f-voice" placeholder="C:\Users\...\voice.wav">
+        </label>
+        <label class="field">Thư mục phim nguồn (--movies, mỗi dòng 1 đường dẫn nếu nhiều folder)
+          <textarea id="f-movies" rows="2" placeholder="F:\AME_top15\films"></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="field">Thư mục xuất (--out)
+            <input id="f-out" placeholder="F:\AME_top15\video_new">
+          </label>
+          <label class="field">Thư viện cache (--library)
+            <input id="f-lib" placeholder="F:\AME_library">
+          </label>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Chế độ biên tập (--mode)</div>
+        <div id="mode-cards" class="mode-grid"></div>
+        <div class="row" style="font-size:12px;color:var(--muted)">
+          <label><input type="checkbox" id="f-automux" checked> Tự ghép Voice vào <code>master_with_voice.mp4</code></label>
+          <label><input type="checkbox" id="f-replan"> Tạo lại <code>visual_plan.json</code></label>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>AI Đọc kịch bản &amp; AI Đạo diễn (Visual Rerank)</h3>
+        <div class="grid-2">
+          <label class="field">Script LLM (--llm)
+            <select id="f-llm">
+              <option value="manual">manual (0đ - copy/paste hoặc Agent)</option>
+              <option value="gemini">gemini API</option>
+              <option value="openrouter">openrouter API</option>
+              <option value="openai">openai API</option>
+              <option value="ollama">ollama (Local)</option>
+              <option value="web">web (ChatGPT/Gemini browser)</option>
+              <option value="none">none (không dùng LLM)</option>
+            </select>
+          </label>
+          <label class="field">Script Model (tùy chọn)
+            <input id="f-llm-model" placeholder="mặc định theo provider">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">AI Director VLM (--vlm)
+            <select id="f-vlm" onchange="toggleVlmFields()"></select>
+          </label>
+          <label class="field">Phạm vi soi (--vlm-scope)
+            <select id="f-vlm-scope">
+              <option value="smart">smart (mở đầu + clip yếu, tiết kiệm)</option>
+              <option value="all">all (100% toàn bộ clip)</option>
+              <option value="low">low (chỉ clip điểm thấp)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">VLM Model (tùy chọn)
+            <input id="f-vlm-model" placeholder="vd: gemini-2.5-flash, qwen2.5vl:7b">
+          </label>
+          <label class="field" id="wrap-vlm-cmd" style="display:none">Agent CLI preset / lệnh (--vlm-cmd)
+            <input id="f-vlm-cmd" value="codex" placeholder="codex | claude | gemini-cli">
+          </label>
+          <label class="field" id="wrap-vlm-url" style="display:none">Base URL (Ollama LAN, tùy chọn)
+            <input id="f-vlm-url" placeholder="http://192.168.1.50:11434/v1">
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:8px">
+          <button class="primary" onclick="startJob('run', false)">▶ Chạy Full Pipeline</button>
+          <button onclick="startJob('run', true)">⚡ Chỉ Match (--no-render)</button>
+          <button class="warn" onclick="startJob('rerank', false)">🎬 Chạy AI Director Rerank</button>
+          <button class="danger" onclick="cancelJob()">■ Dừng</button>
+        </div>
+
+        <div id="needs-user-box" class="callout hidden">
+          <b>Đang chờ bạn / AI Agent trả lời (exit code 3):</b>
+          <div style="margin-top:4px">Nếu chạy <code>--vlm manual</code>, hãy mở Antigravity hoặc copy <code>sheet_*.jpg</code> + <code>prompt_*.txt</code> trong thư mục <code>vlm/</code> vào chat AI, lưu vào <code>answer_*.json</code> rồi bấm <b>Chạy AI Director Rerank</b> (hoặc mở tab <b>2. Duyệt &amp; Đổi cảnh</b> để bấm chọn tay).</div>
+        </div>
+        <pre id="job-log" class="log">Sẵn sàng...</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: REVIEW -->
+  <section id="tab-review" class="hidden">
+    <div class="stats">
+      <span class="stat-b">Tổng: <b id="s-total">0</b></span>
+      <span class="stat-b">OK: <b id="s-ok" style="color:var(--ok)">0</b></span>
+      <span class="stat-b">Low: <b id="s-low" style="color:var(--warn)">0</b></span>
+      <span class="stat-b">Đã đổi: <b id="s-swap" style="color:var(--swap)">0</b></span>
+      <span class="stat-b">Chờ render: <b id="s-pend" style="color:var(--swap)">0</b></span>
+      <select id="filter-chapter" onchange="renderClips()"><option value="">Tất cả chương</option></select>
+      <select id="filter-status" onchange="renderClips()">
+        <option value="">Tất cả trạng thái</option>
+        <option value="low">Low / Missing</option>
+        <option value="swapped">AI Director / Đã đổi</option>
+        <option value="pending">Chờ render lại</option>
+      </select>
+      <button class="primary" onclick="rerenderPending()">🔁 Render lại các clip đã đổi</button>
+      <a id="link-report" href="#" target="_blank" class="hidden"><button>📄 Mở report.html</button></a>
+    </div>
+
+    <div id="sheets-box" class="box hidden" style="margin-bottom:12px">
+      <h3>Contact Sheets AI Director (bấm để phóng to)</h3>
+      <div id="sheets-strip" class="sheets-strip"></div>
+    </div>
+
+    <div id="clips-grid" class="clips-grid"></div>
+  </section>
+
+  <!-- TAB 3: FACES -->
+  <section id="tab-faces" class="hidden">
+    <div class="box">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h3 style="margin:0">Đặt tên cụm khuôn mặt (<code>faces_review/persons.txt</code>)</h3>
+        <div class="row">
+          <button onclick="loadFaces()">↻ Tải lại</button>
+          <button onclick="startJob('faces', false)">🔍 Quét mặt từ Movies</button>
+          <button class="primary" onclick="saveFaces()">💾 Lưu tên vào thư viện</button>
+        </div>
+      </div>
+      <div id="faces-container" style="color:var(--muted)">Chưa tải dữ liệu khuôn mặt.</div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-inner">
+    <div class="row" style="justify-content:space-between">
+      <b id="modal-title">Preview</b>
+      <button onclick="closeModal()">✕ Đóng</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let currentProject = null;
+let selectedMode = 'top15';
+let logOffset = 0;
+let lastJobStatus = 'idle';
+
+async function api(url, opts) {
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  ['run','review','faces'].forEach(t => $('tab-'+t).classList.toggle('hidden', t !== name));
+  if (name === 'faces') loadFaces();
+}
+
+function toggleVlmFields() {
+  const v = $('f-vlm').value;
+  $('wrap-vlm-cmd').style.display = v === 'cli' ? '' : 'none';
+  $('wrap-vlm-url').style.display = ['ollama','openai','openrouter'].includes(v) ? '' : 'none';
+}
+
+function selectMode(name) {
+  selectedMode = name;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('active', c.dataset.mode === name));
+}
+
+async function init() {
+  const cfg = await api('/api/config');
+  $('f-lib').value = cfg.default_library;
+  $('mode-cards').innerHTML = cfg.modes.map(m =>
+    `<div class="mode-card ${m.name===selectedMode?'active':''}" data-mode="${m.name}" onclick="selectMode('${m.name}')">
+      <div class="t">${m.name}</div><div class="d">${m.description}</div></div>`
+  ).join('');
+  $('f-vlm').innerHTML = cfg.vlm_providers.map(v => `<option value="${v}">${v}</option>`).join('');
+  toggleVlmFields();
+
+  const projs = await api('/api/projects');
+  const sel = $('project-select');
+  projs.projects.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p.path; o.textContent = `${p.name} (${p.path})`;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => { if (sel.value) { $('project-input').value = sel.value; loadProject(); } };
+
+  const target = cfg.initial_project || (projs.projects[0] ? projs.projects[0].path : '');
+  if (target) { $('project-input').value = target; await loadProject(); }
+  setInterval(pollJob, 1500);
+}
+
+async function loadProject() {
+  const out = $('project-input').value.trim();
+  if (!out) return;
+  const lib = $('f-lib').value.trim();
+  try {
+    const data = await api('/api/project?' + new URLSearchParams({out, library: lib}));
+    currentProject = data;
+    $('f-out').value = data.out;
+    if (data.srt_path && !$('f-srt').value) $('f-srt').value = data.srt_path;
+    $('btn-master').classList.toggle('hidden', !data.master_url);
+    $('btn-voice-master').classList.toggle('hidden', !data.master_with_voice_url);
+    $('link-report').classList.toggle('hidden', !data.report_url);
+    if (data.report_url) $('link-report').href = data.report_url;
+
+    const chs = [...new Set(data.clips.map(c => c.chapter))];
+    $('filter-chapter').innerHTML = '<option value="">Tất cả chương</option>' +
+      chs.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    const sb = $('sheets-box');
+    if (data.vlm_sheets.length) {
+      sb.classList.remove('hidden');
+      $('sheets-strip').innerHTML = data.vlm_sheets.map(s =>
+        `<img src="${s.url}" title="${s.name}" onclick="openImage('${s.url}','${s.name}')">`
+      ).join('');
+    } else sb.classList.add('hidden');
+
+    updateStats();
+    renderClips();
+  } catch (e) { alert('Lỗi tải dự án: ' + e.message); }
+}
+
+function updateStats() {
+  if (!currentProject) return;
+  const cs = currentProject.clips;
+  $('s-total').textContent = cs.length;
+  $('s-ok').textContent = cs.filter(c => c.confidence === 'ok').length;
+  $('s-low').textContent = cs.filter(c => c.confidence === 'low' || c.status !== 'assigned').length;
+  $('s-swap').textContent = cs.filter(c => c.vlm_status === 'swapped').length;
+  $('s-pend').textContent = cs.filter(c => c.render_status === 'pending').length;
+}
+
+function renderClips() {
+  if (!currentProject) return;
+  const ch = $('filter-chapter').value;
+  const st = $('filter-status').value;
+  const list = currentProject.clips.filter(c => {
+    if (ch && c.chapter !== ch) return false;
+    if (st === 'low' && !(c.confidence === 'low' || c.status !== 'assigned')) return false;
+    if (st === 'swapped' && c.vlm_status !== 'swapped') return false;
+    if (st === 'pending' && c.render_status !== 'pending') return false;
+    return true;
+  });
+
+  $('clips-grid').innerHTML = list.map(c => {
+    const cls = c.render_status === 'pending' ? 'pending' : (c.confidence === 'low' ? 'low' : (c.status !== 'assigned' ? 'missing' : ''));
+    const altsHtml = (c.alternatives || []).slice(0, 5).map(a =>
+      `<button class="alt-btn" title="${esc(a.film || '')} (${a.score ?? ''}) — Bấm để đổi sang cảnh này" onclick="swapClip(${c.clip_id},${a.index})">
+        <img loading="lazy" src="${a.thumb_url || ''}">
+        <span>#${a.index + 1} ${esc((a.film || '').slice(0,10))}</span>
+      </button>`
+    ).join('');
+    return `<div class="clip-card ${cls}">
+      <div class="clip-top">
+        <img class="clip-thumb" loading="lazy" src="${c.thumb_url || ''}" onclick="${c.video_url ? `openVideo('${c.video_url}','${esc(c.filename)}')` : ''}" title="${c.video_url ? 'Bấm để phát thử clip' : 'Chưa render'}">
+        <div class="clip-meta">
+          <div class="clip-title">
+            <span>${esc(c.filename)} · ${c.duration_s}s</span>
+            <button onclick="toggleLock(${c.clip_id},${!c.locked})" title="Khóa clip không bị ghi đè">${c.locked ? '🔒' : '🔓'}</button>
+          </div>
+          <div style="margin:3px 0;display:flex;flex-wrap:wrap;gap:4px">
+            <span class="tag ${c.confidence}">${c.confidence || c.status} (${c.match_score ?? '-'})</span>
+            ${c.render_status === 'pending' ? '<span class="tag pending">chờ render</span>' : ''}
+            ${c.micro_zoom ? '<span class="tag">zoom</span>' : ''}
+          </div>
+          <div style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.film || 'MISSING')} @ ${c.source_time}</div>
+          <div class="narr">${esc(c.narration)}</div>
+        </div>
+      </div>
+      ${c.vlm_status ? `<div class="vlm-note">AI Director (${esc(c.vlm_status)}): ${esc(c.vlm_reason)}</div>` : ''}
+      ${altsHtml ? `<div class="alts">${altsHtml}</div>` : '<div style="font-size:11px;color:var(--muted)">Không có ứng viên dự phòng</div>'}
+    </div>`;
+  }).join('');
+}
+
+async function swapClip(clipId, altIndex) {
+  try {
+    await api('/api/clip/swap', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({out: currentProject.out, clip_id: clipId, alt_index: altIndex}),
+    });
+    await loadProject();
+  } catch (e) { alert('Không đổi được: ' + e.message); }
+}
+
+async function toggleLock(clipId, locked) {
+  try {
+    await api('/api/clip/lock', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({out: currentProject.out, clip_id: clipId, locked}),
+    });
+    const clip = currentProject.clips.find(c => c.clip_id === clipId);
+    if (clip) clip.locked = locked;
+    renderClips();
+  } catch (e) { alert(e.message); }
+}
+
+async function startJob(action, noRender) {
+  const payload = {
+    action,
+    srt: $('f-srt').value,
+    voice: $('f-voice').value,
+    auto_mux_voice: $('f-automux').checked,
+    mux_voice: $('f-automux').checked ? $('f-voice').value : '',
+    movies: $('f-movies').value,
+    out: $('f-out').value || $('project-input').value,
+    library: $('f-lib').value,
+    mode: selectedMode,
+    llm: $('f-llm').value,
+    llm_model: $('f-llm-model').value,
+    vlm: $('f-vlm').value,
+    vlm_scope: $('f-vlm-scope').value,
+    vlm_model: $('f-vlm-model').value,
+    vlm_cmd: $('f-vlm-cmd').value,
+    vlm_base_url: $('f-vlm-url').value,
+    no_render: !!noRender,
+    replan: $('f-replan').checked,
+    render_after: action === 'rerank',
+  };
+  try {
+    logOffset = 0;
+    $('job-log').textContent = '';
+    $('needs-user-box').classList.add('hidden');
+    await api('/api/job/start', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    await pollJob();
+  } catch (e) { alert('Không thể chạy: ' + e.message); }
+}
+
+async function rerenderPending() {
+  if (!currentProject) return;
+  $('f-out').value = currentProject.out;
+  switchTab('run');
+  await startJob('render', false);
+}
+
+async function cancelJob() { await api('/api/job/cancel', {method:'POST', body:'{}'}); }
+
+async function pollJob() {
+  try {
+    const st = await api('/api/job/status?since=' + logOffset);
+    const pill = $('job-pill');
+    pill.textContent = st.status;
+    pill.className = 'pill ' + st.status;
+    if (st.logs.length) {
+      const pre = $('job-log');
+      pre.textContent += (pre.textContent ? '\n' : '') + st.logs.join('\n');
+      pre.scrollTop = pre.scrollHeight;
+      logOffset = st.next_offset;
+    }
+    if (st.status !== lastJobStatus) {
+      if (st.status === 'needs_user') $('needs-user-box').classList.remove('hidden');
+      if (['done','needs_user'].includes(st.status) && $('f-out').value) {
+        $('project-input').value = $('f-out').value;
+        await loadProject();
+      }
+      lastJobStatus = st.status;
+    }
+  } catch (_) {}
+}
+
+async function loadFaces() {
+  const lib = $('f-lib').value.trim();
+  const data = await api('/api/faces?' + new URLSearchParams({library: lib}));
+  const el = $('faces-container');
+  if (!data.exists || !data.sections.length) {
+    el.innerHTML = `<p>Chưa có file <code>${esc(data.path)}</code>. Bấm <b>Quét mặt từ Movies</b> để tạo.</p>`;
+    return;
+  }
+  el.innerHTML = data.sections.map(sec => `
+    <div style="margin-bottom:16px;padding:10px;background:var(--card);border-radius:8px">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <b>${esc(sec.film)} (source=${sec.source_id})</b>
+        ${sec.sheet_url ? `<button onclick="openImage('${sec.sheet_url}','${esc(sec.film)}')">🖼 Xem ảnh mặt</button>` : ''}
+      </div>
+      ${sec.clusters.map(cl => `
+        <div class="face-row">
+          <span style="width:120px">Cluster ${cl.cluster} (${cl.count})</span>
+          <input class="face-inp" data-key="${sec.source_id}:${cl.cluster}" value="${esc(cl.name)}" placeholder="Tên diễn viên..." style="width:240px">
+          <span style="font-size:12px;color:var(--muted)">${esc(cl.hint)}</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+async function saveFaces() {
+  const lib = $('f-lib').value.trim();
+  const assignments = {};
+  document.querySelectorAll('.face-inp').forEach(inp => { assignments[inp.dataset.key] = inp.value; });
+  try {
+    const r = await api('/api/faces/save', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({library: lib, assignments}),
+    });
+    alert(`Đã lưu ${r.saved} cụm tên khuôn mặt vào thư viện.`);
+  } catch (e) { alert('Lỗi lưu: ' + e.message); }
+}
+
+function openVideo(url, title) {
+  $('modal-title').textContent = title;
+  $('modal-body').innerHTML = `<video src="${url}" controls autoplay></video>`;
+  $('modal').classList.remove('hidden');
+}
+function openImage(url, title) {
+  $('modal-title').textContent = title;
+  $('modal-body').innerHTML = `<img src="${url}">`;
+  $('modal').classList.remove('hidden');
+}
+function closeModal() { $('modal-body').innerHTML = ''; $('modal').classList.add('hidden'); }
+function playMaster() { if (currentProject?.master_url) openVideo(currentProject.master_url, 'Master Video'); }
+function playMasterVoice() { if (currentProject?.master_with_voice_url) openVideo(currentProject.master_with_voice_url, 'Master Video + Voice'); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+init();
+</script>
+</body>
+</html>

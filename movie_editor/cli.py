@@ -76,6 +76,8 @@ def _add_render_args(p):
     p.add_argument("--crf", type=int, default=18)
     p.add_argument("--preset", default="medium")
     p.add_argument("--no-master", action="store_true")
+    p.add_argument("--mux-voice", type=Path, default=None,
+                   help="optional audio file to mux into master_with_voice.mp4 after master concat")
 
 
 def default_browser_profile() -> Path:
@@ -101,9 +103,14 @@ def _add_llm_args(p):
 
 
 def _add_vlm_args(p, default_vlm: str = "none"):
-    p.add_argument("--vlm", default=default_vlm, choices=["none", "manual", "gemini", "openrouter", "openai", "ollama"],
-                   help="AI Director contact-sheet reranker (none | manual | gemini | openrouter | openai | ollama)")
+    p.add_argument("--vlm", default=default_vlm,
+                   choices=["none", "manual", "gemini", "openrouter", "openai", "ollama", "cli"],
+                   help="AI Director contact-sheet reranker (none | manual | gemini | openrouter | openai | ollama | cli)")
     p.add_argument("--vlm-model", default=None, help="vision model override (e.g. gemini-2.5-flash, qwen2.5vl:7b)")
+    p.add_argument("--vlm-cmd", default="codex",
+                   help="for --vlm cli: preset (codex | claude | gemini-cli) or custom command with {image} / {prompt}")
+    p.add_argument("--vlm-base-url", default=None,
+                   help="optional OpenAI-compatible base URL for VLM (e.g. LAN Ollama http://192.168.1.50:11434/v1)")
     p.add_argument("--vlm-scope", default="smart", choices=["smart", "all", "low"],
                    help="which clips to review: smart (openings + uncertain, default), all, or low")
     p.add_argument("--vlm-budget", type=float, default=1.0, help="max USD spent on VLM reranking per run")
@@ -202,6 +209,9 @@ def make_llm_client(args, cache_dir: Path):
 def make_vlm_client(args, cache_dir: Path):
     if args.vlm in ("none", "manual"):
         return None
+    if args.vlm == "cli":
+        from .match.vlm_rerank import CliVisionClient
+        return CliVisionClient(getattr(args, "vlm_cmd", "codex"), cache_dir)
     from .script.llm_client import ChatClient, load_dotenv
     load_dotenv(REPO_DIR / ".env")
     defaults = {
@@ -210,7 +220,13 @@ def make_vlm_client(args, cache_dir: Path):
         "openai": "gpt-4.1-mini",
         "ollama": "qwen2.5vl:7b",
     }
-    return ChatClient(args.vlm, args.vlm_model or defaults[args.vlm], cache_dir, max_cost_usd=args.vlm_budget)
+    return ChatClient(
+        args.vlm,
+        args.vlm_model or defaults[args.vlm],
+        cache_dir,
+        max_cost_usd=args.vlm_budget,
+        base_url=getattr(args, "vlm_base_url", None),
+    )
 
 
 def _thumb_for_shot(extras):
@@ -564,6 +580,13 @@ def cmd_render(args, timeline: Timeline | None = None) -> int:
     if not args.no_master and report["failed"] == 0 and report["pending"] == 0:
         print("master: concatenating clips")
         report["master"] = concat_master(timeline, args.out, settings)
+        voice_to_mux = getattr(args, "mux_voice", None)
+        if report["master"].get("ok") and voice_to_mux:
+            from .render import mux_voice
+            out_voice = args.out / "master_with_voice.mp4"
+            mux_voice(args.out / "master_video.mp4", Path(voice_to_mux), out_voice)
+            report["master_with_voice"] = str(out_voice)
+            print(f"voice mux: {out_voice}")
     atomic_write_text(args.out / "render_report.json", json.dumps(report, indent=1))
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_clips")}, indent=1))
     ok = report["failed"] == 0 and report["pending"] == 0 and rendered_frames == timeline.total_frames
@@ -571,6 +594,18 @@ def cmd_render(args, timeline: Timeline | None = None) -> int:
         ok = ok and report["master"].get("ok", False)
     print("RESULT: PASS" if ok else "RESULT: FAIL")
     return 0 if ok else 1
+
+
+def cmd_ui(args) -> int:
+    from .ui.server import serve_ui
+    serve_ui(
+        host=args.host,
+        port=args.port,
+        default_library=args.library,
+        initial_project=args.project,
+        open_browser=not args.no_browser,
+    )
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -629,10 +664,17 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("render", help="render clips from timeline.json")
     _add_out(p); _add_render_args(p)
 
+    p = sub.add_parser("ui", help="launch the Local Web UI (review, swap clips, run jobs, LAN-ready)")
+    p.add_argument("--host", default="127.0.0.1", help="bind address (use 0.0.0.0 to share on LAN)")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--project", type=Path, default=None, help="optional project folder to open initially")
+    _add_library(p)
+    p.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
+
     args = parser.parse_args(argv)
     handlers = {"run": cmd_run, "rerank": cmd_rerank, "index": cmd_index, "faces": cmd_faces,
                 "search": cmd_search, "plan": cmd_plan, "render": cmd_render, "web-login": cmd_web_login,
-                "sources": cmd_sources}
+                "sources": cmd_sources, "ui": cmd_ui}
     try:
         return handlers[args.command](args)
     except MediaToolError as exc:

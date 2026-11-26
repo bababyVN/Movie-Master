@@ -1,23 +1,23 @@
 # AI Movie Auto Editor
 
-SRT narration + source movies -> numbered, frame-exact 3–5 s MP4 clips (plus `master_video.mp4`) for CapCut.
-Local AI (SigLIP 2 search, YuNet/SFace faces), optional LLM script reading (manual paste / OpenRouter /
-OpenAI / Ollama). Runtime API cost defaults to 0.
+SRT narration + source movies -> numbered, frame-exact MP4 clips (plus `master_video.mp4` and optional `master_with_voice.mp4`) for CapCut.
+Local AI (SigLIP 2 search, YuNet/SFace faces), multi-mode pacing (`top15`, `review`, `cinematic`, `classic`), AI Director contact-sheet reranking (`manual` / Antigravity / `gemini` / `ollama` / `cli`), and a LAN-ready Local Web UI.
 
-User guide (Vietnamese): [docs/HUONG_DAN.md](docs/HUONG_DAN.md). Plan and architecture: [docs/PLAN.md](docs/PLAN.md).
+User guide (Vietnamese): [docs/HUONG_DAN.md](docs/HUONG_DAN.md). Plan and architecture: [docs/PLAN.md](docs/PLAN.md). Agent skill: [SKILL.md](SKILL.md).
 
 ## Setup (Windows)
 Python 3.11+, FFmpeg on PATH, NVIDIA GPU recommended. Run `install.bat`.
 
 ## Usage
 ```
-run.bat faces --movies D:\Films                      # name face clusters once (persons.txt)
-run.bat run --srt script.srt --movies D:\Films --out F:\Out\video1 --llm manual
+start_ui.bat                                            # Local Web UI (review, click-to-swap, run jobs, faces)
+run.bat ui --host 0.0.0.0 --port 8765                   # Share Web UI on LAN for other machines
+run.bat faces --movies D:\Films                         # name face clusters once (persons.txt)
+run.bat run --mode top15 --srt script.srt --movies D:\Films --out F:\Out\video1 --llm manual --vlm manual
+run.bat rerank --out F:\Out\video1 --movies D:\Films --vlm gemini --render --mux-voice voice.wav
 ```
-Pipeline: SRT -> 3–5 s timeline (DP, frame exact) -> library indexing (shots, keyframes, quality, cached) ->
-SigLIP embeddings + faces + burned-in subtitle detection -> LLM visual plan -> global assignment
-(min-cost matching, strict no repeat, person/film priority, diversity) -> render + per-clip frame verification
--> master concat -> `report.html`, `missing_scenes.csv`, `timeline.csv/json`, `render_report.json`.
+Modes: `top15` (1.5–4.5s dynamic documentary, default), `review` (1.4–4.8s chronological movie review), `cinematic` (2.4–6.0s essay), `classic` (legacy 3–5s).
+VLM backends (`--vlm`): `none`, `manual` (contact sheets for Antigravity/web chat), `gemini`, `ollama` (local or LAN `--vlm-base-url`), `openrouter`, `openai`, `cli` (`--vlm-cmd codex|claude|gemini-cli`).
 
 ## Tests
 ```
