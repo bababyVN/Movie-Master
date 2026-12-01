@@ -59,6 +59,8 @@ class Found:
     author: str = ""
     persons: list[str] = field(default_factory=list)
     file: str = ""  # saved path (relative to the movies root) once downloaded
+    subtitle_url: str = ""
+    target_beats: list[int] = field(default_factory=list)
 
 
 def _norm(text: str) -> str:
@@ -195,7 +197,8 @@ def _title_query(title: str) -> str:
 
 
 _NOT_THE_FILM = re.compile(r"\b(review|reviews|making of|making off|clip|clips|extrait|scene|scenes|taping|reaction|"
-                           r"tribute|explained|analysis|re imagined|remake|parody|podcast|commentary|audio|radio)\b")
+                           r"tribute|explained|analysis|re imagined|remake|parody|podcast|commentary|audio|radio|"
+                           r"faux|fanmade|fan made|mashup|recap|summary|essay)\b")
 
 
 def search_film(http: Http, film: FilmNeed) -> list[Found]:
@@ -255,7 +258,8 @@ def search_newsreels(http: Http, event: EventNeed, limit: int = 2, people: list[
         year = _item_year(d)
         status, licence = archive_licence(d.get("licenseurl"), year)
         out.append(Found("newsreel", event.what, str(d.get("title") or d["identifier"]),
-                         f"https://archive.org/details/{d['identifier']}", licence, status, year, d["identifier"]))
+                         f"https://archive.org/details/{d['identifier']}", licence, status, year, d["identifier"],
+                         persons=list(named or people or [])))
         if len(out) >= limit:
             break
     return out
@@ -265,8 +269,11 @@ def pick_archive_file(http: Http, found: Found, max_bytes: int) -> bool:
     """Choose the best video file of the item (highest resolution, original first) under max_bytes."""
     data = http.json(f"https://archive.org/metadata/{found.identifier}")
     files = []
+    srt_name = ""
     for f in data.get("files", []):
         name, fmt = f.get("name", ""), str(f.get("format", ""))
+        if not srt_name and name.lower().endswith(".srt"):
+            srt_name = name
         if not name.lower().endswith(VIDEO_EXT) or "512kb" in fmt.lower() or "512kb" in name.lower():
             continue
         size = int(f.get("size") or 0)
@@ -283,41 +290,70 @@ def pick_archive_file(http: Http, found: Found, max_bytes: int) -> bool:
     if found.kind == "film" and length and length < 15 * 60:
         return False  # a clip or a trailer, not the film
     found.download_url = f"https://archive.org/download/{found.identifier}/{urllib.parse.quote(name)}"
+    if srt_name:
+        found.subtitle_url = f"https://archive.org/download/{found.identifier}/{urllib.parse.quote(srt_name)}"
     found.size = size
     found.title = found.title or name
     return True
 
 
-# ------------------------------------------------------------------ YouTube trailers (opt-in)
+# ------------------------------------------------------------------ YouTube trailers & extras (opt-in)
 YOUTUBE_LICENCE = "YouTube - used under fair use, the user is responsible"
 
 
-def pick_youtube_trailer(entries: list[dict], film: FilmNeed) -> dict | None:
-    """Best search result: the film's name and 'trailer' in the title, no other year, 1-6 minutes long."""
+def _expected_cast_match(haystack: str, people: list[str], star: str = "") -> bool:
+    candidates = [p for p in (*people, star) if p and p.strip()]
+    if not candidates:
+        return True
+    padded = f" {haystack} "
+    for person in candidates:
+        np = _norm(person)
+        if np and f" {np} " in padded:
+            return True
+        parts = np.split()
+        if len(parts) >= 2 and len(parts[-1]) >= 4 and f" {parts[-1]} " in padded:
+            return True
+    return False
+
+
+def pick_youtube_trailer(entries: list[dict], film: FilmNeed, star: str = "") -> dict | None:
+    """Best search result: the film's name and 'trailer' in the title, no wrong remake/faux, 45s-6m long."""
     key = _norm(film.title)
     best, best_rank = None, None
     for e in entries:
         title = _norm(str(e.get("title") or ""))
+        desc = _norm(str(e.get("description") or ""))
+        hay = f"{title} {desc}".strip()
         duration = float(e.get("duration") or 0)
         if f" {key} " not in f" {title} " or "trailer" not in title or not 45 <= duration <= 360:
             continue
-        if _NOT_THE_FILM.search(title.replace(key, " ")) or re.search(r"\b(fan made|fanmade|concept|ai generated|4k remaster(ed)? comparison)\b", title):
+        if _NOT_THE_FILM.search(title.replace(key, " ")) or re.search(
+            r"\b(fan made|fanmade|concept|ai generated|ai upscale|4k remaster(ed)? comparison)\b", title
+        ):
             continue
         years = [int(y) for y in re.findall(r"\b(?:18|19|20)\d\d\b", title)]
         if film.year and years and all(abs(y - film.year) > 1 for y in years):
             continue  # a remake's trailer
-        rank = (bool(film.year and film.year in years), "official" in title, int(e.get("view_count") or 0))
+        desc_years = [int(y) for y in re.findall(r"\b(?:18|19|20)\d\d\b", desc)]
+        if film.year and not years and desc_years and all(abs(y - film.year) > 2 for y in desc_years):
+            continue
+        cast_hit = _expected_cast_match(hay, film.people, star)
+        # Reject untagged silent/early-era uploads (<=1940) missing BOTH year AND expected actor (blocks e.g. Shirley Temple 1938 for Mary Pickford 1917)
+        if film.year and film.year <= 1940 and not years and (film.people or star) and not cast_hit:
+            continue
+        rank = (bool(film.year and film.year in years), cast_hit, "official" in title, int(e.get("view_count") or 0))
         if best_rank is None or rank > best_rank:
             best, best_rank = e, rank
     return best
 
 
-def search_youtube_trailer(film: FilmNeed) -> Found | None:
+def search_youtube_trailer(film: FilmNeed, star: str = "") -> Found | None:
     import yt_dlp
-    query = f"ytsearch8:{film.title} {film.year or ''} official trailer".strip()
+    star_hint = star if (not film.year or film.year <= 1945) else ""
+    query = f"ytsearch8:{film.title} {film.year or ''} {star_hint} official trailer".strip()
     with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True}) as ydl:
         info = ydl.extract_info(query, download=False)
-    e = pick_youtube_trailer(info.get("entries") or [], film)
+    e = pick_youtube_trailer(info.get("entries") or [], film, star=star)
     if not e:
         return None
     url = e.get("url") or f"https://www.youtube.com/watch?v={e['id']}"
@@ -325,14 +361,23 @@ def search_youtube_trailer(film: FilmNeed) -> Found | None:
                  download_url=url, author=str(e.get("channel") or e.get("uploader") or ""), persons=list(film.people))
 
 
-def download_youtube(url: str, dest: Path, max_bytes: int) -> int:
+def download_youtube(url: str, dest: Path, max_bytes: int, write_subs: bool = False) -> int:
     """Video only (the editor never uses source audio), H.264 up to 1080p when available."""
     import yt_dlp
     dest.parent.mkdir(parents=True, exist_ok=True)
     stem = dest.with_suffix("")
-    opts = {"quiet": True, "no_warnings": True, "noprogress": True, "outtmpl": str(stem) + ".%(ext)s",
-            "format": "bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]/b[height<=1080]/b",
-            "max_filesize": max_bytes, "retries": 3, "overwrites": False}
+    opts = {
+        "quiet": True, "no_warnings": True, "noprogress": True,
+        "outtmpl": str(stem) + ".%(ext)s",
+        "format": "bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]/b[height<=1080]/b",
+        "max_filesize": max_bytes, "retries": 3, "overwrites": False,
+        "extractor_args": {"youtube": {"player_client": ["android", "web"]}},
+    }
+    if write_subs:
+        opts.update({
+            "writesubtitles": True, "writeautomaticsub": True,
+            "subtitleslangs": ["en"], "subtitlesformat": "srt/best",
+        })
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=True)
@@ -346,7 +391,26 @@ def download_youtube(url: str, dest: Path, max_bytes: int) -> int:
             saved = Path(ydl.prepare_filename(info))
     if not saved.exists():
         raise FetchError("YouTube download produced no file")
+    if write_subs:
+        en_srt = saved.with_suffix(".en.srt")
+        target_srt = saved.with_suffix(".srt")
+        if en_srt.is_file() and not target_srt.exists():
+            en_srt.replace(target_srt)
     return saved.stat().st_size
+
+
+def _write_sidecar(saved: Path, found: Found, chapter_label: str) -> None:
+    payload = {
+        "kind": found.kind,
+        "persons": found.persons,
+        "source": found.page_url,
+        "licence": found.licence,
+        "author": found.author,
+        "searched_for": found.need,
+        "chapter": chapter_label,
+        "target_beats": list(found.target_beats),
+    }
+    Path(str(saved) + ".json").write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def fetch_youtube_trailers(needs: list[ChapterNeeds], root: Path, stock: dict[str, FolderStock],
@@ -360,7 +424,7 @@ def fetch_youtube_trailers(needs: list[ChapterNeeds], root: Path, stock: dict[st
             if (only_named and not film.named) or film_location(film, stock) is not None:
                 continue
             try:
-                found = search_youtube_trailer(film)
+                found = search_youtube_trailer(film, star=n.star)
             except Exception as exc:  # yt-dlp raises its own error types
                 progress(f"youtube: {film.label}: search failed ({str(exc)[:120]})")
                 continue
@@ -369,20 +433,168 @@ def fetch_youtube_trailers(needs: list[ChapterNeeds], root: Path, stock: dict[st
                 continue
             dest = root / n.folder / (_safe_name(film.label) + " - trailer.mp4")
             try:
-                progress(f"youtube: {film.label} <- '{found.title[:70]}'")
+                safe_title = found.title[:70].encode("ascii", "replace").decode("ascii")
+                progress(f"youtube: {film.label} <- '{safe_title}'")
                 download_youtube(found.download_url, dest, max_file_mb << 20)
             except Exception as exc:
                 progress(f"youtube: {film.label}: download failed ({str(exc)[:120]})")
                 continue
             saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
             found.file = str(saved.relative_to(root))
-            Path(str(saved) + ".json").write_text(json.dumps(
-                {"persons": found.persons, "source": found.page_url, "licence": found.licence, "author": found.author,
-                 "searched_for": film.label, "chapter": n.label}, indent=1, ensure_ascii=False), encoding="utf-8")
+            _write_sidecar(saved, found, n.label)
             _append_credit(credits, n, found)
             stock.setdefault(n.folder, FolderStock()).videos.append((film.title, film.year, 0))
             out.append(found)
             time.sleep(2)
+    return out
+
+
+def search_youtube_extras(query: str, need_label: str, kind: str, persons: list[str],
+                          min_s: int = 45, max_s: int = 1800, star: str = "",
+                          target_year: int | None = None, target_beats: list[int] | None = None) -> Found | None:
+    """Search YouTube for vintage interviews, public-domain full films, or targeted event clips."""
+    import yt_dlp
+    with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True}) as ydl:
+        info = ydl.extract_info(f"ytsearch6:{query}", download=False)
+    entries = info.get("entries") or []
+    best, best_rank = None, None
+    for e in entries:
+        title = _norm(str(e.get("title") or ""))
+        duration = float(e.get("duration") or 0)
+        if not (min_s <= duration <= max_s):
+            continue
+        if re.search(r"\b(reaction|review|explained|ai generated|ai upscale|podcast|fanmade|fan made|faux)\b", title):
+            continue
+        if star and _norm(star) not in title and not _expected_cast_match(title, persons, star):
+            continue
+        years = [int(y) for y in re.findall(r"\b(?:18|19|20)\d\d\b", title)]
+        if target_year and years and all(abs(y - target_year) > 3 for y in years):
+            continue
+        rank = (bool(target_year and target_year in years), int(e.get("view_count") or 0))
+        if best_rank is None or rank > best_rank:
+            best, best_rank = e, rank
+    if not best:
+        return None
+    url = best.get("url") or f"https://www.youtube.com/watch?v={best['id']}"
+    return Found(
+        kind=kind,
+        need=need_label,
+        title=str(best.get("title") or need_label),
+        page_url=url,
+        licence=YOUTUBE_LICENCE,
+        status="youtube",
+        year=target_year,
+        download_url=url,
+        author=str(best.get("channel") or best.get("uploader") or ""),
+        persons=list(persons),
+        target_beats=list(target_beats or []),
+    )
+
+
+def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, FolderStock],
+                      progress: Callable[[str], None] = print, max_file_mb: int = 800,
+                      max_extras_per_chapter: int = 4) -> list[Found]:
+    """Waterfall gap filler: PD full movies -> beat-targeted event/scene clips -> vintage interviews."""
+    from ..sources.report import FOOTAGE_PER_MINUTE
+
+    credits = root / "_sources.csv"
+    out: list[Found] = []
+    for n in needs:
+        s = stock.get(n.folder, FolderStock())
+        need_ms = n.narration_ms * FOOTAGE_PER_MINUTE
+        added = 0
+
+        # 1) Try PD full movie on YouTube for missing pre-1964 films when chapter still lacks footage
+        if s.video_ms < need_ms:
+            for film in n.films:
+                if added >= max_extras_per_chapter or s.video_ms >= need_ms:
+                    break
+                if not film.year or film.year > 1963 or film_location(film, stock) is not None:
+                    continue
+                q = f'"{film.title}" {film.year} {n.star} full movie'.strip()
+                try:
+                    found = search_youtube_extras(
+                        q, film.label, "film", film.people or ([n.star] if n.star else []),
+                        min_s=2400, max_s=9000, star=n.star, target_year=film.year,
+                    )
+                except Exception:
+                    continue
+                if not found:
+                    continue
+                dest = root / n.folder / (_safe_name(film.label) + ".mp4")
+                if dest.exists():
+                    continue
+                try:
+                    progress(f"gap-fill PD film: {film.label} <- '{found.title[:60]}'")
+                    download_youtube(found.download_url, dest, max_file_mb << 20, write_subs=True)
+                    saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
+                    if saved.suffix.lower() in VIDEO_EXT:
+                        found.file = str(saved.relative_to(root))
+                        _write_sidecar(saved, found, n.label)
+                        _append_credit(credits, n, found)
+                        s.videos.append((film.title, film.year, 2400_000))
+                        out.append(found)
+                        added += 1
+                except Exception as exc:
+                    progress(f"gap-fill: {film.label} failed ({str(exc)[:100]})")
+
+        # 2) Beat-targeted clips for archival / weak beats
+        for bn in n.beat_needs[:max_extras_per_chapter]:
+            if added >= max_extras_per_chapter:
+                break
+            q_parts = [bn.star] if bn.star else []
+            q_parts.append(bn.event_query or " ".join(bn.queries[:1]))
+            q = " ".join(p for p in q_parts if p).strip()
+            if not q:
+                continue
+            try:
+                found = search_youtube_extras(
+                    q, bn.event_query or q, "clip", bn.persons or ([n.star] if n.star else []),
+                    min_s=30, max_s=600, star=bn.star, target_beats=[bn.beat_id],
+                )
+            except Exception:
+                continue
+            if not found:
+                continue
+            dest = root / n.folder / (_safe_name(f"clip_b{bn.beat_id}_{q[:45]}") + ".mp4")
+            if dest.exists():
+                continue
+            try:
+                progress(f"gap-fill beat {bn.beat_id}: '{found.title[:60]}'")
+                download_youtube(found.download_url, dest, (min(300, max_file_mb)) << 20, write_subs=True)
+                saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
+                if saved.suffix.lower() in VIDEO_EXT:
+                    found.file = str(saved.relative_to(root))
+                    _write_sidecar(saved, found, n.label)
+                    _append_credit(credits, n, found)
+                    out.append(found)
+                    added += 1
+            except Exception:
+                continue
+
+        # 3) Vintage interviews if chapter still short
+        if s.video_ms < need_ms and n.star and added < max_extras_per_chapter:
+            try:
+                found = search_youtube_extras(
+                    f'"{n.star}" vintage interview', f"{n.star} interview", "interview",
+                    [n.star], min_s=60, max_s=1800, star=n.star,
+                )
+            except Exception:
+                found = None
+            if found:
+                dest = root / n.folder / (_safe_name(f"{n.star} - interview") + ".mp4")
+                if not dest.exists():
+                    try:
+                        progress(f"gap-fill interview: {n.star} <- '{found.title[:60]}'")
+                        download_youtube(found.download_url, dest, (min(400, max_file_mb)) << 20, write_subs=True)
+                        saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
+                        if saved.suffix.lower() in VIDEO_EXT:
+                            found.file = str(saved.relative_to(root))
+                            _write_sidecar(saved, found, n.label)
+                            _append_credit(credits, n, found)
+                            out.append(found)
+                    except Exception:
+                        pass
     return out
 
 
@@ -448,6 +660,40 @@ def search_photos(http: Http, query: str, people: list[str], limit: int = 6, min
     return out
 
 
+def search_loc_photos(http: Http, query: str, people: list[str], limit: int = 6,
+                      latest_year: int | None = None) -> list[Found]:
+    """Fallback public-domain photo search via Library of Congress Prints & Photographs API."""
+    data = http.json("https://www.loc.gov/pictures/search/", {"q": query, "fo": "json", "c": max(6, limit * 2)})
+    out: list[Found] = []
+    person_query = next((p for p in people if _norm(p) == _norm(query)), None)
+    for item in data.get("results") or []:
+        title = str(item.get("title") or "").strip()
+        if not title or _SKIP_PHOTO.search(_norm(title)):
+            continue
+        img = item.get("image") or {}
+        url = str(img.get("full") or img.get("thumb") or "")
+        if url.startswith("//"):
+            url = "https:" + url
+        if not url:
+            continue
+        year = _photo_year(title, str(item.get("created_published_date") or ""))
+        if latest_year and year and year > latest_year:
+            continue
+        persons = people_in(title, people)
+        if person_query and person_query not in persons:
+            continue
+        page_url = str((item.get("links") or {}).get("item") or url)
+        if page_url.startswith("//"):
+            page_url = "https:" + page_url
+        out.append(Found(
+            "photo", query, title[:100], page_url, "Library of Congress (public domain)", "ok", year,
+            download_url=url, author="Library of Congress", persons=persons,
+        ))
+        if len(out) >= limit:
+            break
+    return out
+
+
 # ------------------------------------------------------------------ inventory of the movies folder
 @dataclass
 class FolderStock:
@@ -459,12 +705,35 @@ class FolderStock:
         return sum(v[2] for v in self.videos)
 
 
-def take_stock(root: Path, probe: Callable[[Path], int] | None = None) -> dict[str, FolderStock]:
+def _cached_durations(library_dir: Path | None) -> dict[Path, int]:
+    if not library_dir:
+        return {}
+    db_path = Path(library_dir) / "library.sqlite"
+    if not db_path.is_file():
+        return {}
+    import sqlite3
+    con = sqlite3.connect(str(db_path), timeout=5)
+    try:
+        rows = con.execute("SELECT path, duration_ms FROM sources").fetchall()
+        return {Path(r[0]).resolve(): int(r[1] or 0) for r in rows}
+    except Exception:
+        return {}
+    finally:
+        con.close()
+
+
+def take_stock(root: Path, probe: Callable[[Path], int] | None = None,
+               library_dir: Path | None = None) -> dict[str, FolderStock]:
     """Per first-level folder ('' = files directly in the root): videos with durations, photo count."""
     from ..library.db import parse_title_year
     from ..media import IMAGE_EXTENSIONS, VIDEO_EXTENSIONS, probe_source
 
+    cached = _cached_durations(library_dir) if probe is None else {}
+
     def default_probe(p: Path) -> int:
+        hit = cached.get(p.resolve())
+        if hit:
+            return hit
         try:
             return probe_source(p).duration_ms
         except Exception:
@@ -565,17 +834,20 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         years = [f.year for f in n.films if f.year] + [e.year for e in n.events if e.year]
         latest = max(years) + 10 if years else None
         for q in queries:
+            if not commons_blocked:
+                try:
+                    items += search_photos(http, q, n.people, settings.photos_per_query, latest_year=latest)
+                except FetchError as exc:
+                    if "429" in str(exc):
+                        commons_blocked = photos_blocked = True
+                        progress("sources: Wikimedia Commons is rate limiting; falling back to Library of Congress for photos")
+                    else:
+                        progress(f"sources: {n.label}: {exc}")
             if commons_blocked:
-                break
-            try:
-                items += search_photos(http, q, n.people, settings.photos_per_query, latest_year=latest)
-            except FetchError as exc:
-                if "429" in str(exc):
-                    commons_blocked = photos_blocked = True
-                    progress("sources: Wikimedia Commons is rate limiting this computer: photo search skipped for "
-                             "this run - run the same command again in an hour")
-                else:
-                    progress(f"sources: {n.label}: {exc}")
+                try:
+                    items += search_loc_photos(http, q, n.people, settings.photos_per_query, latest_year=latest)
+                except FetchError as exc:
+                    progress(f"sources: {n.label} (LoC): {exc}")
         unique, urls = [], set()
         for f in items:  # the same photo can come back for several queries
             if f.page_url not in urls:
@@ -587,7 +859,7 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         for f in unique:
             if f.status != "ok" and not settings.allow_unverified:
                 continue
-            if f.kind == "photo" and photos_blocked:
+            if f.kind == "photo" and photos_blocked and "loc.gov" not in f.page_url:
                 continue
             if f.page_url in seen_urls:
                 f.file = "(downloaded before)"
@@ -607,10 +879,13 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
                     time.sleep(PHOTO_PAUSE_S)
                 progress(f"sources: downloading {f.kind} '{f.title[:70]}'" + (f" ({f.size >> 20} MB)" if f.size else ""))
                 spent += http.download(f.download_url, dest, max_file, progress)
+                if f.subtitle_url and f.kind != "photo":
+                    try:
+                        http.download(f.subtitle_url, dest.with_suffix(".srt"), 2 << 20)
+                    except Exception:
+                        pass
                 f.file = str(dest.relative_to(root))
-                Path(str(dest) + ".json").write_text(json.dumps(
-                    {"persons": f.persons, "source": f.page_url, "licence": f.licence, "author": f.author,
-                     "searched_for": f.need, "chapter": n.label}, indent=1, ensure_ascii=False), encoding="utf-8")
+                _write_sidecar(dest, f, n.label)
                 _append_credit(credits, n, f)
                 seen_urls.add(f.page_url)
             except RateLimited as exc:

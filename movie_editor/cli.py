@@ -429,25 +429,32 @@ def cmd_rerank(args) -> int:
 
 
 def cmd_sources(args) -> int:
-    """Script -> list of needed sources per chapter -> search free archives -> (optionally) download."""
+    """Script (or visual_plan.json) -> needed sources per chapter/beat -> search & download -> gap fillers."""
     from .chapters import detect_chapters
-    from .sources.fetch import FetchSettings, Http, assign_folders, collect_sources_for, save_found, take_stock
+    from .sources.fetch import (FetchSettings, Http, assign_folders, collect_sources_for, fetch_gap_fillers,
+                                save_found, take_stock)
     from .sources.report import write_report
-    from .sources.research import load_needs, research_chapters, save_needs
+    from .sources.research import load_needs, needs_from_visual_plan, research_chapters, save_needs
 
-    if args.srt.suffix.lower() == ".srt":
-        cues = load_srt(args.srt).valid_cues
-    else:  # plain script text: timings estimated at 150 words per minute
-        from .synthetic import text_to_cues
-        cues = text_to_cues(args.srt.read_text(encoding="utf-8"))
-    chapters = detect_chapters(cues)
+    if not args.srt and not args.from_plan:
+        raise SystemExit("--srt or --from-plan is required")
     root = Path(args.movies[0])
     args.out.mkdir(parents=True, exist_ok=True)
     plan_path = args.out / "sources_plan.json"
-    if plan_path.exists() and not args.replan:
+    if args.from_plan:
+        needs, beat_needs = needs_from_visual_plan(args.from_plan)
+        save_needs(needs, plan_path)
+        print(f"sources: built {len(needs)} chapter(s) and {len(beat_needs)} targeted beat need(s) from {args.from_plan}")
+    elif plan_path.exists() and not args.replan:
         needs = load_needs(plan_path)
         print(f"sources: reusing {plan_path.name} ({len(needs)} chapters; use --replan to rebuild)")
     else:
+        if args.srt.suffix.lower() == ".srt":
+            cues = load_srt(args.srt).valid_cues
+        else:  # plain script text: timings estimated at 150 words per minute
+            from .synthetic import text_to_cues
+            cues = text_to_cues(args.srt.read_text(encoding="utf-8"))
+        chapters = detect_chapters(cues)
         client = make_llm_client(args, args.out / "llm" / "cache")
         web_client = None
         if args.llm == "web":
@@ -468,23 +475,29 @@ def cmd_sources(args) -> int:
             return EXIT_NEEDS_USER
         save_needs(needs, plan_path)
     assign_folders(needs, root)
-    stock = take_stock(root)
+    stock = take_stock(root, library_dir=args.library)
     found = {}
     if not args.offline:
         settings = FetchSettings(download=args.fetch, allow_unverified=args.allow_unverified,
                                  photos_per_query=args.photos, max_total_gb=args.max_gb)
         found = collect_sources_for(needs, root, stock, settings, Http())
-        save_found(found, args.out / "sources_found.json")
         if args.fetch:
-            stock = take_stock(root)
+            stock = take_stock(root, library_dir=args.library)
     if args.youtube_trailers:
         from .sources.fetch import fetch_youtube_trailers
         got = fetch_youtube_trailers(needs, root, stock)
         found.setdefault("youtube", []).extend(got)
         print(f"youtube: {len(got)} trailers downloaded")
-        stock = take_stock(root)
+        stock = take_stock(root, library_dir=args.library)
+    if args.fill_gaps:
+        got_gaps = fetch_gap_fillers(needs, root, stock)
+        found.setdefault("gap_fillers", []).extend(got_gaps)
+        print(f"gap-fill: {len(got_gaps)} extra clips/films/interviews downloaded")
+        stock = take_stock(root, library_dir=args.library)
+    if found:
+        save_found(found, args.out / "sources_found.json")
     report = args.out / "sources_needed.md"
-    write_report(needs, stock, found, report, args.fetch)
+    write_report(needs, stock, found, report, args.fetch or args.youtube_trailers or args.fill_gaps)
     from .sources.report import FOOTAGE_PER_MINUTE
     print(f"{'chapter':<8} {'folder':<32} {'narr':>5} {'need':>6} {'have':>6} {'photos':>6}")
     for n in needs:
@@ -642,9 +655,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--top", type=int, default=15)
 
     p = sub.add_parser("sources", help="list the sources the script needs; search / download free ones")
-    p.add_argument("--srt", required=True, type=Path, help="script as .srt or plain .txt")
+    p.add_argument("--srt", required=False, type=Path, default=None, help="script as .srt or plain .txt")
+    p.add_argument("--from-plan", type=Path, default=None,
+                   help="visual_plan.json or project folder to target missing films, archival events, and weak beats")
     p.add_argument("--movies", nargs=1, required=True, help="movies root folder (one sub-folder per chapter)")
-    _add_out(p); _add_llm_args(p)
+    _add_out(p); _add_library(p); _add_llm_args(p)
     p.add_argument("--fetch", action="store_true", help="download the free sources into the chapter folders")
     p.add_argument("--allow-unverified", action="store_true",
                    help="also download archive.org items without a clear licence (check them yourself)")
@@ -653,6 +668,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--offline", action="store_true", help="only compare the script with your folders, no searching")
     p.add_argument("--youtube-trailers", action="store_true",
                    help="download the trailer of every missing film from YouTube (fair use: your responsibility)")
+    p.add_argument("--fill-gaps", action="store_true",
+                   help="waterfall fill sparse chapters: PD full films, beat-targeted clips, and vintage interviews")
 
     p = sub.add_parser("web-login", help="open the chat website once to log in (for --llm web)")
     _add_web_args(p)

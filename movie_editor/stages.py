@@ -151,9 +151,15 @@ def run_ai_stages(lib: Library, source_ids: list[int], progress: Callable[[str],
                                                          encoding="utf-8")
 
 
-# ---------------------------------------------------------------- photos
-def photo_sidecar(path: str | Path) -> dict:
-    """Metadata written next to a downloaded photo: '<photo file>.json' (persons, source url, licence)."""
+# ---------------------------------------------------------------- sources metadata & photos
+_INTENT_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "from", "into", "that", "this", "official", "trailer", "movie",
+    "film", "full", "video", "clip", "clips", "remastered", "restored", "version", "part", "1080p", "720p",
+})
+
+
+def source_sidecar(path: str | Path) -> dict:
+    """Metadata written next to a downloaded source: '<file>.json' (persons, searched_for, target_beats, kind, licence)."""
     side = Path(str(path) + ".json")
     if not side.exists():
         return {}
@@ -161,6 +167,30 @@ def photo_sidecar(path: str | Path) -> dict:
         return json.loads(side.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+photo_sidecar = source_sidecar
+
+
+def _infer_source_kind(path: str | Path, sidecar: dict) -> str:
+    explicit = str(sidecar.get("kind") or "").lower().strip()
+    if explicit in ("film", "trailer", "newsreel", "interview", "clip", "photo"):
+        return explicit
+    if is_image(path):
+        return "photo"
+    stem = Path(path).stem.lower()
+    if "newsreel" in stem:
+        return "newsreel"
+    if any(tok in stem for tok in ("interview", "screen test", "behind the scenes", "press conference")):
+        return "interview"
+    if "trailer" in stem:
+        return "trailer"
+    return "film"
+
+
+def _tokenize_intent(*texts: str) -> frozenset[str]:
+    tokens = re.findall(r"[a-z0-9]{3,}", " ".join(texts).lower())
+    return frozenset(t for t in tokens if t not in _INTENT_STOPWORDS and not t.isdigit())
 
 
 def photo_persons(path: str | Path, known: set[str]) -> set[str]:
@@ -338,6 +368,21 @@ def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | Non
             if name:
                 persons_by_kf.setdefault(f.keyframe_id, set()).add(name.lower())
         extra_persons = frozenset(photo_persons(src.path, known)) if is_image(src.path) else frozenset()
+        sidecar = source_sidecar(src.path)
+        s_kind = _infer_source_kind(src.path, sidecar)
+        intent_tags = _tokenize_intent(
+            str(sidecar.get("searched_for") or ""),
+            str(sidecar.get("event") or ""),
+            str(sidecar.get("query") or ""),
+            Path(src.path).stem,
+        )
+        target_beats = frozenset(
+            int(b) for b in (sidecar.get("target_beats") or [])
+            if isinstance(b, int) or (isinstance(b, str) and b.isdigit())
+        )
+        cast_hints = frozenset(
+            p.lower().strip() for p in (sidecar.get("persons") or []) if isinstance(p, str) and p.strip()
+        )
         if is_image(src.path):
             scale = min(1.0, 640 / max(1, src.width, src.height)) if max(src.width, src.height) > 0 else 1.0
             thumb_h = max(1, round(src.height * scale)) if src.height > 0 else 360
@@ -387,7 +432,11 @@ def build_pool(lib: Library, source_ids: list[int], folders: dict[int, str | Non
                                   motion=float(shot.motion),
                                   shot_size=_estimate_shot_size(shot_faces, thumb_h),
                                   source_duration_ms=int(src.duration_ms),
-                                  subtitle_text=sub_text))
+                                  subtitle_text=sub_text,
+                                  source_kind=s_kind,
+                                  intent_tags=intent_tags,
+                                  target_beats=target_beats,
+                                  cast_hints=cast_hints))
             thumbs[shot.id] = [(k.t_ms, lib.abspath(k.thumb_path)) for k in kf_by_shot.get(shot.id, [])]
         offset += len(embs)
     matrix = np.vstack(blocks) if blocks else np.zeros((0, 1), np.float32)

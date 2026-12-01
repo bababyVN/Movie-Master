@@ -45,6 +45,10 @@ class PoolShot:
     shot_size: str = "unknown"  # close-up | medium | wide | unknown
     source_duration_ms: int = 0
     subtitle_text: str = ""
+    source_kind: str = "film"  # film | trailer | newsreel | interview | clip | photo
+    intent_tags: frozenset[str] = frozenset()
+    target_beats: frozenset[int] = frozenset()
+    cast_hints: frozenset[str] = frozenset()
 
 
 @dataclass
@@ -92,6 +96,8 @@ class MatchConfig:
     w_shot: float = 0.0
     w_motion: float = 0.0
     w_source_srt: float = 0.0
+    w_intent: float = 0.0
+    archival_newsreel_bonus: float = 0.0
     person_hard_tier: bool = True
     shot_rhythm_penalty: float = 0.0
     monotonic_weight: float = 0.0
@@ -234,9 +240,15 @@ class Assigner:
         person = None
         if wanted:
             if wanted & self.pool.labeled_persons:
-                person = np.array([1.0 if s.persons & wanted else 0.0 for s in shots], dtype=np.float32)
-            else:  # nobody labelled yet: prefer shots with a visible face
-                person = np.array([0.5 if s.has_face else 0.0 for s in shots], dtype=np.float32)
+                person = np.array([
+                    1.0 if (s.persons & wanted) else (0.45 if (s.cast_hints & wanted) and not s.persons else 0.0)
+                    for s in shots
+                ], dtype=np.float32)
+            else:  # nobody labelled yet: prefer cast hints, then shots with a visible face
+                person = np.array([
+                    0.65 if (s.cast_hints & wanted) else (0.5 if s.has_face else 0.0)
+                    for s in shots
+                ], dtype=np.float32)
             if not is_scene_focus:
                 parts.append((cfg.w_person, person))
         film = None
@@ -258,6 +270,14 @@ class Assigner:
                     dtype=np.float32,
                 )
                 parts.append((cfg.w_source_srt, srt_sc))
+        if cfg.w_intent > 0 and beat is not None:
+            b_intent = _keywords(" ".join([beat.text, *beat.mentioned_missing_films, *beat.queries]))
+            intent_sc = np.array([
+                1.0 if beat.beat_id in s.target_beats
+                else (min(1.0, len(s.intent_tags & b_intent) / 2.0) if (s.intent_tags and b_intent) else 0.0)
+                for s in shots
+            ], dtype=np.float32)
+            parts.append((cfg.w_intent, intent_sc))
         if cfg.monotonic_weight > 0 and timeline_frac is not None:
             sigma = max(1e-3, cfg.monotonic_sigma)
             chrono = np.array(
@@ -268,6 +288,9 @@ class Assigner:
             parts.append((cfg.monotonic_weight, chrono))
         total_w = sum(w for w, _ in parts)
         score = sum(w * v for w, v in parts) / total_w
+        if cfg.archival_newsreel_bonus > 0 and beat and beat.archival:
+            archival_media = np.array([s.source_kind in ("newsreel", "interview") for s in shots], dtype=bool)
+            score = np.where(archival_media, score + cfg.archival_newsreel_bonus, score)
         if cfg.subtitle_penalty:
             subtitled = np.array(["subtitles" in s.flags for s in shots])
             score = np.where(subtitled, score - cfg.subtitle_penalty, score)

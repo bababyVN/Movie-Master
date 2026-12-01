@@ -79,6 +79,7 @@
   <button class="tab active" data-tab="run" onclick="switchTab('run')">1. Chạy dự án</button>
   <button class="tab" data-tab="review" onclick="switchTab('review')">2. Duyệt &amp; Đổi cảnh</button>
   <button class="tab" data-tab="faces" onclick="switchTab('faces')">3. Khuôn mặt</button>
+  <button class="tab" data-tab="sources" onclick="switchTab('sources')">4. Tìm Source</button>
 </div>
 
 <main>
@@ -213,6 +214,33 @@
       <div id="faces-container" style="color:var(--muted)">Chưa tải dữ liệu khuôn mặt.</div>
     </div>
   </section>
+
+  <!-- TAB 4: SOURCES -->
+  <section id="tab-sources" class="hidden">
+    <div class="box" style="margin-bottom:12px">
+      <h3>Tìm &amp; Bù Source thông minh theo SRT / Visual Plan</h3>
+      <div class="grid-2">
+        <label class="field">Tìm bù từ dự án / visual_plan.json (<code>--from-plan</code>, ưu tiên tìm đúng beat thiếu &amp; archival)
+          <input id="src-from-plan" placeholder="Để trống nếu tìm theo file SRT ở Tab 1">
+        </label>
+        <label class="field">Thư mục xuất kết quả tìm source (<code>--out</code>)
+          <input id="src-out" placeholder="F:\AME_top15\sources_out">
+        </label>
+      </div>
+      <div class="row" style="font-size:12px;color:var(--muted);margin-bottom:10px">
+        <label><input type="checkbox" id="src-fetch" checked> Tải từ Archive.org + Library of Congress / Wikimedia</label>
+        <label><input type="checkbox" id="src-yt" checked> Tải Trailer YouTube</label>
+        <label><input type="checkbox" id="src-gaps" checked> Tự bù thiếu (<code>--fill-gaps</code>: phim PD / clip beat / phỏng vấn)</label>
+        <label><input type="checkbox" id="src-unverified"> Cho phép Archive chưa rõ licence</label>
+      </div>
+      <div class="row">
+        <button onclick="startSourcesJob(false)">🔍 Chỉ quét link (không tải)</button>
+        <button class="primary" onclick="startSourcesJob(true)">⬇ Quét &amp; Tải Source bù thiếu</button>
+        <button onclick="loadSources()">↻ Tải báo cáo Source</button>
+      </div>
+    </div>
+    <div id="sources-container" class="box" style="color:var(--muted)">Bấm "Tải báo cáo Source" hoặc chạy quét để xem chi tiết từng chương.</div>
+  </section>
 </main>
 
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
@@ -241,8 +269,9 @@ async function api(url, opts) {
 
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  ['run','review','faces'].forEach(t => $('tab-'+t).classList.toggle('hidden', t !== name));
+  ['run','review','faces','sources'].forEach(t => $('tab-'+t).classList.toggle('hidden', t !== name));
   if (name === 'faces') loadFaces();
+  if (name === 'sources') loadSources();
 }
 
 function toggleVlmFields() {
@@ -288,6 +317,8 @@ async function loadProject() {
     const data = await api('/api/project?' + new URLSearchParams({out, library: lib}));
     currentProject = data;
     $('f-out').value = data.out;
+    if (!$('src-out').value) $('src-out').value = data.out;
+    if (!$('src-from-plan').value) $('src-from-plan').value = data.out;
     if (data.srt_path && !$('f-srt').value) $('f-srt').value = data.srt_path;
     $('btn-master').classList.toggle('hidden', !data.master_url);
     $('btn-voice-master').classList.toggle('hidden', !data.master_with_voice_url);
@@ -485,6 +516,60 @@ async function saveFaces() {
     });
     alert(`Đã lưu ${r.saved} cụm tên khuôn mặt vào thư viện.`);
   } catch (e) { alert('Lỗi lưu: ' + e.message); }
+}
+
+async function startSourcesJob(doDownload) {
+  const payload = {
+    action: 'sources',
+    srt: $('f-srt').value,
+    from_plan: $('src-from-plan').value.trim(),
+    movies: $('f-movies').value,
+    out: $('src-out').value.trim() || $('f-out').value.trim() || $('project-input').value.trim(),
+    library: $('f-lib').value.trim(),
+    llm: $('f-llm').value,
+    llm_model: $('f-llm-model').value,
+    fetch: doDownload && $('src-fetch').checked,
+    youtube_trailers: doDownload && $('src-yt').checked,
+    fill_gaps: doDownload && $('src-gaps').checked,
+    allow_unverified: $('src-unverified').checked,
+  };
+  try {
+    logOffset = 0;
+    $('job-log').textContent = '';
+    switchTab('run');
+    await api('/api/job/start', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    await pollJob();
+  } catch (e) { alert('Không thể chạy Tìm Source: ' + e.message); }
+}
+
+async function loadSources() {
+  const out = ($('src-out').value || $('f-out').value || $('project-input').value).trim();
+  const el = $('sources-container');
+  if (!out) { el.textContent = 'Nhập thư mục dự án (--out) trước.'; return; }
+  try {
+    const d = await api('/api/sources?' + new URLSearchParams({out}));
+    if (!d.has_plan && !d.has_found) {
+      el.innerHTML = `<p>Chưa có dữ liệu tìm source trong <code>${esc(out)}</code>.</p>`;
+      return;
+    }
+    const foundByCh = d.found || {};
+    const rows = (d.plan || []).map(ch => {
+      const items = [...(foundByCh[ch.label] || [])];
+      const okCnt = items.filter(i => i.file || i.status === 'ok').length;
+      const films = (ch.films || []).map(f => esc(f.title + (f.year ? ` (${f.year})` : ''))).join(', ');
+      const links = items.slice(0, 12).map(i =>
+        `<li>[${esc(i.kind)}] <a href="${esc(i.page_url)}" target="_blank" style="color:var(--accent)">${esc(i.title)}</a> · ${esc(i.licence)} ${i.file ? '✅' : ''}</li>`
+      ).join('');
+      return `<div style="margin-bottom:12px;padding:10px;background:var(--card);border-radius:8px">
+        <b>${esc(ch.label)} — ${esc(ch.star || ch.title)}</b> <span class="tag">folder: ${esc(ch.folder || '-')}</span>
+        <span class="tag ok">${items.length} tìm thấy (${okCnt} sạch/đã tải)</span>
+        <span class="tag">${(ch.beat_needs || []).length} beat yếu/archival</span>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0">Phim cần: ${films || '-'}</div>
+        ${links ? `<ul style="margin:4px 0 0 18px;font-size:12px">${links}</ul>` : ''}
+      </div>`;
+    }).join('');
+    el.innerHTML = rows || `<pre style="white-space:pre-wrap;font-size:12px">${esc(d.report_md)}</pre>`;
+  } catch (e) { el.textContent = 'Lỗi tải source: ' + e.message; }
 }
 
 function openVideo(url, title) {

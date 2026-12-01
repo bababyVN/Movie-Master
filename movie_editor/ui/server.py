@@ -366,6 +366,36 @@ def _build_job_args(payload: dict, default_lib: Path) -> tuple[str, list[str]]:
             raise ValueError("Movies folder is required to scan faces")
         return action, ["faces", "--movies", *movies, "--library", lib_dir]
 
+    if action == "sources":
+        if not movies or not out_dir:
+            raise ValueError("Both Movies root folder and Output folder are required")
+        srt = str(payload.get("srt") or "").strip()
+        from_plan = str(payload.get("from_plan") or "").strip()
+        if not srt and not from_plan:
+            raise ValueError("Either SRT file or --from-plan (visual_plan.json / project folder) is required")
+        args = ["sources", "--movies", movies[0], "--out", out_dir, "--library", lib_dir]
+        if srt:
+            args += ["--srt", srt]
+        if from_plan:
+            args += ["--from-plan", from_plan]
+        else:
+            args += ["--llm", str(payload.get("llm") or "manual")]
+            if payload.get("llm_model"):
+                args += ["--llm-model", str(payload["llm_model"]).strip()]
+        if payload.get("fetch"):
+            args.append("--fetch")
+        if payload.get("youtube_trailers"):
+            args.append("--youtube-trailers")
+        if payload.get("fill_gaps"):
+            args.append("--fill-gaps")
+        if payload.get("allow_unverified"):
+            args.append("--allow-unverified")
+        if payload.get("offline"):
+            args.append("--offline")
+        if payload.get("replan"):
+            args.append("--replan")
+        return action, args
+
     if action == "rerank":
         if not out_dir or not movies:
             raise ValueError("Both output folder (--out) and movies folder (--movies) are required")
@@ -613,6 +643,28 @@ def create_server(host: str, port: int, state: UIState) -> ThreadingHTTPServer:
             if route == "/api/job/status":
                 since = int((qs.get("since") or ["0"])[0])
                 self._send_json(HTTPStatus.OK, state.jobs.status(since))
+                return
+
+            if route == "/api/sources":
+                out_str = (qs.get("out") or [""])[0].strip()
+                if not out_str:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "missing 'out' parameter"})
+                    return
+                out_dir = state.register_project(Path(out_str))
+                plan_path = out_dir / "sources_plan.json"
+                found_path = out_dir / "sources_found.json"
+                md_path = out_dir / "sources_needed.md"
+                plan = json.loads(plan_path.read_text(encoding="utf-8-sig")) if plan_path.is_file() else []
+                found = json.loads(found_path.read_text(encoding="utf-8-sig")) if found_path.is_file() else {}
+                md_text = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
+                self._send_json(HTTPStatus.OK, {
+                    "out": str(out_dir),
+                    "has_plan": plan_path.is_file(),
+                    "has_found": found_path.is_file(),
+                    "plan": plan,
+                    "found": found,
+                    "report_md": md_text,
+                })
                 return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
