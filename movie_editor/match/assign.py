@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from fractions import Fraction
 import math
+import os
 import re
 from typing import Callable
 
@@ -98,6 +99,7 @@ class MatchConfig:
     w_source_srt: float = 0.0
     w_intent: float = 0.0
     archival_newsreel_bonus: float = 0.0
+    prefer_archival_media: bool = False
     person_hard_tier: bool = True
     shot_rhythm_penalty: float = 0.0
     monotonic_weight: float = 0.0
@@ -270,14 +272,19 @@ class Assigner:
                     dtype=np.float32,
                 )
                 parts.append((cfg.w_source_srt, srt_sc))
+        beat_target = np.zeros(n, dtype=bool)
         if cfg.w_intent > 0 and beat is not None:
             b_intent = _keywords(" ".join([beat.text, *beat.mentioned_missing_films, *beat.queries]))
+            beat_target = np.array([beat.beat_id in s.target_beats for s in shots], dtype=bool)
+            other_beat_target = np.array([bool(s.target_beats) and beat.beat_id not in s.target_beats for s in shots], dtype=bool)
             intent_sc = np.array([
                 1.0 if beat.beat_id in s.target_beats
                 else (min(1.0, len(s.intent_tags & b_intent) / 2.0) if (s.intent_tags and b_intent) else 0.0)
                 for s in shots
             ], dtype=np.float32)
             parts.append((cfg.w_intent, intent_sc))
+        else:
+            other_beat_target = np.zeros(n, dtype=bool)
         if cfg.monotonic_weight > 0 and timeline_frac is not None:
             sigma = max(1e-3, cfg.monotonic_sigma)
             chrono = np.array(
@@ -288,9 +295,18 @@ class Assigner:
             parts.append((cfg.monotonic_weight, chrono))
         total_w = sum(w for w, _ in parts)
         score = sum(w * v for w, v in parts) / total_w
-        if cfg.archival_newsreel_bonus > 0 and beat and beat.archival:
-            archival_media = np.array([s.source_kind in ("newsreel", "interview") for s in shots], dtype=bool)
-            score = np.where(archival_media, score + cfg.archival_newsreel_bonus, score)
+        if beat_target.any():
+            score = np.where(beat_target, score + 0.20, score)
+        if other_beat_target.any():
+            score = np.where(other_beat_target, score - 0.14, score)
+        if cfg.archival_newsreel_bonus > 0 and beat is not None:
+            if beat.archival:
+                kinds = ("newsreel", "interview", "stock", "photo", "clip") if cfg.prefer_archival_media else ("newsreel", "interview")
+                archival_media = np.array([s.source_kind in kinds for s in shots], dtype=bool)
+                score = np.where(archival_media, score + cfg.archival_newsreel_bonus, score)
+            elif cfg.prefer_archival_media and not beat.films:
+                archival_media = np.array([s.source_kind in ("newsreel", "interview", "stock", "photo", "clip") for s in shots], dtype=bool)
+                score = np.where(archival_media, score + cfg.archival_newsreel_bonus * 0.6, score)
         if cfg.subtitle_penalty:
             subtitled = np.array(["subtitles" in s.flags for s in shots])
             score = np.where(subtitled, score - cfg.subtitle_penalty, score)
@@ -309,6 +325,10 @@ class Assigner:
                 shared_fallback = ~in_folder & np.array([bool(s.folder) and s.folder.startswith("_") for s in shots])
                 score = np.where(in_folder | shared_fallback, score, score - cfg.other_folder_penalty)
                 preferred &= in_folder
+        if (preferred & beat_target & self.usable).any() and (
+            rel is None or float(rel[preferred & beat_target & self.usable].max()) >= 0.14
+        ):
+            preferred &= beat_target
         if wanted:
             # Penalise ONLY shots confirmed to show a DIFFERENT person; unlabelled shots stay available as clean B-roll/fallback.
             other_star = np.array([bool(s.persons) and not (s.persons & wanted) for s in shots], dtype=bool)
@@ -323,8 +343,8 @@ class Assigner:
         # Tier: 3 = right folder+person+film, 2 = rest of the chapter's folder, 1 = shared folders, 0 = anything else.
         tier = np.select([preferred, in_folder, shared_fallback], [3, 2, 1], 0).astype(np.int8)
         # Each tier is split in two: footage above photos. A photo only wins when it has something the footage
-        # lacks (the right person/film/folder), or in archival beats (real events) where photos are as good.
-        footage_first = ~self.is_photo | bool(beat and beat.archival)
+        # lacks (the right person/film/folder), or in archival/doc_external non-film beats where photos belong.
+        footage_first = ~self.is_photo | bool(beat and beat.archival) | (cfg.prefer_archival_media and not (beat and beat.films))
         tier = (tier * 2 + footage_first).astype(np.int8)
         # Keep penalised scores positive but still ordered (a flat floor would make fallbacks random).
         score = np.where(score > 0.01, score, 0.01 * np.exp(np.minimum(score - 0.01, 0.0) * 4.0))
@@ -537,11 +557,27 @@ class Assigner:
         """Populate candidate lists and current assignments from an already-matched Timeline (for VLM rerank)."""
         self._prepare_candidates()
         shot_by_id = {s.shot_id: i for i, s in enumerate(self.pool.shots)}
+        by_path = {}
+        for i, s in enumerate(self.pool.shots):
+            by_path.setdefault(os.path.normcase(os.path.normpath(s.source_path)), []).append((i, s))
         margin = self.cfg.margin_ms
         for pos, clip in enumerate(self.tl.clips):
-            if clip.status != "assigned" or clip.shot_id not in shot_by_id:
+            if clip.status != "assigned":
                 continue
-            shot_index = shot_by_id[clip.shot_id]
+            shot_index = shot_by_id.get(clip.shot_id) if clip.shot_id is not None else None
+            if shot_index is None or (clip.source_path and os.path.normcase(os.path.normpath(self.pool.shots[shot_index].source_path)) != os.path.normcase(os.path.normpath(clip.source_path))):
+                shot_index = None
+                if clip.source_path:
+                    cands = by_path.get(os.path.normcase(os.path.normpath(clip.source_path)), [])
+                    t_ms = clip.source_start_ms if clip.source_start_ms is not None else 0
+                    for idx, s in cands:
+                        if s.start_ms <= t_ms <= s.end_ms:
+                            shot_index = idx
+                            break
+                    if shot_index is None and cands:
+                        shot_index = min(cands, key=lambda item: abs(item[1].start_ms - t_ms))[0]
+            if shot_index is None:
+                continue
             start_ms = clip.source_start_ms if clip.source_start_ms is not None else self.pool.shots[shot_index].start_ms
             duration = self._clip_duration_ms(clip)
             end_ms = start_ms + duration

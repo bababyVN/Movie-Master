@@ -1,0 +1,678 @@
+[
+  {
+    "start_ms": 6320,
+    "end_ms": 10240,
+    "text": "Amelia, be safe. Give my regards to Dr. Mann.",
+    "words": [
+      {
+        "word": "Amelia,",
+        "start_ms": 6320,
+        "end_ms": 6840
+      },
+      {
+        "word": "be",
+        "start_ms": 6840,
+        "end_ms": 7360
+      },
+      {
+        "word": "safe.",
+        "start_ms": 7360,
+        "end_ms": 7580
+      },
+      {
+        "word": "Give",
+        "start_ms": 8620,
+        "end_ms": 8780
+      },
+      {
+        "word": "my",
+        "start_ms": 8780,
+        "end_ms": 9000
+      },
+      {
+        "word": "regards",
+        "start_ms": 9000,
+        "end_ms": 9300
+      },
+      {
+        "word": "to",
+        "start_ms": 9300,
+        "end_ms": 9680
+      },
+      {
+        "word": "Dr.",
+        "start_ms": 9680,
+        "end_ms": 9880
+      },
+      {
+        "word": "Mann.",
+        "start_ms": 10140,
+        "end_ms": 10240
+      }
+    ]
+  },
+  {
+    "start_ms": 11060,
+    "end_ms": 11880,
+    "text": "I love that.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 11060,
+        "end_ms": 11400
+      },
+      {
+        "word": "love",
+        "start_ms": 11400,
+        "end_ms": 11560
+      },
+      {
+        "word": "that.",
+        "start_ms": 11560,
+        "end_ms": 11880
+      }
+    ]
+  },
+  {
+    "start_ms": 12220,
+    "end_ms": 16980,
+    "text": "It looks good for your trajectory. We've calculated two years to Saturn.",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 12220,
+        "end_ms": 12400
+      },
+      {
+        "word": "looks",
+        "start_ms": 12400,
+        "end_ms": 12540
+      },
+      {
+        "word": "good",
+        "start_ms": 12540,
+        "end_ms": 12860
+      },
+      {
+        "word": "for",
+        "start_ms": 12860,
+        "end_ms": 13120
+      },
+      {
+        "word": "your",
+        "start_ms": 13120,
+        "end_ms": 13280
+      },
+      {
+        "word": "trajectory.",
+        "start_ms": 13280,
+        "end_ms": 13960
+      },
+      {
+        "word": "We've",
+        "start_ms": 14360,
+        "end_ms": 14440
+      },
+      {
+        "word": "calculated",
+        "start_ms": 14440,
+        "end_ms": 14840
+      },
+      {
+        "word": "two",
+        "start_ms": 14840,
+        "end_ms": 15640
+      },
+      {
+        "word": "years",
+        "start_ms": 15640,
+        "end_ms": 16000
+      },
+      {
+        "word": "to",
+        "start_ms": 16000,
+        "end_ms": 16720
+      },
+      {
+        "word": "Saturn.",
+        "start_ms": 16720,
+        "end_ms": 16980
+      }
+    ]
+  },
+  {
+    "start_ms": 17960,
+    "end_ms": 19200,
+    "text": "It's a lot of drama, me.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 17960,
+        "end_ms": 18420
+      },
+      {
+        "word": "a",
+        "start_ms": 18420,
+        "end_ms": 18520
+      },
+      {
+        "word": "lot",
+        "start_ms": 18520,
+        "end_ms": 18620
+      },
+      {
+        "word": "of",
+        "start_ms": 18620,
+        "end_ms": 18760
+      },
+      {
+        "word": "drama,",
+        "start_ms": 18760,
+        "end_ms": 18920
+      },
+      {
+        "word": "me.",
+        "start_ms": 18920,
+        "end_ms": 19200
+      }
+    ]
+  },
+  {
+    "start_ms": 20900,
+    "end_ms": 22400,
+    "text": "Look, ask my family, will we, please, sir?",
+    "words": [
+      {
+        "word": "Look,",
+        "start_ms": 20900,
+        "end_ms": 20920
+      },
+      {
+        "word": "ask",
+        "start_ms": 21020,
+        "end_ms": 21080
+      },
+      {
+        "word": "my",
+        "start_ms": 21080,
+        "end_ms": 21340
+      },
+      {
+        "word": "family,",
+        "start_ms": 21340,
+        "end_ms": 21700
+      },
+      {
+        "word": "will",
+        "start_ms": 21820,
+        "end_ms": 21820
+      },
+      {
+        "word": "we,",
+        "start_ms": 21820,
+        "end_ms": 21920
+      },
+      {
+        "word": "please,",
+        "start_ms": 22020,
+        "end_ms": 22100
+      },
+      {
+        "word": "sir?",
+        "start_ms": 22380,
+        "end_ms": 22400
+      }
+    ]
+  },
+  {
+    "start_ms": 23320,
+    "end_ms": 25580,
+    "text": "We'll be waiting for you when you get back.",
+    "words": [
+      {
+        "word": "We'll",
+        "start_ms": 23320,
+        "end_ms": 23840
+      },
+      {
+        "word": "be",
+        "start_ms": 23840,
+        "end_ms": 23940
+      },
+      {
+        "word": "waiting",
+        "start_ms": 23940,
+        "end_ms": 24180
+      },
+      {
+        "word": "for",
+        "start_ms": 24180,
+        "end_ms": 24500
+      },
+      {
+        "word": "you",
+        "start_ms": 24500,
+        "end_ms": 24700
+      },
+      {
+        "word": "when",
+        "start_ms": 24700,
+        "end_ms": 25060
+      },
+      {
+        "word": "you",
+        "start_ms": 25060,
+        "end_ms": 25180
+      },
+      {
+        "word": "get",
+        "start_ms": 25180,
+        "end_ms": 25320
+      },
+      {
+        "word": "back.",
+        "start_ms": 25320,
+        "end_ms": 25580
+      }
+    ]
+  },
+  {
+    "start_ms": 26540,
+    "end_ms": 30780,
+    "text": "Little older, little wiser, but happy to see you.",
+    "words": [
+      {
+        "word": "Little",
+        "start_ms": 26540,
+        "end_ms": 27140
+      },
+      {
+        "word": "older,",
+        "start_ms": 27140,
+        "end_ms": 27400
+      },
+      {
+        "word": "little",
+        "start_ms": 27700,
+        "end_ms": 27880
+      },
+      {
+        "word": "wiser,",
+        "start_ms": 27880,
+        "end_ms": 28240
+      },
+      {
+        "word": "but",
+        "start_ms": 28720,
+        "end_ms": 29960
+      },
+      {
+        "word": "happy",
+        "start_ms": 29960,
+        "end_ms": 30160
+      },
+      {
+        "word": "to",
+        "start_ms": 30160,
+        "end_ms": 30360
+      },
+      {
+        "word": "see",
+        "start_ms": 30360,
+        "end_ms": 30560
+      },
+      {
+        "word": "you.",
+        "start_ms": 30560,
+        "end_ms": 30780
+      }
+    ]
+  },
+  {
+    "start_ms": 33160,
+    "end_ms": 36060,
+    "text": "Do not go gentle into that good night.",
+    "words": [
+      {
+        "word": "Do",
+        "start_ms": 33160,
+        "end_ms": 33760
+      },
+      {
+        "word": "not",
+        "start_ms": 33760,
+        "end_ms": 33940
+      },
+      {
+        "word": "go",
+        "start_ms": 33940,
+        "end_ms": 34200
+      },
+      {
+        "word": "gentle",
+        "start_ms": 34200,
+        "end_ms": 34660
+      },
+      {
+        "word": "into",
+        "start_ms": 34660,
+        "end_ms": 35260
+      },
+      {
+        "word": "that",
+        "start_ms": 35260,
+        "end_ms": 35540
+      },
+      {
+        "word": "good",
+        "start_ms": 35540,
+        "end_ms": 35760
+      },
+      {
+        "word": "night.",
+        "start_ms": 35760,
+        "end_ms": 36060
+      }
+    ]
+  },
+  {
+    "start_ms": 37220,
+    "end_ms": 40860,
+    "text": "Old age you should burn and rave at close of day.",
+    "words": [
+      {
+        "word": "Old",
+        "start_ms": 37220,
+        "end_ms": 37660
+      },
+      {
+        "word": "age",
+        "start_ms": 37660,
+        "end_ms": 37960
+      },
+      {
+        "word": "you",
+        "start_ms": 37960,
+        "end_ms": 38280
+      },
+      {
+        "word": "should",
+        "start_ms": 38280,
+        "end_ms": 38460
+      },
+      {
+        "word": "burn",
+        "start_ms": 38460,
+        "end_ms": 38820
+      },
+      {
+        "word": "and",
+        "start_ms": 38820,
+        "end_ms": 39520
+      },
+      {
+        "word": "rave",
+        "start_ms": 39520,
+        "end_ms": 39820
+      },
+      {
+        "word": "at",
+        "start_ms": 39820,
+        "end_ms": 40140
+      },
+      {
+        "word": "close",
+        "start_ms": 40140,
+        "end_ms": 40400
+      },
+      {
+        "word": "of",
+        "start_ms": 40400,
+        "end_ms": 40600
+      },
+      {
+        "word": "day.",
+        "start_ms": 40600,
+        "end_ms": 40860
+      }
+    ]
+  },
+  {
+    "start_ms": 42400,
+    "end_ms": 46980,
+    "text": "Rage, rage, against the dying of the light.",
+    "words": [
+      {
+        "word": "Rage,",
+        "start_ms": 42400,
+        "end_ms": 43000
+      },
+      {
+        "word": "rage,",
+        "start_ms": 44060,
+        "end_ms": 44560
+      },
+      {
+        "word": "against",
+        "start_ms": 45200,
+        "end_ms": 45760
+      },
+      {
+        "word": "the",
+        "start_ms": 45760,
+        "end_ms": 45960
+      },
+      {
+        "word": "dying",
+        "start_ms": 45960,
+        "end_ms": 46260
+      },
+      {
+        "word": "of",
+        "start_ms": 46260,
+        "end_ms": 46660
+      },
+      {
+        "word": "the",
+        "start_ms": 46660,
+        "end_ms": 46780
+      },
+      {
+        "word": "light.",
+        "start_ms": 46780,
+        "end_ms": 46980
+      }
+    ]
+  },
+  {
+    "start_ms": 48420,
+    "end_ms": 51860,
+    "text": "Though wise men at their end, no dark is right",
+    "words": [
+      {
+        "word": "Though",
+        "start_ms": 48420,
+        "end_ms": 49020
+      },
+      {
+        "word": "wise",
+        "start_ms": 49020,
+        "end_ms": 49320
+      },
+      {
+        "word": "men",
+        "start_ms": 49320,
+        "end_ms": 49580
+      },
+      {
+        "word": "at",
+        "start_ms": 49580,
+        "end_ms": 49800
+      },
+      {
+        "word": "their",
+        "start_ms": 49800,
+        "end_ms": 49980
+      },
+      {
+        "word": "end,",
+        "start_ms": 49980,
+        "end_ms": 50260
+      },
+      {
+        "word": "no",
+        "start_ms": 50860,
+        "end_ms": 51040
+      },
+      {
+        "word": "dark",
+        "start_ms": 51040,
+        "end_ms": 51320
+      },
+      {
+        "word": "is",
+        "start_ms": 51320,
+        "end_ms": 51620
+      },
+      {
+        "word": "right",
+        "start_ms": 51620,
+        "end_ms": 51860
+      }
+    ]
+  },
+  {
+    "start_ms": 51860,
+    "end_ms": 58920,
+    "text": "because their words had fault, no lightning, they do not go gentle into that good night.",
+    "words": [
+      {
+        "word": "because",
+        "start_ms": 51860,
+        "end_ms": 53000
+      },
+      {
+        "word": "their",
+        "start_ms": 53000,
+        "end_ms": 53240
+      },
+      {
+        "word": "words",
+        "start_ms": 53240,
+        "end_ms": 53520
+      },
+      {
+        "word": "had",
+        "start_ms": 53520,
+        "end_ms": 53840
+      },
+      {
+        "word": "fault,",
+        "start_ms": 53840,
+        "end_ms": 54100
+      },
+      {
+        "word": "no",
+        "start_ms": 54320,
+        "end_ms": 54380
+      },
+      {
+        "word": "lightning,",
+        "start_ms": 54380,
+        "end_ms": 54720
+      },
+      {
+        "word": "they",
+        "start_ms": 54840,
+        "end_ms": 55180
+      },
+      {
+        "word": "do",
+        "start_ms": 55180,
+        "end_ms": 56160
+      },
+      {
+        "word": "not",
+        "start_ms": 56160,
+        "end_ms": 56400
+      },
+      {
+        "word": "go",
+        "start_ms": 56400,
+        "end_ms": 57220
+      },
+      {
+        "word": "gentle",
+        "start_ms": 57220,
+        "end_ms": 57640
+      },
+      {
+        "word": "into",
+        "start_ms": 57640,
+        "end_ms": 58160
+      },
+      {
+        "word": "that",
+        "start_ms": 58160,
+        "end_ms": 58420
+      },
+      {
+        "word": "good",
+        "start_ms": 58420,
+        "end_ms": 58620
+      },
+      {
+        "word": "night.",
+        "start_ms": 58620,
+        "end_ms": 58920
+      }
+    ]
+  },
+  {
+    "start_ms": 60000,
+    "end_ms": 63980,
+    "text": "Rage, rage, against the dying of the light.",
+    "words": [
+      {
+        "word": "Rage,",
+        "start_ms": 60000,
+        "end_ms": 60640
+      },
+      {
+        "word": "rage,",
+        "start_ms": 61260,
+        "end_ms": 61660
+      },
+      {
+        "word": "against",
+        "start_ms": 61660,
+        "end_ms": 62680
+      },
+      {
+        "word": "the",
+        "start_ms": 62680,
+        "end_ms": 62920
+      },
+      {
+        "word": "dying",
+        "start_ms": 62920,
+        "end_ms": 63240
+      },
+      {
+        "word": "of",
+        "start_ms": 63240,
+        "end_ms": 63620
+      },
+      {
+        "word": "the",
+        "start_ms": 63620,
+        "end_ms": 63760
+      },
+      {
+        "word": "light.",
+        "start_ms": 63760,
+        "end_ms": 63980
+      }
+    ]
+  }
+]

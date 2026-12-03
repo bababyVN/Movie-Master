@@ -1,0 +1,1604 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 3020,
+    "text": "Guys, it looks like we'll be approaching the wormhole in about three hours.",
+    "words": [
+      {
+        "word": "Guys,",
+        "start_ms": 0,
+        "end_ms": 440
+      },
+      {
+        "word": "it",
+        "start_ms": 680,
+        "end_ms": 740
+      },
+      {
+        "word": "looks",
+        "start_ms": 740,
+        "end_ms": 860
+      },
+      {
+        "word": "like",
+        "start_ms": 860,
+        "end_ms": 980
+      },
+      {
+        "word": "we'll",
+        "start_ms": 980,
+        "end_ms": 1100
+      },
+      {
+        "word": "be",
+        "start_ms": 1100,
+        "end_ms": 1200
+      },
+      {
+        "word": "approaching",
+        "start_ms": 1200,
+        "end_ms": 1520
+      },
+      {
+        "word": "the",
+        "start_ms": 1520,
+        "end_ms": 1640
+      },
+      {
+        "word": "wormhole",
+        "start_ms": 1640,
+        "end_ms": 1980
+      },
+      {
+        "word": "in",
+        "start_ms": 1980,
+        "end_ms": 2120
+      },
+      {
+        "word": "about",
+        "start_ms": 2120,
+        "end_ms": 2240
+      },
+      {
+        "word": "three",
+        "start_ms": 2240,
+        "end_ms": 2600
+      },
+      {
+        "word": "hours.",
+        "start_ms": 2600,
+        "end_ms": 3020
+      }
+    ]
+  },
+  {
+    "start_ms": 8440,
+    "end_ms": 9140,
+    "text": "Hey, cool.",
+    "words": [
+      {
+        "word": "Hey,",
+        "start_ms": 8440,
+        "end_ms": 8960
+      },
+      {
+        "word": "cool.",
+        "start_ms": 9020,
+        "end_ms": 9140
+      }
+    ]
+  },
+  {
+    "start_ms": 10320,
+    "end_ms": 11540,
+    "text": "Can we stop the spinning?",
+    "words": [
+      {
+        "word": "Can",
+        "start_ms": 10320,
+        "end_ms": 10840
+      },
+      {
+        "word": "we",
+        "start_ms": 10840,
+        "end_ms": 10940
+      },
+      {
+        "word": "stop",
+        "start_ms": 10940,
+        "end_ms": 11180
+      },
+      {
+        "word": "the",
+        "start_ms": 11180,
+        "end_ms": 11360
+      },
+      {
+        "word": "spinning?",
+        "start_ms": 11360,
+        "end_ms": 11540
+      }
+    ]
+  },
+  {
+    "start_ms": 12480,
+    "end_ms": 12800,
+    "text": "Why?",
+    "words": [
+      {
+        "word": "Why?",
+        "start_ms": 12480,
+        "end_ms": 12800
+      }
+    ]
+  },
+  {
+    "start_ms": 13640,
+    "end_ms": 15580,
+    "text": "Because we're close enough to see it now.",
+    "words": [
+      {
+        "word": "Because",
+        "start_ms": 13640,
+        "end_ms": 14160
+      },
+      {
+        "word": "we're",
+        "start_ms": 14160,
+        "end_ms": 14480
+      },
+      {
+        "word": "close",
+        "start_ms": 14480,
+        "end_ms": 14740
+      },
+      {
+        "word": "enough",
+        "start_ms": 14740,
+        "end_ms": 15000
+      },
+      {
+        "word": "to",
+        "start_ms": 15000,
+        "end_ms": 15180
+      },
+      {
+        "word": "see",
+        "start_ms": 15180,
+        "end_ms": 15340
+      },
+      {
+        "word": "it",
+        "start_ms": 15340,
+        "end_ms": 15420
+      },
+      {
+        "word": "now.",
+        "start_ms": 15420,
+        "end_ms": 15580
+      }
+    ]
+  },
+  {
+    "start_ms": 17920,
+    "end_ms": 18440,
+    "text": "Alright.",
+    "words": [
+      {
+        "word": "Alright.",
+        "start_ms": 17920,
+        "end_ms": 18440
+      }
+    ]
+  },
+  {
+    "start_ms": 26200,
+    "end_ms": 28360,
+    "text": "There, that's it. That's the wormhole.",
+    "words": [
+      {
+        "word": "There,",
+        "start_ms": 26200,
+        "end_ms": 26720
+      },
+      {
+        "word": "that's",
+        "start_ms": 26720,
+        "end_ms": 27240
+      },
+      {
+        "word": "it.",
+        "start_ms": 27240,
+        "end_ms": 27340
+      },
+      {
+        "word": "That's",
+        "start_ms": 27640,
+        "end_ms": 27840
+      },
+      {
+        "word": "the",
+        "start_ms": 27840,
+        "end_ms": 27940
+      },
+      {
+        "word": "wormhole.",
+        "start_ms": 27940,
+        "end_ms": 28360
+      }
+    ]
+  },
+  {
+    "start_ms": 28360,
+    "end_ms": 29980,
+    "text": "You say it don't spread here, huh?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 28360,
+        "end_ms": 28540
+      },
+      {
+        "word": "say",
+        "start_ms": 28540,
+        "end_ms": 28840
+      },
+      {
+        "word": "it",
+        "start_ms": 28840,
+        "end_ms": 29060
+      },
+      {
+        "word": "don't",
+        "start_ms": 29060,
+        "end_ms": 29280
+      },
+      {
+        "word": "spread",
+        "start_ms": 29280,
+        "end_ms": 29500
+      },
+      {
+        "word": "here,",
+        "start_ms": 29500,
+        "end_ms": 29780
+      },
+      {
+        "word": "huh?",
+        "start_ms": 29780,
+        "end_ms": 29980
+      }
+    ]
+  },
+  {
+    "start_ms": 30560,
+    "end_ms": 31320,
+    "text": "It's just here.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 30560,
+        "end_ms": 30880
+      },
+      {
+        "word": "just",
+        "start_ms": 30880,
+        "end_ms": 30960
+      },
+      {
+        "word": "here.",
+        "start_ms": 30960,
+        "end_ms": 31320
+      }
+    ]
+  },
+  {
+    "start_ms": 32080,
+    "end_ms": 33120,
+    "text": "But of course it is what you mean.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 32080,
+        "end_ms": 32100
+      },
+      {
+        "word": "of",
+        "start_ms": 32100,
+        "end_ms": 32200
+      },
+      {
+        "word": "course",
+        "start_ms": 32200,
+        "end_ms": 32360
+      },
+      {
+        "word": "it",
+        "start_ms": 32360,
+        "end_ms": 32560
+      },
+      {
+        "word": "is",
+        "start_ms": 32560,
+        "end_ms": 32700
+      },
+      {
+        "word": "what",
+        "start_ms": 32700,
+        "end_ms": 32820
+      },
+      {
+        "word": "you",
+        "start_ms": 32820,
+        "end_ms": 32980
+      },
+      {
+        "word": "mean.",
+        "start_ms": 32980,
+        "end_ms": 33120
+      }
+    ]
+  },
+  {
+    "start_ms": 33740,
+    "end_ms": 35080,
+    "text": "You thought it would just be a hole.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 33740,
+        "end_ms": 34120
+      },
+      {
+        "word": "thought",
+        "start_ms": 34120,
+        "end_ms": 34300
+      },
+      {
+        "word": "it",
+        "start_ms": 34300,
+        "end_ms": 34420
+      },
+      {
+        "word": "would",
+        "start_ms": 34420,
+        "end_ms": 34500
+      },
+      {
+        "word": "just",
+        "start_ms": 34500,
+        "end_ms": 34680
+      },
+      {
+        "word": "be",
+        "start_ms": 34680,
+        "end_ms": 34800
+      },
+      {
+        "word": "a",
+        "start_ms": 34800,
+        "end_ms": 34880
+      },
+      {
+        "word": "hole.",
+        "start_ms": 34880,
+        "end_ms": 35080
+      }
+    ]
+  },
+  {
+    "start_ms": 36760,
+    "end_ms": 40200,
+    "text": "Nah, it's just that all the illustrations I've ever seen, eh?",
+    "words": [
+      {
+        "word": "Nah,",
+        "start_ms": 36760,
+        "end_ms": 37240
+      },
+      {
+        "word": "it's",
+        "start_ms": 37440,
+        "end_ms": 37440
+      },
+      {
+        "word": "just",
+        "start_ms": 37440,
+        "end_ms": 37580
+      },
+      {
+        "word": "that",
+        "start_ms": 37580,
+        "end_ms": 37760
+      },
+      {
+        "word": "all",
+        "start_ms": 37760,
+        "end_ms": 38300
+      },
+      {
+        "word": "the",
+        "start_ms": 38300,
+        "end_ms": 38480
+      },
+      {
+        "word": "illustrations",
+        "start_ms": 38480,
+        "end_ms": 38820
+      },
+      {
+        "word": "I've",
+        "start_ms": 38820,
+        "end_ms": 39420
+      },
+      {
+        "word": "ever",
+        "start_ms": 39420,
+        "end_ms": 39640
+      },
+      {
+        "word": "seen,",
+        "start_ms": 39640,
+        "end_ms": 39880
+      },
+      {
+        "word": "eh?",
+        "start_ms": 40140,
+        "end_ms": 40200
+      }
+    ]
+  },
+  {
+    "start_ms": 40660,
+    "end_ms": 42900,
+    "text": "The illustrations are actually how it works.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 40660,
+        "end_ms": 40860
+      },
+      {
+        "word": "illustrations",
+        "start_ms": 40860,
+        "end_ms": 41320
+      },
+      {
+        "word": "are",
+        "start_ms": 41320,
+        "end_ms": 41900
+      },
+      {
+        "word": "actually",
+        "start_ms": 41900,
+        "end_ms": 42300
+      },
+      {
+        "word": "how",
+        "start_ms": 42300,
+        "end_ms": 42580
+      },
+      {
+        "word": "it",
+        "start_ms": 42580,
+        "end_ms": 42720
+      },
+      {
+        "word": "works.",
+        "start_ms": 42720,
+        "end_ms": 42900
+      }
+    ]
+  },
+  {
+    "start_ms": 44240,
+    "end_ms": 46380,
+    "text": "So they say you want to go from here,",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 44240,
+        "end_ms": 44720
+      },
+      {
+        "word": "they",
+        "start_ms": 44720,
+        "end_ms": 44860
+      },
+      {
+        "word": "say",
+        "start_ms": 44860,
+        "end_ms": 45120
+      },
+      {
+        "word": "you",
+        "start_ms": 45120,
+        "end_ms": 45340
+      },
+      {
+        "word": "want",
+        "start_ms": 45340,
+        "end_ms": 45460
+      },
+      {
+        "word": "to",
+        "start_ms": 45460,
+        "end_ms": 45560
+      },
+      {
+        "word": "go",
+        "start_ms": 45560,
+        "end_ms": 45700
+      },
+      {
+        "word": "from",
+        "start_ms": 45700,
+        "end_ms": 45940
+      },
+      {
+        "word": "here,",
+        "start_ms": 45940,
+        "end_ms": 46380
+      }
+    ]
+  },
+  {
+    "start_ms": 47340,
+    "end_ms": 48140,
+    "text": "to there.",
+    "words": [
+      {
+        "word": "to",
+        "start_ms": 47340,
+        "end_ms": 47820
+      },
+      {
+        "word": "there.",
+        "start_ms": 47820,
+        "end_ms": 48140
+      }
+    ]
+  },
+  {
+    "start_ms": 48840,
+    "end_ms": 49900,
+    "text": "But it's too far, right?",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 48840,
+        "end_ms": 49020
+      },
+      {
+        "word": "it's",
+        "start_ms": 49020,
+        "end_ms": 49120
+      },
+      {
+        "word": "too",
+        "start_ms": 49120,
+        "end_ms": 49300
+      },
+      {
+        "word": "far,",
+        "start_ms": 49300,
+        "end_ms": 49600
+      },
+      {
+        "word": "right?",
+        "start_ms": 49880,
+        "end_ms": 49900
+      }
+    ]
+  },
+  {
+    "start_ms": 50520,
+    "end_ms": 50860,
+    "text": "Mm-hmm.",
+    "words": [
+      {
+        "word": "Mm",
+        "start_ms": 50520,
+        "end_ms": 50620
+      },
+      {
+        "word": "-hmm.",
+        "start_ms": 50620,
+        "end_ms": 50860
+      }
+    ]
+  },
+  {
+    "start_ms": 51360,
+    "end_ms": 53420,
+    "text": "So a wormhole bends space like this,",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 51360,
+        "end_ms": 51680
+      },
+      {
+        "word": "a",
+        "start_ms": 51680,
+        "end_ms": 51760
+      },
+      {
+        "word": "wormhole",
+        "start_ms": 51760,
+        "end_ms": 52240
+      },
+      {
+        "word": "bends",
+        "start_ms": 52240,
+        "end_ms": 52520
+      },
+      {
+        "word": "space",
+        "start_ms": 52520,
+        "end_ms": 52820
+      },
+      {
+        "word": "like",
+        "start_ms": 52820,
+        "end_ms": 53120
+      },
+      {
+        "word": "this,",
+        "start_ms": 53120,
+        "end_ms": 53420
+      }
+    ]
+  },
+  {
+    "start_ms": 53820,
+    "end_ms": 57100,
+    "text": "so you can take a shortcut through a higher dimension.",
+    "words": [
+      {
+        "word": "so",
+        "start_ms": 53820,
+        "end_ms": 54060
+      },
+      {
+        "word": "you",
+        "start_ms": 54060,
+        "end_ms": 54160
+      },
+      {
+        "word": "can",
+        "start_ms": 54160,
+        "end_ms": 54280
+      },
+      {
+        "word": "take",
+        "start_ms": 54280,
+        "end_ms": 54420
+      },
+      {
+        "word": "a",
+        "start_ms": 54420,
+        "end_ms": 54520
+      },
+      {
+        "word": "shortcut",
+        "start_ms": 54520,
+        "end_ms": 54820
+      },
+      {
+        "word": "through",
+        "start_ms": 54820,
+        "end_ms": 55480
+      },
+      {
+        "word": "a",
+        "start_ms": 55480,
+        "end_ms": 56640
+      },
+      {
+        "word": "higher",
+        "start_ms": 56640,
+        "end_ms": 56800
+      },
+      {
+        "word": "dimension.",
+        "start_ms": 56800,
+        "end_ms": 57100
+      }
+    ]
+  },
+  {
+    "start_ms": 58060,
+    "end_ms": 63880,
+    "text": "Okay, so to show that they turn three-dimensional space into two-dimensions,",
+    "words": [
+      {
+        "word": "Okay,",
+        "start_ms": 58060,
+        "end_ms": 58580
+      },
+      {
+        "word": "so",
+        "start_ms": 58700,
+        "end_ms": 58980
+      },
+      {
+        "word": "to",
+        "start_ms": 58980,
+        "end_ms": 60500
+      },
+      {
+        "word": "show",
+        "start_ms": 60500,
+        "end_ms": 60700
+      },
+      {
+        "word": "that",
+        "start_ms": 60700,
+        "end_ms": 60880
+      },
+      {
+        "word": "they",
+        "start_ms": 60880,
+        "end_ms": 61100
+      },
+      {
+        "word": "turn",
+        "start_ms": 61100,
+        "end_ms": 61280
+      },
+      {
+        "word": "three",
+        "start_ms": 61280,
+        "end_ms": 61620
+      },
+      {
+        "word": "-dimensional",
+        "start_ms": 61620,
+        "end_ms": 61860
+      },
+      {
+        "word": "space",
+        "start_ms": 61860,
+        "end_ms": 62480
+      },
+      {
+        "word": "into",
+        "start_ms": 62480,
+        "end_ms": 63220
+      },
+      {
+        "word": "two",
+        "start_ms": 63220,
+        "end_ms": 63500
+      },
+      {
+        "word": "-dimensions,",
+        "start_ms": 63500,
+        "end_ms": 63880
+      }
+    ]
+  },
+  {
+    "start_ms": 64020,
+    "end_ms": 67100,
+    "text": "which turns a wormhole into two-dimensions, the circle.",
+    "words": [
+      {
+        "word": "which",
+        "start_ms": 64020,
+        "end_ms": 64140
+      },
+      {
+        "word": "turns",
+        "start_ms": 64140,
+        "end_ms": 64460
+      },
+      {
+        "word": "a",
+        "start_ms": 64460,
+        "end_ms": 64740
+      },
+      {
+        "word": "wormhole",
+        "start_ms": 64740,
+        "end_ms": 65160
+      },
+      {
+        "word": "into",
+        "start_ms": 65160,
+        "end_ms": 65420
+      },
+      {
+        "word": "two",
+        "start_ms": 65420,
+        "end_ms": 65660
+      },
+      {
+        "word": "-dimensions,",
+        "start_ms": 65660,
+        "end_ms": 66060
+      },
+      {
+        "word": "the",
+        "start_ms": 66520,
+        "end_ms": 66840
+      },
+      {
+        "word": "circle.",
+        "start_ms": 66840,
+        "end_ms": 67100
+      }
+    ]
+  },
+  {
+    "start_ms": 67980,
+    "end_ms": 69740,
+    "text": "What's a circle in three-dimensions?",
+    "words": [
+      {
+        "word": "What's",
+        "start_ms": 67980,
+        "end_ms": 68500
+      },
+      {
+        "word": "a",
+        "start_ms": 68500,
+        "end_ms": 68580
+      },
+      {
+        "word": "circle",
+        "start_ms": 68580,
+        "end_ms": 68800
+      },
+      {
+        "word": "in",
+        "start_ms": 68800,
+        "end_ms": 69080
+      },
+      {
+        "word": "three",
+        "start_ms": 69080,
+        "end_ms": 69320
+      },
+      {
+        "word": "-dimensions?",
+        "start_ms": 69320,
+        "end_ms": 69740
+      }
+    ]
+  },
+  {
+    "start_ms": 71540,
+    "end_ms": 72060,
+    "text": "Sphere.",
+    "words": [
+      {
+        "word": "Sphere.",
+        "start_ms": 71540,
+        "end_ms": 72060
+      }
+    ]
+  },
+  {
+    "start_ms": 73760,
+    "end_ms": 74320,
+    "text": "A spherical hole.",
+    "words": [
+      {
+        "word": "A",
+        "start_ms": 73760,
+        "end_ms": 73760
+      },
+      {
+        "word": "spherical",
+        "start_ms": 73760,
+        "end_ms": 73980
+      },
+      {
+        "word": "hole.",
+        "start_ms": 73980,
+        "end_ms": 74320
+      }
+    ]
+  },
+  {
+    "start_ms": 75360,
+    "end_ms": 78260,
+    "text": "But who put it there? Who do we have to think?",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 75360,
+        "end_ms": 75880
+      },
+      {
+        "word": "who",
+        "start_ms": 75880,
+        "end_ms": 76060
+      },
+      {
+        "word": "put",
+        "start_ms": 76060,
+        "end_ms": 76320
+      },
+      {
+        "word": "it",
+        "start_ms": 76320,
+        "end_ms": 76440
+      },
+      {
+        "word": "there?",
+        "start_ms": 76440,
+        "end_ms": 76740
+      },
+      {
+        "word": "Who",
+        "start_ms": 77340,
+        "end_ms": 77400
+      },
+      {
+        "word": "do",
+        "start_ms": 77400,
+        "end_ms": 77500
+      },
+      {
+        "word": "we",
+        "start_ms": 77500,
+        "end_ms": 77680
+      },
+      {
+        "word": "have",
+        "start_ms": 77680,
+        "end_ms": 77820
+      },
+      {
+        "word": "to",
+        "start_ms": 77820,
+        "end_ms": 77980
+      },
+      {
+        "word": "think?",
+        "start_ms": 77980,
+        "end_ms": 78260
+      }
+    ]
+  },
+  {
+    "start_ms": 79040,
+    "end_ms": 82540,
+    "text": "Well, I'm not thinking anybody would do a get out here in one piece, wrong.",
+    "words": [
+      {
+        "word": "Well,",
+        "start_ms": 79040,
+        "end_ms": 79280
+      },
+      {
+        "word": "I'm",
+        "start_ms": 79400,
+        "end_ms": 79480
+      },
+      {
+        "word": "not",
+        "start_ms": 79480,
+        "end_ms": 79740
+      },
+      {
+        "word": "thinking",
+        "start_ms": 79740,
+        "end_ms": 79980
+      },
+      {
+        "word": "anybody",
+        "start_ms": 79980,
+        "end_ms": 80600
+      },
+      {
+        "word": "would",
+        "start_ms": 80600,
+        "end_ms": 80780
+      },
+      {
+        "word": "do",
+        "start_ms": 80780,
+        "end_ms": 80960
+      },
+      {
+        "word": "a",
+        "start_ms": 80960,
+        "end_ms": 81100
+      },
+      {
+        "word": "get",
+        "start_ms": 81100,
+        "end_ms": 81240
+      },
+      {
+        "word": "out",
+        "start_ms": 81240,
+        "end_ms": 81340
+      },
+      {
+        "word": "here",
+        "start_ms": 81340,
+        "end_ms": 81520
+      },
+      {
+        "word": "in",
+        "start_ms": 81520,
+        "end_ms": 81700
+      },
+      {
+        "word": "one",
+        "start_ms": 81700,
+        "end_ms": 81880
+      },
+      {
+        "word": "piece,",
+        "start_ms": 81880,
+        "end_ms": 82140
+      },
+      {
+        "word": "wrong.",
+        "start_ms": 82500,
+        "end_ms": 82540
+      }
+    ]
+  },
+  {
+    "start_ms": 90400,
+    "end_ms": 91520,
+    "text": "Hey, chick, to this, Doyle?",
+    "words": [
+      {
+        "word": "Hey,",
+        "start_ms": 90400,
+        "end_ms": 90720
+      },
+      {
+        "word": "chick,",
+        "start_ms": 90880,
+        "end_ms": 90900
+      },
+      {
+        "word": "to",
+        "start_ms": 91060,
+        "end_ms": 91080
+      },
+      {
+        "word": "this,",
+        "start_ms": 91080,
+        "end_ms": 91240
+      },
+      {
+        "word": "Doyle?",
+        "start_ms": 91380,
+        "end_ms": 91520
+      }
+    ]
+  },
+  {
+    "start_ms": 93600,
+    "end_ms": 94300,
+    "text": "No one knows.",
+    "words": [
+      {
+        "word": "No",
+        "start_ms": 93600,
+        "end_ms": 93920
+      },
+      {
+        "word": "one",
+        "start_ms": 93920,
+        "end_ms": 94080
+      },
+      {
+        "word": "knows.",
+        "start_ms": 94080,
+        "end_ms": 94300
+      }
+    ]
+  },
+  {
+    "start_ms": 102400,
+    "end_ms": 103620,
+    "text": "Now the others made it, right?",
+    "words": [
+      {
+        "word": "Now",
+        "start_ms": 102400,
+        "end_ms": 102720
+      },
+      {
+        "word": "the",
+        "start_ms": 102720,
+        "end_ms": 102860
+      },
+      {
+        "word": "others",
+        "start_ms": 102860,
+        "end_ms": 102980
+      },
+      {
+        "word": "made",
+        "start_ms": 102980,
+        "end_ms": 103260
+      },
+      {
+        "word": "it,",
+        "start_ms": 103260,
+        "end_ms": 103400
+      },
+      {
+        "word": "right?",
+        "start_ms": 103500,
+        "end_ms": 103620
+      }
+    ]
+  },
+  {
+    "start_ms": 106180,
+    "end_ms": 107140,
+    "text": "Are they some of them?",
+    "words": [
+      {
+        "word": "Are",
+        "start_ms": 106180,
+        "end_ms": 106500
+      },
+      {
+        "word": "they",
+        "start_ms": 106500,
+        "end_ms": 106600
+      },
+      {
+        "word": "some",
+        "start_ms": 106600,
+        "end_ms": 106820
+      },
+      {
+        "word": "of",
+        "start_ms": 106820,
+        "end_ms": 107020
+      },
+      {
+        "word": "them?",
+        "start_ms": 107020,
+        "end_ms": 107140
+      }
+    ]
+  },
+  {
+    "start_ms": 127740,
+    "end_ms": 128540,
+    "text": "Yeah.",
+    "words": [
+      {
+        "word": "Yeah.",
+        "start_ms": 127740,
+        "end_ms": 128540
+      }
+    ]
+  },
+  {
+    "start_ms": 140100,
+    "end_ms": 142460,
+    "text": "Everybody ready to say goodbye to our solar system?",
+    "words": [
+      {
+        "word": "Everybody",
+        "start_ms": 139720,
+        "end_ms": 140120
+      },
+      {
+        "word": "ready",
+        "start_ms": 140120,
+        "end_ms": 140300
+      },
+      {
+        "word": "to",
+        "start_ms": 140300,
+        "end_ms": 140500
+      },
+      {
+        "word": "say",
+        "start_ms": 140500,
+        "end_ms": 140600
+      },
+      {
+        "word": "goodbye",
+        "start_ms": 140600,
+        "end_ms": 140820
+      },
+      {
+        "word": "to",
+        "start_ms": 140820,
+        "end_ms": 141200
+      },
+      {
+        "word": "our",
+        "start_ms": 141200,
+        "end_ms": 141440
+      },
+      {
+        "word": "solar",
+        "start_ms": 141440,
+        "end_ms": 141860
+      },
+      {
+        "word": "system?",
+        "start_ms": 141860,
+        "end_ms": 142460
+      }
+    ]
+  },
+  {
+    "start_ms": 143860,
+    "end_ms": 144660,
+    "text": "To our galaxy?",
+    "words": [
+      {
+        "word": "To",
+        "start_ms": 143860,
+        "end_ms": 143940
+      },
+      {
+        "word": "our",
+        "start_ms": 143940,
+        "end_ms": 144180
+      },
+      {
+        "word": "galaxy?",
+        "start_ms": 144180,
+        "end_ms": 144660
+      }
+    ]
+  },
+  {
+    "start_ms": 147100,
+    "end_ms": 148480,
+    "text": "Here we go.",
+    "words": [
+      {
+        "word": "Here",
+        "start_ms": 147100,
+        "end_ms": 148000
+      },
+      {
+        "word": "we",
+        "start_ms": 148000,
+        "end_ms": 148140
+      },
+      {
+        "word": "go.",
+        "start_ms": 148140,
+        "end_ms": 148480
+      }
+    ]
+  },
+  {
+    "start_ms": 180940,
+    "end_ms": 182340,
+    "text": "You could show us a little work here.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 180940,
+        "end_ms": 181380
+      },
+      {
+        "word": "could",
+        "start_ms": 181380,
+        "end_ms": 181500
+      },
+      {
+        "word": "show",
+        "start_ms": 181500,
+        "end_ms": 181680
+      },
+      {
+        "word": "us",
+        "start_ms": 181680,
+        "end_ms": 181780
+      },
+      {
+        "word": "a",
+        "start_ms": 181780,
+        "end_ms": 181840
+      },
+      {
+        "word": "little",
+        "start_ms": 181840,
+        "end_ms": 181900
+      },
+      {
+        "word": "work",
+        "start_ms": 181900,
+        "end_ms": 182140
+      },
+      {
+        "word": "here.",
+        "start_ms": 182140,
+        "end_ms": 182340
+      }
+    ]
+  },
+  {
+    "start_ms": 183180,
+    "end_ms": 186320,
+    "text": "We're passing through the bulk, space beyond our three dimensions.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 183180,
+        "end_ms": 183420
+      },
+      {
+        "word": "passing",
+        "start_ms": 183420,
+        "end_ms": 183560
+      },
+      {
+        "word": "through",
+        "start_ms": 183560,
+        "end_ms": 183880
+      },
+      {
+        "word": "the",
+        "start_ms": 183880,
+        "end_ms": 184000
+      },
+      {
+        "word": "bulk,",
+        "start_ms": 184000,
+        "end_ms": 184200
+      },
+      {
+        "word": "space",
+        "start_ms": 185000,
+        "end_ms": 185220
+      },
+      {
+        "word": "beyond",
+        "start_ms": 185220,
+        "end_ms": 185600
+      },
+      {
+        "word": "our",
+        "start_ms": 185600,
+        "end_ms": 185780
+      },
+      {
+        "word": "three",
+        "start_ms": 185780,
+        "end_ms": 185980
+      },
+      {
+        "word": "dimensions.",
+        "start_ms": 185980,
+        "end_ms": 186320
+      }
+    ]
+  },
+  {
+    "start_ms": 187480,
+    "end_ms": 188860,
+    "text": "All you can do is record and observe.",
+    "words": [
+      {
+        "word": "All",
+        "start_ms": 187480,
+        "end_ms": 187720
+      },
+      {
+        "word": "you",
+        "start_ms": 187720,
+        "end_ms": 187820
+      },
+      {
+        "word": "can",
+        "start_ms": 187820,
+        "end_ms": 187960
+      },
+      {
+        "word": "do",
+        "start_ms": 187960,
+        "end_ms": 188100
+      },
+      {
+        "word": "is",
+        "start_ms": 188100,
+        "end_ms": 188240
+      },
+      {
+        "word": "record",
+        "start_ms": 188240,
+        "end_ms": 188460
+      },
+      {
+        "word": "and",
+        "start_ms": 188460,
+        "end_ms": 188680
+      },
+      {
+        "word": "observe.",
+        "start_ms": 188680,
+        "end_ms": 188860
+      }
+    ]
+  },
+  {
+    "start_ms": 200220,
+    "end_ms": 201300,
+    "text": "What is that?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 200220,
+        "end_ms": 200660
+      },
+      {
+        "word": "is",
+        "start_ms": 200660,
+        "end_ms": 201100
+      },
+      {
+        "word": "that?",
+        "start_ms": 201100,
+        "end_ms": 201300
+      }
+    ]
+  },
+  {
+    "start_ms": 204080,
+    "end_ms": 205180,
+    "text": "I think it's happening.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 204080,
+        "end_ms": 204520
+      },
+      {
+        "word": "think",
+        "start_ms": 204520,
+        "end_ms": 204760
+      },
+      {
+        "word": "it's",
+        "start_ms": 204760,
+        "end_ms": 204980
+      },
+      {
+        "word": "happening.",
+        "start_ms": 204980,
+        "end_ms": 205180
+      }
+    ]
+  },
+  {
+    "start_ms": 206180,
+    "end_ms": 207660,
+    "text": "Distorting space time.",
+    "words": [
+      {
+        "word": "Distorting",
+        "start_ms": 206080,
+        "end_ms": 206780
+      },
+      {
+        "word": "space",
+        "start_ms": 206780,
+        "end_ms": 207160
+      },
+      {
+        "word": "time.",
+        "start_ms": 207160,
+        "end_ms": 207660
+      }
+    ]
+  },
+  {
+    "start_ms": 210180,
+    "end_ms": 211280,
+    "text": "Don't, don't!",
+    "words": [
+      {
+        "word": "Don't,",
+        "start_ms": 210060,
+        "end_ms": 210760
+      },
+      {
+        "word": "don't!",
+        "start_ms": 210900,
+        "end_ms": 211280
+      }
+    ]
+  },
+  {
+    "start_ms": 238000,
+    "end_ms": 239820,
+    "text": "What was that?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 238000,
+        "end_ms": 239400
+      },
+      {
+        "word": "was",
+        "start_ms": 239400,
+        "end_ms": 239600
+      },
+      {
+        "word": "that?",
+        "start_ms": 239600,
+        "end_ms": 239820
+      }
+    ]
+  },
+  {
+    "start_ms": 242840,
+    "end_ms": 243980,
+    "text": "Where's handshake?",
+    "words": [
+      {
+        "word": "Where's",
+        "start_ms": 242840,
+        "end_ms": 243820
+      },
+      {
+        "word": "handshake?",
+        "start_ms": 243820,
+        "end_ms": 243980
+      }
+    ]
+  },
+  {
+    "start_ms": 246180,
+    "end_ms": 246840,
+    "text": "Where?",
+    "words": [
+      {
+        "word": "Where?",
+        "start_ms": 246180,
+        "end_ms": 246840
+      }
+    ]
+  },
+  {
+    "start_ms": 249180,
+    "end_ms": 249840,
+    "text": "We're here.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 248900,
+        "end_ms": 249600
+      },
+      {
+        "word": "here.",
+        "start_ms": 249600,
+        "end_ms": 249840
+      }
+    ]
+  },
+  {
+    "start_ms": 281200,
+    "end_ms": 282600,
+    "text": "We're here.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 281200,
+        "end_ms": 282600
+      },
+      {
+        "word": "here.",
+        "start_ms": 282600,
+        "end_ms": 282600
+      }
+    ]
+  }
+]

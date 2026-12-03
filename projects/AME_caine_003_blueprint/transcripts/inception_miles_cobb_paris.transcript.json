@@ -1,0 +1,1824 @@
+[
+  {
+    "start_ms": 2560,
+    "end_ms": 4660,
+    "text": "You never did like your office, did you?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 2560,
+        "end_ms": 3000
+      },
+      {
+        "word": "never",
+        "start_ms": 3000,
+        "end_ms": 3220
+      },
+      {
+        "word": "did",
+        "start_ms": 3220,
+        "end_ms": 3420
+      },
+      {
+        "word": "like",
+        "start_ms": 3420,
+        "end_ms": 3660
+      },
+      {
+        "word": "your",
+        "start_ms": 3660,
+        "end_ms": 3880
+      },
+      {
+        "word": "office,",
+        "start_ms": 3880,
+        "end_ms": 4200
+      },
+      {
+        "word": "did",
+        "start_ms": 4200,
+        "end_ms": 4500
+      },
+      {
+        "word": "you?",
+        "start_ms": 4500,
+        "end_ms": 4660
+      }
+    ]
+  },
+  {
+    "start_ms": 6680,
+    "end_ms": 8860,
+    "text": "No space to think in that room covered.",
+    "words": [
+      {
+        "word": "No",
+        "start_ms": 6680,
+        "end_ms": 7120
+      },
+      {
+        "word": "space",
+        "start_ms": 7120,
+        "end_ms": 7440
+      },
+      {
+        "word": "to",
+        "start_ms": 7440,
+        "end_ms": 7740
+      },
+      {
+        "word": "think",
+        "start_ms": 7740,
+        "end_ms": 7940
+      },
+      {
+        "word": "in",
+        "start_ms": 7940,
+        "end_ms": 8160
+      },
+      {
+        "word": "that",
+        "start_ms": 8160,
+        "end_ms": 8320
+      },
+      {
+        "word": "room",
+        "start_ms": 8320,
+        "end_ms": 8540
+      },
+      {
+        "word": "covered.",
+        "start_ms": 8540,
+        "end_ms": 8860
+      }
+    ]
+  },
+  {
+    "start_ms": 11400,
+    "end_ms": 13260,
+    "text": "Is it safe for you to be here?",
+    "words": [
+      {
+        "word": "Is",
+        "start_ms": 11400,
+        "end_ms": 11840
+      },
+      {
+        "word": "it",
+        "start_ms": 11840,
+        "end_ms": 11940
+      },
+      {
+        "word": "safe",
+        "start_ms": 11940,
+        "end_ms": 12200
+      },
+      {
+        "word": "for",
+        "start_ms": 12200,
+        "end_ms": 12600
+      },
+      {
+        "word": "you",
+        "start_ms": 12600,
+        "end_ms": 12680
+      },
+      {
+        "word": "to",
+        "start_ms": 12680,
+        "end_ms": 12820
+      },
+      {
+        "word": "be",
+        "start_ms": 12820,
+        "end_ms": 12980
+      },
+      {
+        "word": "here?",
+        "start_ms": 12980,
+        "end_ms": 13260
+      }
+    ]
+  },
+  {
+    "start_ms": 15020,
+    "end_ms": 19340,
+    "text": "The extradition between France and the United States is a bureaucratic nightmare, you know that?",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 15020,
+        "end_ms": 15460
+      },
+      {
+        "word": "extradition",
+        "start_ms": 15460,
+        "end_ms": 15800
+      },
+      {
+        "word": "between",
+        "start_ms": 15800,
+        "end_ms": 16320
+      },
+      {
+        "word": "France",
+        "start_ms": 16320,
+        "end_ms": 16680
+      },
+      {
+        "word": "and",
+        "start_ms": 16680,
+        "end_ms": 16940
+      },
+      {
+        "word": "the",
+        "start_ms": 16940,
+        "end_ms": 17000
+      },
+      {
+        "word": "United",
+        "start_ms": 17000,
+        "end_ms": 17100
+      },
+      {
+        "word": "States",
+        "start_ms": 17100,
+        "end_ms": 17560
+      },
+      {
+        "word": "is",
+        "start_ms": 17560,
+        "end_ms": 17760
+      },
+      {
+        "word": "a",
+        "start_ms": 17760,
+        "end_ms": 17860
+      },
+      {
+        "word": "bureaucratic",
+        "start_ms": 17860,
+        "end_ms": 18140
+      },
+      {
+        "word": "nightmare,",
+        "start_ms": 18140,
+        "end_ms": 18820
+      },
+      {
+        "word": "you",
+        "start_ms": 19020,
+        "end_ms": 19040
+      },
+      {
+        "word": "know",
+        "start_ms": 19040,
+        "end_ms": 19160
+      },
+      {
+        "word": "that?",
+        "start_ms": 19160,
+        "end_ms": 19340
+      }
+    ]
+  },
+  {
+    "start_ms": 19720,
+    "end_ms": 22380,
+    "text": "I think they might find a way to make it work, in your case.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 19720,
+        "end_ms": 19860
+      },
+      {
+        "word": "think",
+        "start_ms": 19860,
+        "end_ms": 19980
+      },
+      {
+        "word": "they",
+        "start_ms": 19980,
+        "end_ms": 20140
+      },
+      {
+        "word": "might",
+        "start_ms": 20140,
+        "end_ms": 20340
+      },
+      {
+        "word": "find",
+        "start_ms": 20340,
+        "end_ms": 20580
+      },
+      {
+        "word": "a",
+        "start_ms": 20580,
+        "end_ms": 20760
+      },
+      {
+        "word": "way",
+        "start_ms": 20760,
+        "end_ms": 20920
+      },
+      {
+        "word": "to",
+        "start_ms": 20920,
+        "end_ms": 21040
+      },
+      {
+        "word": "make",
+        "start_ms": 21040,
+        "end_ms": 21200
+      },
+      {
+        "word": "it",
+        "start_ms": 21200,
+        "end_ms": 21360
+      },
+      {
+        "word": "work,",
+        "start_ms": 21360,
+        "end_ms": 21640
+      },
+      {
+        "word": "in",
+        "start_ms": 21660,
+        "end_ms": 21920
+      },
+      {
+        "word": "your",
+        "start_ms": 21920,
+        "end_ms": 22060
+      },
+      {
+        "word": "case.",
+        "start_ms": 22060,
+        "end_ms": 22380
+      }
+    ]
+  },
+  {
+    "start_ms": 22700,
+    "end_ms": 27480,
+    "text": "Look, I, uh, brought these for you to give the kids when you have a chance.",
+    "words": [
+      {
+        "word": "Look,",
+        "start_ms": 22700,
+        "end_ms": 22920
+      },
+      {
+        "word": "I,",
+        "start_ms": 23080,
+        "end_ms": 23120
+      },
+      {
+        "word": "uh,",
+        "start_ms": 23260,
+        "end_ms": 23400
+      },
+      {
+        "word": "brought",
+        "start_ms": 24280,
+        "end_ms": 24660
+      },
+      {
+        "word": "these",
+        "start_ms": 24660,
+        "end_ms": 25020
+      },
+      {
+        "word": "for",
+        "start_ms": 25020,
+        "end_ms": 25200
+      },
+      {
+        "word": "you",
+        "start_ms": 25200,
+        "end_ms": 25320
+      },
+      {
+        "word": "to",
+        "start_ms": 25320,
+        "end_ms": 25480
+      },
+      {
+        "word": "give",
+        "start_ms": 25480,
+        "end_ms": 26300
+      },
+      {
+        "word": "the",
+        "start_ms": 26300,
+        "end_ms": 26460
+      },
+      {
+        "word": "kids",
+        "start_ms": 26460,
+        "end_ms": 26780
+      },
+      {
+        "word": "when",
+        "start_ms": 26780,
+        "end_ms": 27000
+      },
+      {
+        "word": "you",
+        "start_ms": 27000,
+        "end_ms": 27080
+      },
+      {
+        "word": "have",
+        "start_ms": 27080,
+        "end_ms": 27200
+      },
+      {
+        "word": "a",
+        "start_ms": 27200,
+        "end_ms": 27300
+      },
+      {
+        "word": "chance.",
+        "start_ms": 27300,
+        "end_ms": 27480
+      }
+    ]
+  },
+  {
+    "start_ms": 27480,
+    "end_ms": 32620,
+    "text": "It'll take more than the occasional stuffed animal to convince those children they still have a father.",
+    "words": [
+      {
+        "word": "It'll",
+        "start_ms": 27480,
+        "end_ms": 28100
+      },
+      {
+        "word": "take",
+        "start_ms": 28100,
+        "end_ms": 28280
+      },
+      {
+        "word": "more",
+        "start_ms": 28280,
+        "end_ms": 28520
+      },
+      {
+        "word": "than",
+        "start_ms": 28520,
+        "end_ms": 28760
+      },
+      {
+        "word": "the",
+        "start_ms": 28760,
+        "end_ms": 28920
+      },
+      {
+        "word": "occasional",
+        "start_ms": 28920,
+        "end_ms": 29300
+      },
+      {
+        "word": "stuffed",
+        "start_ms": 29300,
+        "end_ms": 29700
+      },
+      {
+        "word": "animal",
+        "start_ms": 29700,
+        "end_ms": 30080
+      },
+      {
+        "word": "to",
+        "start_ms": 30080,
+        "end_ms": 30620
+      },
+      {
+        "word": "convince",
+        "start_ms": 30620,
+        "end_ms": 30940
+      },
+      {
+        "word": "those",
+        "start_ms": 30940,
+        "end_ms": 31240
+      },
+      {
+        "word": "children",
+        "start_ms": 31240,
+        "end_ms": 31640
+      },
+      {
+        "word": "they",
+        "start_ms": 31640,
+        "end_ms": 31820
+      },
+      {
+        "word": "still",
+        "start_ms": 31820,
+        "end_ms": 31960
+      },
+      {
+        "word": "have",
+        "start_ms": 31960,
+        "end_ms": 32240
+      },
+      {
+        "word": "a",
+        "start_ms": 32240,
+        "end_ms": 32360
+      },
+      {
+        "word": "father.",
+        "start_ms": 32360,
+        "end_ms": 32620
+      }
+    ]
+  },
+  {
+    "start_ms": 33440,
+    "end_ms": 35740,
+    "text": "I'm just doing what I know, I'm doing what you taught me.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 33440,
+        "end_ms": 33840
+      },
+      {
+        "word": "just",
+        "start_ms": 33840,
+        "end_ms": 33920
+      },
+      {
+        "word": "doing",
+        "start_ms": 33920,
+        "end_ms": 34140
+      },
+      {
+        "word": "what",
+        "start_ms": 34140,
+        "end_ms": 34320
+      },
+      {
+        "word": "I",
+        "start_ms": 34320,
+        "end_ms": 34460
+      },
+      {
+        "word": "know,",
+        "start_ms": 34460,
+        "end_ms": 34640
+      },
+      {
+        "word": "I'm",
+        "start_ms": 34700,
+        "end_ms": 34740
+      },
+      {
+        "word": "doing",
+        "start_ms": 34740,
+        "end_ms": 34920
+      },
+      {
+        "word": "what",
+        "start_ms": 34920,
+        "end_ms": 35140
+      },
+      {
+        "word": "you",
+        "start_ms": 35140,
+        "end_ms": 35280
+      },
+      {
+        "word": "taught",
+        "start_ms": 35280,
+        "end_ms": 35480
+      },
+      {
+        "word": "me.",
+        "start_ms": 35480,
+        "end_ms": 35740
+      }
+    ]
+  },
+  {
+    "start_ms": 36560,
+    "end_ms": 38140,
+    "text": "I've never taught you to be a thief.",
+    "words": [
+      {
+        "word": "I've",
+        "start_ms": 36560,
+        "end_ms": 36960
+      },
+      {
+        "word": "never",
+        "start_ms": 36960,
+        "end_ms": 37080
+      },
+      {
+        "word": "taught",
+        "start_ms": 37080,
+        "end_ms": 37360
+      },
+      {
+        "word": "you",
+        "start_ms": 37360,
+        "end_ms": 37560
+      },
+      {
+        "word": "to",
+        "start_ms": 37560,
+        "end_ms": 37660
+      },
+      {
+        "word": "be",
+        "start_ms": 37660,
+        "end_ms": 37840
+      },
+      {
+        "word": "a",
+        "start_ms": 37840,
+        "end_ms": 37960
+      },
+      {
+        "word": "thief.",
+        "start_ms": 37960,
+        "end_ms": 38140
+      }
+    ]
+  },
+  {
+    "start_ms": 38440,
+    "end_ms": 44980,
+    "text": "No, you taught me to navigate people's minds, but after what happened, there weren't a whole lot of legitimate ways for me to use that skill.",
+    "words": [
+      {
+        "word": "No,",
+        "start_ms": 38440,
+        "end_ms": 38540
+      },
+      {
+        "word": "you",
+        "start_ms": 38600,
+        "end_ms": 38680
+      },
+      {
+        "word": "taught",
+        "start_ms": 38680,
+        "end_ms": 38860
+      },
+      {
+        "word": "me",
+        "start_ms": 38860,
+        "end_ms": 39060
+      },
+      {
+        "word": "to",
+        "start_ms": 39060,
+        "end_ms": 39160
+      },
+      {
+        "word": "navigate",
+        "start_ms": 39160,
+        "end_ms": 39460
+      },
+      {
+        "word": "people's",
+        "start_ms": 39460,
+        "end_ms": 40260
+      },
+      {
+        "word": "minds,",
+        "start_ms": 40260,
+        "end_ms": 40580
+      },
+      {
+        "word": "but",
+        "start_ms": 40860,
+        "end_ms": 40880
+      },
+      {
+        "word": "after",
+        "start_ms": 40880,
+        "end_ms": 41000
+      },
+      {
+        "word": "what",
+        "start_ms": 41000,
+        "end_ms": 41320
+      },
+      {
+        "word": "happened,",
+        "start_ms": 41320,
+        "end_ms": 41720
+      },
+      {
+        "word": "there",
+        "start_ms": 42340,
+        "end_ms": 42420
+      },
+      {
+        "word": "weren't",
+        "start_ms": 42420,
+        "end_ms": 42720
+      },
+      {
+        "word": "a",
+        "start_ms": 42720,
+        "end_ms": 42760
+      },
+      {
+        "word": "whole",
+        "start_ms": 42760,
+        "end_ms": 42940
+      },
+      {
+        "word": "lot",
+        "start_ms": 42940,
+        "end_ms": 43120
+      },
+      {
+        "word": "of",
+        "start_ms": 43120,
+        "end_ms": 43220
+      },
+      {
+        "word": "legitimate",
+        "start_ms": 43220,
+        "end_ms": 43620
+      },
+      {
+        "word": "ways",
+        "start_ms": 43620,
+        "end_ms": 43880
+      },
+      {
+        "word": "for",
+        "start_ms": 43880,
+        "end_ms": 44100
+      },
+      {
+        "word": "me",
+        "start_ms": 44100,
+        "end_ms": 44220
+      },
+      {
+        "word": "to",
+        "start_ms": 44220,
+        "end_ms": 44340
+      },
+      {
+        "word": "use",
+        "start_ms": 44340,
+        "end_ms": 44500
+      },
+      {
+        "word": "that",
+        "start_ms": 44500,
+        "end_ms": 44700
+      },
+      {
+        "word": "skill.",
+        "start_ms": 44700,
+        "end_ms": 44980
+      }
+    ]
+  },
+  {
+    "start_ms": 50680,
+    "end_ms": 52000,
+    "text": "What are you doing here, Don?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 50680,
+        "end_ms": 51080
+      },
+      {
+        "word": "are",
+        "start_ms": 51080,
+        "end_ms": 51200
+      },
+      {
+        "word": "you",
+        "start_ms": 51200,
+        "end_ms": 51300
+      },
+      {
+        "word": "doing",
+        "start_ms": 51300,
+        "end_ms": 51600
+      },
+      {
+        "word": "here,",
+        "start_ms": 51600,
+        "end_ms": 51800
+      },
+      {
+        "word": "Don?",
+        "start_ms": 51940,
+        "end_ms": 52000
+      }
+    ]
+  },
+  {
+    "start_ms": 53760,
+    "end_ms": 55980,
+    "text": "I think I found a way home.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 53760,
+        "end_ms": 54320
+      },
+      {
+        "word": "think",
+        "start_ms": 54320,
+        "end_ms": 54880
+      },
+      {
+        "word": "I",
+        "start_ms": 54880,
+        "end_ms": 55060
+      },
+      {
+        "word": "found",
+        "start_ms": 55060,
+        "end_ms": 55300
+      },
+      {
+        "word": "a",
+        "start_ms": 55300,
+        "end_ms": 55480
+      },
+      {
+        "word": "way",
+        "start_ms": 55480,
+        "end_ms": 55660
+      },
+      {
+        "word": "home.",
+        "start_ms": 55660,
+        "end_ms": 55980
+      }
+    ]
+  },
+  {
+    "start_ms": 57140,
+    "end_ms": 64480,
+    "text": "It's a job for some very, very powerful people, people who I believe can fix my charges permanently.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 57140,
+        "end_ms": 57440
+      },
+      {
+        "word": "a",
+        "start_ms": 57440,
+        "end_ms": 57520
+      },
+      {
+        "word": "job",
+        "start_ms": 57520,
+        "end_ms": 57780
+      },
+      {
+        "word": "for",
+        "start_ms": 57780,
+        "end_ms": 58100
+      },
+      {
+        "word": "some",
+        "start_ms": 58100,
+        "end_ms": 58280
+      },
+      {
+        "word": "very,",
+        "start_ms": 58280,
+        "end_ms": 58700
+      },
+      {
+        "word": "very",
+        "start_ms": 58960,
+        "end_ms": 59720
+      },
+      {
+        "word": "powerful",
+        "start_ms": 59720,
+        "end_ms": 60220
+      },
+      {
+        "word": "people,",
+        "start_ms": 60220,
+        "end_ms": 60820
+      },
+      {
+        "word": "people",
+        "start_ms": 60820,
+        "end_ms": 61340
+      },
+      {
+        "word": "who",
+        "start_ms": 61340,
+        "end_ms": 61660
+      },
+      {
+        "word": "I",
+        "start_ms": 61660,
+        "end_ms": 61900
+      },
+      {
+        "word": "believe",
+        "start_ms": 61900,
+        "end_ms": 62380
+      },
+      {
+        "word": "can",
+        "start_ms": 62380,
+        "end_ms": 62800
+      },
+      {
+        "word": "fix",
+        "start_ms": 62800,
+        "end_ms": 63200
+      },
+      {
+        "word": "my",
+        "start_ms": 63200,
+        "end_ms": 63420
+      },
+      {
+        "word": "charges",
+        "start_ms": 63420,
+        "end_ms": 63920
+      },
+      {
+        "word": "permanently.",
+        "start_ms": 63920,
+        "end_ms": 64480
+      }
+    ]
+  },
+  {
+    "start_ms": 65820,
+    "end_ms": 67060,
+    "text": "But I need your help.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 65820,
+        "end_ms": 66380
+      },
+      {
+        "word": "I",
+        "start_ms": 66380,
+        "end_ms": 66480
+      },
+      {
+        "word": "need",
+        "start_ms": 66480,
+        "end_ms": 66660
+      },
+      {
+        "word": "your",
+        "start_ms": 66660,
+        "end_ms": 66820
+      },
+      {
+        "word": "help.",
+        "start_ms": 66820,
+        "end_ms": 67060
+      }
+    ]
+  },
+  {
+    "start_ms": 67820,
+    "end_ms": 70960,
+    "text": "You're here to corrupt one of my brightest and best.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 67820,
+        "end_ms": 68380
+      },
+      {
+        "word": "here",
+        "start_ms": 68380,
+        "end_ms": 68560
+      },
+      {
+        "word": "to",
+        "start_ms": 68560,
+        "end_ms": 68760
+      },
+      {
+        "word": "corrupt",
+        "start_ms": 68760,
+        "end_ms": 69080
+      },
+      {
+        "word": "one",
+        "start_ms": 69080,
+        "end_ms": 69600
+      },
+      {
+        "word": "of",
+        "start_ms": 69600,
+        "end_ms": 69740
+      },
+      {
+        "word": "my",
+        "start_ms": 69740,
+        "end_ms": 69900
+      },
+      {
+        "word": "brightest",
+        "start_ms": 69900,
+        "end_ms": 70280
+      },
+      {
+        "word": "and",
+        "start_ms": 70280,
+        "end_ms": 70720
+      },
+      {
+        "word": "best.",
+        "start_ms": 70720,
+        "end_ms": 70960
+      }
+    ]
+  },
+  {
+    "start_ms": 71380,
+    "end_ms": 73880,
+    "text": "You know what I'm offering? You have to let them decide for themselves.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 71380,
+        "end_ms": 71540
+      },
+      {
+        "word": "know",
+        "start_ms": 71540,
+        "end_ms": 71600
+      },
+      {
+        "word": "what",
+        "start_ms": 71600,
+        "end_ms": 71700
+      },
+      {
+        "word": "I'm",
+        "start_ms": 71700,
+        "end_ms": 71860
+      },
+      {
+        "word": "offering?",
+        "start_ms": 71860,
+        "end_ms": 72160
+      },
+      {
+        "word": "You",
+        "start_ms": 72500,
+        "end_ms": 72600
+      },
+      {
+        "word": "have",
+        "start_ms": 72600,
+        "end_ms": 72680
+      },
+      {
+        "word": "to",
+        "start_ms": 72680,
+        "end_ms": 72800
+      },
+      {
+        "word": "let",
+        "start_ms": 72800,
+        "end_ms": 72920
+      },
+      {
+        "word": "them",
+        "start_ms": 72920,
+        "end_ms": 73080
+      },
+      {
+        "word": "decide",
+        "start_ms": 73080,
+        "end_ms": 73400
+      },
+      {
+        "word": "for",
+        "start_ms": 73400,
+        "end_ms": 73600
+      },
+      {
+        "word": "themselves.",
+        "start_ms": 73600,
+        "end_ms": 73880
+      }
+    ]
+  },
+  {
+    "start_ms": 74520,
+    "end_ms": 74680,
+    "text": "Money.",
+    "words": [
+      {
+        "word": "Money.",
+        "start_ms": 74520,
+        "end_ms": 74680
+      }
+    ]
+  },
+  {
+    "start_ms": 75080,
+    "end_ms": 76600,
+    "text": "Not just money. You remember.",
+    "words": [
+      {
+        "word": "Not",
+        "start_ms": 75080,
+        "end_ms": 75200
+      },
+      {
+        "word": "just",
+        "start_ms": 75200,
+        "end_ms": 75380
+      },
+      {
+        "word": "money.",
+        "start_ms": 75380,
+        "end_ms": 75660
+      },
+      {
+        "word": "You",
+        "start_ms": 76340,
+        "end_ms": 76420
+      },
+      {
+        "word": "remember.",
+        "start_ms": 76420,
+        "end_ms": 76600
+      }
+    ]
+  },
+  {
+    "start_ms": 77800,
+    "end_ms": 85660,
+    "text": "It's the chance to build cathedrals and tire cities, things that never existed, things that couldn't exist in the real world.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 77800,
+        "end_ms": 78320
+      },
+      {
+        "word": "the",
+        "start_ms": 78320,
+        "end_ms": 78840
+      },
+      {
+        "word": "chance",
+        "start_ms": 78840,
+        "end_ms": 79060
+      },
+      {
+        "word": "to",
+        "start_ms": 79060,
+        "end_ms": 79320
+      },
+      {
+        "word": "build",
+        "start_ms": 79320,
+        "end_ms": 79540
+      },
+      {
+        "word": "cathedrals",
+        "start_ms": 79540,
+        "end_ms": 80300
+      },
+      {
+        "word": "and",
+        "start_ms": 80300,
+        "end_ms": 80500
+      },
+      {
+        "word": "tire",
+        "start_ms": 80500,
+        "end_ms": 80780
+      },
+      {
+        "word": "cities,",
+        "start_ms": 80780,
+        "end_ms": 81120
+      },
+      {
+        "word": "things",
+        "start_ms": 81180,
+        "end_ms": 81560
+      },
+      {
+        "word": "that",
+        "start_ms": 81560,
+        "end_ms": 81760
+      },
+      {
+        "word": "never",
+        "start_ms": 81760,
+        "end_ms": 82040
+      },
+      {
+        "word": "existed,",
+        "start_ms": 82040,
+        "end_ms": 82380
+      },
+      {
+        "word": "things",
+        "start_ms": 82940,
+        "end_ms": 83260
+      },
+      {
+        "word": "that",
+        "start_ms": 83260,
+        "end_ms": 83540
+      },
+      {
+        "word": "couldn't",
+        "start_ms": 83540,
+        "end_ms": 84020
+      },
+      {
+        "word": "exist",
+        "start_ms": 84020,
+        "end_ms": 84380
+      },
+      {
+        "word": "in",
+        "start_ms": 84380,
+        "end_ms": 84840
+      },
+      {
+        "word": "the",
+        "start_ms": 84840,
+        "end_ms": 84980
+      },
+      {
+        "word": "real",
+        "start_ms": 84980,
+        "end_ms": 85220
+      },
+      {
+        "word": "world.",
+        "start_ms": 85220,
+        "end_ms": 85660
+      }
+    ]
+  },
+  {
+    "start_ms": 86360,
+    "end_ms": 91180,
+    "text": "So you want me to let someone else follow you into your fantasy?",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 86360,
+        "end_ms": 86620
+      },
+      {
+        "word": "you",
+        "start_ms": 86620,
+        "end_ms": 86800
+      },
+      {
+        "word": "want",
+        "start_ms": 86800,
+        "end_ms": 87320
+      },
+      {
+        "word": "me",
+        "start_ms": 87320,
+        "end_ms": 87520
+      },
+      {
+        "word": "to",
+        "start_ms": 87520,
+        "end_ms": 87680
+      },
+      {
+        "word": "let",
+        "start_ms": 87680,
+        "end_ms": 87840
+      },
+      {
+        "word": "someone",
+        "start_ms": 87840,
+        "end_ms": 88240
+      },
+      {
+        "word": "else",
+        "start_ms": 88240,
+        "end_ms": 88580
+      },
+      {
+        "word": "follow",
+        "start_ms": 88580,
+        "end_ms": 89960
+      },
+      {
+        "word": "you",
+        "start_ms": 89960,
+        "end_ms": 90340
+      },
+      {
+        "word": "into",
+        "start_ms": 90340,
+        "end_ms": 90660
+      },
+      {
+        "word": "your",
+        "start_ms": 90660,
+        "end_ms": 90900
+      },
+      {
+        "word": "fantasy?",
+        "start_ms": 90900,
+        "end_ms": 91180
+      }
+    ]
+  },
+  {
+    "start_ms": 91720,
+    "end_ms": 96740,
+    "text": "They don't actually come into the dream. They just, they just design the levels and teach them to the dreamers. That's all.",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 91720,
+        "end_ms": 91860
+      },
+      {
+        "word": "don't",
+        "start_ms": 91860,
+        "end_ms": 92060
+      },
+      {
+        "word": "actually",
+        "start_ms": 92060,
+        "end_ms": 92320
+      },
+      {
+        "word": "come",
+        "start_ms": 92320,
+        "end_ms": 92660
+      },
+      {
+        "word": "into",
+        "start_ms": 92660,
+        "end_ms": 92860
+      },
+      {
+        "word": "the",
+        "start_ms": 92860,
+        "end_ms": 93060
+      },
+      {
+        "word": "dream.",
+        "start_ms": 93060,
+        "end_ms": 93220
+      },
+      {
+        "word": "They",
+        "start_ms": 93440,
+        "end_ms": 93440
+      },
+      {
+        "word": "just,",
+        "start_ms": 93440,
+        "end_ms": 93640
+      },
+      {
+        "word": "they",
+        "start_ms": 93760,
+        "end_ms": 94240
+      },
+      {
+        "word": "just",
+        "start_ms": 94240,
+        "end_ms": 94380
+      },
+      {
+        "word": "design",
+        "start_ms": 94380,
+        "end_ms": 94680
+      },
+      {
+        "word": "the",
+        "start_ms": 94680,
+        "end_ms": 94920
+      },
+      {
+        "word": "levels",
+        "start_ms": 94920,
+        "end_ms": 95200
+      },
+      {
+        "word": "and",
+        "start_ms": 95200,
+        "end_ms": 95380
+      },
+      {
+        "word": "teach",
+        "start_ms": 95380,
+        "end_ms": 95560
+      },
+      {
+        "word": "them",
+        "start_ms": 95560,
+        "end_ms": 95780
+      },
+      {
+        "word": "to",
+        "start_ms": 95780,
+        "end_ms": 95900
+      },
+      {
+        "word": "the",
+        "start_ms": 95900,
+        "end_ms": 96000
+      },
+      {
+        "word": "dreamers.",
+        "start_ms": 96000,
+        "end_ms": 96300
+      },
+      {
+        "word": "That's",
+        "start_ms": 96460,
+        "end_ms": 96620
+      },
+      {
+        "word": "all.",
+        "start_ms": 96620,
+        "end_ms": 96740
+      }
+    ]
+  },
+  {
+    "start_ms": 97240,
+    "end_ms": 98120,
+    "text": "Design it yourself.",
+    "words": [
+      {
+        "word": "Design",
+        "start_ms": 97240,
+        "end_ms": 97680
+      },
+      {
+        "word": "it",
+        "start_ms": 97680,
+        "end_ms": 97940
+      },
+      {
+        "word": "yourself.",
+        "start_ms": 97940,
+        "end_ms": 98120
+      }
+    ]
+  },
+  {
+    "start_ms": 100980,
+    "end_ms": 102080,
+    "text": "Ma won't let me.",
+    "words": [
+      {
+        "word": "Ma",
+        "start_ms": 100980,
+        "end_ms": 101500
+      },
+      {
+        "word": "won't",
+        "start_ms": 101500,
+        "end_ms": 101780
+      },
+      {
+        "word": "let",
+        "start_ms": 101780,
+        "end_ms": 101900
+      },
+      {
+        "word": "me.",
+        "start_ms": 101900,
+        "end_ms": 102080
+      }
+    ]
+  },
+  {
+    "start_ms": 108700,
+    "end_ms": 110280,
+    "text": "Come back to reality, Tom.",
+    "words": [
+      {
+        "word": "Come",
+        "start_ms": 108700,
+        "end_ms": 109220
+      },
+      {
+        "word": "back",
+        "start_ms": 109220,
+        "end_ms": 109400
+      },
+      {
+        "word": "to",
+        "start_ms": 109400,
+        "end_ms": 109580
+      },
+      {
+        "word": "reality,",
+        "start_ms": 109580,
+        "end_ms": 109780
+      },
+      {
+        "word": "Tom.",
+        "start_ms": 110240,
+        "end_ms": 110280
+      }
+    ]
+  },
+  {
+    "start_ms": 112220,
+    "end_ms": 113700,
+    "text": "Please. Reality.",
+    "words": [
+      {
+        "word": "Please.",
+        "start_ms": 112220,
+        "end_ms": 112740
+      },
+      {
+        "word": "Reality.",
+        "start_ms": 113500,
+        "end_ms": 113700
+      }
+    ]
+  },
+  {
+    "start_ms": 115520,
+    "end_ms": 121160,
+    "text": "Those kids, your grandchildren, they're waiting for their father to come back home. That's their reality.",
+    "words": [
+      {
+        "word": "Those",
+        "start_ms": 115520,
+        "end_ms": 115640
+      },
+      {
+        "word": "kids,",
+        "start_ms": 115640,
+        "end_ms": 115960
+      },
+      {
+        "word": "your",
+        "start_ms": 116420,
+        "end_ms": 117000
+      },
+      {
+        "word": "grandchildren,",
+        "start_ms": 117000,
+        "end_ms": 117700
+      },
+      {
+        "word": "they're",
+        "start_ms": 118060,
+        "end_ms": 118480
+      },
+      {
+        "word": "waiting",
+        "start_ms": 118480,
+        "end_ms": 118760
+      },
+      {
+        "word": "for",
+        "start_ms": 118760,
+        "end_ms": 119080
+      },
+      {
+        "word": "their",
+        "start_ms": 119080,
+        "end_ms": 119220
+      },
+      {
+        "word": "father",
+        "start_ms": 119220,
+        "end_ms": 119500
+      },
+      {
+        "word": "to",
+        "start_ms": 119500,
+        "end_ms": 119720
+      },
+      {
+        "word": "come",
+        "start_ms": 119720,
+        "end_ms": 119880
+      },
+      {
+        "word": "back",
+        "start_ms": 119880,
+        "end_ms": 120100
+      },
+      {
+        "word": "home.",
+        "start_ms": 120100,
+        "end_ms": 120280
+      },
+      {
+        "word": "That's",
+        "start_ms": 120520,
+        "end_ms": 120660
+      },
+      {
+        "word": "their",
+        "start_ms": 120660,
+        "end_ms": 120860
+      },
+      {
+        "word": "reality.",
+        "start_ms": 120860,
+        "end_ms": 121160
+      }
+    ]
+  },
+  {
+    "start_ms": 122200,
+    "end_ms": 125680,
+    "text": "And this job, this last job, that's how I get there.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 122200,
+        "end_ms": 122220
+      },
+      {
+        "word": "this",
+        "start_ms": 122220,
+        "end_ms": 122380
+      },
+      {
+        "word": "job,",
+        "start_ms": 122380,
+        "end_ms": 122840
+      },
+      {
+        "word": "this",
+        "start_ms": 123060,
+        "end_ms": 123260
+      },
+      {
+        "word": "last",
+        "start_ms": 123260,
+        "end_ms": 123680
+      },
+      {
+        "word": "job,",
+        "start_ms": 123680,
+        "end_ms": 124240
+      },
+      {
+        "word": "that's",
+        "start_ms": 124600,
+        "end_ms": 125000
+      },
+      {
+        "word": "how",
+        "start_ms": 125000,
+        "end_ms": 125120
+      },
+      {
+        "word": "I",
+        "start_ms": 125120,
+        "end_ms": 125300
+      },
+      {
+        "word": "get",
+        "start_ms": 125300,
+        "end_ms": 125460
+      },
+      {
+        "word": "there.",
+        "start_ms": 125460,
+        "end_ms": 125680
+      }
+    ]
+  },
+  {
+    "start_ms": 126180,
+    "end_ms": 129320,
+    "text": "I would not be standing here if I knew any other way.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 126180,
+        "end_ms": 126300
+      },
+      {
+        "word": "would",
+        "start_ms": 126300,
+        "end_ms": 126480
+      },
+      {
+        "word": "not",
+        "start_ms": 126480,
+        "end_ms": 126700
+      },
+      {
+        "word": "be",
+        "start_ms": 126700,
+        "end_ms": 126960
+      },
+      {
+        "word": "standing",
+        "start_ms": 126960,
+        "end_ms": 127300
+      },
+      {
+        "word": "here",
+        "start_ms": 127300,
+        "end_ms": 127740
+      },
+      {
+        "word": "if",
+        "start_ms": 127740,
+        "end_ms": 127960
+      },
+      {
+        "word": "I",
+        "start_ms": 127960,
+        "end_ms": 128100
+      },
+      {
+        "word": "knew",
+        "start_ms": 128100,
+        "end_ms": 128300
+      },
+      {
+        "word": "any",
+        "start_ms": 128300,
+        "end_ms": 128640
+      },
+      {
+        "word": "other",
+        "start_ms": 128640,
+        "end_ms": 129040
+      },
+      {
+        "word": "way.",
+        "start_ms": 129040,
+        "end_ms": 129320
+      }
+    ]
+  },
+  {
+    "start_ms": 132500,
+    "end_ms": 135160,
+    "text": "I need an architect who's as good as I was.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 132500,
+        "end_ms": 133020
+      },
+      {
+        "word": "need",
+        "start_ms": 133020,
+        "end_ms": 133200
+      },
+      {
+        "word": "an",
+        "start_ms": 133200,
+        "end_ms": 133360
+      },
+      {
+        "word": "architect",
+        "start_ms": 133360,
+        "end_ms": 133720
+      },
+      {
+        "word": "who's",
+        "start_ms": 133720,
+        "end_ms": 134240
+      },
+      {
+        "word": "as",
+        "start_ms": 134240,
+        "end_ms": 134340
+      },
+      {
+        "word": "good",
+        "start_ms": 134340,
+        "end_ms": 134520
+      },
+      {
+        "word": "as",
+        "start_ms": 134520,
+        "end_ms": 134700
+      },
+      {
+        "word": "I",
+        "start_ms": 134700,
+        "end_ms": 134860
+      },
+      {
+        "word": "was.",
+        "start_ms": 134860,
+        "end_ms": 135160
+      }
+    ]
+  },
+  {
+    "start_ms": 139300,
+    "end_ms": 141100,
+    "text": "I've got somebody better.",
+    "words": [
+      {
+        "word": "I've",
+        "start_ms": 139300,
+        "end_ms": 140260
+      },
+      {
+        "word": "got",
+        "start_ms": 140260,
+        "end_ms": 140380
+      },
+      {
+        "word": "somebody",
+        "start_ms": 140380,
+        "end_ms": 140660
+      },
+      {
+        "word": "better.",
+        "start_ms": 140660,
+        "end_ms": 141100
+      }
+    ]
+  },
+  {
+    "start_ms": 141980,
+    "end_ms": 142740,
+    "text": "Ariakne?",
+    "words": [
+      {
+        "word": "Ariakne?",
+        "start_ms": 141980,
+        "end_ms": 142740
+      }
+    ]
+  }
+]

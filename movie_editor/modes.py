@@ -51,6 +51,23 @@ Answer with JSON only, no commentary:
 {"chapter_persons": ["..."], "beats": [{"cues": [first, last], "persons": [], "films": [], "mentioned_films": [], "visual_focus": "auto", "transition_to_next": false, "queries": [], "mood": "", "shot": "any", "archival": false}]}"""
 
 
+DOC_EXTERNAL_PROMPT = """You are a documentary editor for biographical, scandal, and behind-the-scenes Hollywood stories. The narration below mixes real-life events, press articles, interviews, and occasional films. Plan each beat prioritizing real archival photos, newsreels, interviews, and period stock B-roll over unrelated fiction movies.
+
+Rules:
+1. Group consecutive cues into tight visual beats of roughly 3-7 seconds (never longer than 10 seconds). Every cue belongs to exactly one beat, in order, no gaps, no overlaps.
+2. "persons": real people who should be visible (full names). Use [] if nobody specific fits or on cliffhanger teasers.
+3. "films": ONLY include titles from AVAILABLE FILMS when the narration is genuinely about a movie or the star's acting scene; leave [] for real-life biography, police/prison, newspaper/magazine, relationship, or behind-the-scenes beats so archival photos and stock B-roll can win cleanly.
+4. "mentioned_films": films/TV series named in the narration (title + year).
+5. "archival": true whenever the narration describes real-life events, press/magazines, mugshots, interviews, court/prison, or real-world biography needing photos/newsreels/stock B-roll.
+6. "visual_focus": "person" for portraits/reactions, "scene" for period environments/archives/newspapers/B-roll, "action" for movement, or "auto".
+7. "queries": 2-4 concise English visual queries describing real-world archival photos, portraits, period locations, objects, or documentary B-roll.
+8. "mood": one word. "shot": close-up | medium | wide | any. Vary framing across beats.
+9. "transition_to_next": true ONLY on chapter-ending teaser beats about the next unnamed star.
+
+Answer with JSON only, no commentary:
+{"chapter_persons": ["..."], "beats": [{"cues": [first, last], "persons": [], "films": [], "mentioned_films": [], "visual_focus": "auto", "transition_to_next": false, "queries": [], "mood": "", "shot": "any", "archival": true}]}"""
+
+
 @dataclass(frozen=True)
 class ModeProfile:
     name: str
@@ -167,6 +184,82 @@ MODES: dict[str, ModeProfile] = {
         segmentation=SegmentationConfig(),
         match=MatchConfig(),
         system_prompt=CLASSIC_PROMPT,
+    ),
+    "doc_external": ModeProfile(
+        name="doc_external",
+        description="Fast doc pacing (1.0-5.5s, 1.3-2.6s punchy sentence/clause cuts, moving scenes + up to 15% accent photos)",
+        segmentation=SegmentationConfig(
+            min_ms=1000,
+            max_ms=5500,
+            pref_low_ms=1300,
+            pref_high_ms=2600,
+            snap_window_ms=120,
+            start_cut_cost=0.0,
+            start_lead_ms=-150,  # +150ms reaction delay after voice starts a new sentence/beat
+            sentence_cut_cost=0.06,
+            clause_cut_cost=0.08,
+            pause_cut_cost=0.14,
+            line_cut_cost=0.90,
+            free_cut_cost=1.50,
+            length_weight=0.50,
+        ),
+        match=MatchConfig(
+            w_rel=0.56,
+            w_person=0.16,
+            w_film=0.08,
+            w_quality=0.04,
+            w_shot=0.06,
+            w_motion=0.08,
+            w_intent=0.18,
+            archival_newsreel_bonus=0.22,
+            prefer_archival_media=True,
+            person_hard_tier=False,
+            other_film_penalty=0.12,
+            photo_penalty=0.08,
+            max_photo_share=0.15,
+            photo_neighbour_penalty=0.50,
+            shot_rhythm_penalty=0.06,
+            micro_zoom_static=True,
+        ),
+        system_prompt=DOC_EXTERNAL_PROMPT,
+    ),
+    "memorial": ModeProfile(
+        name="memorial",
+        description="Cinematic Memorial Documentary (+150ms cut delay, narrator/dialogue/pause audio modes)",
+        segmentation=SegmentationConfig(
+            min_ms=1200,
+            max_ms=10000,
+            pref_low_ms=2000,
+            pref_high_ms=4800,
+            snap_window_ms=150,
+            start_cut_cost=0.0,
+            start_lead_ms=-150,
+            sentence_cut_cost=0.05,
+            clause_cut_cost=0.10,
+            pause_cut_cost=0.12,
+            line_cut_cost=0.80,
+            free_cut_cost=1.40,
+            length_weight=0.60,
+        ),
+        match=MatchConfig(
+            w_rel=0.54,
+            w_person=0.18,
+            w_film=0.12,
+            w_quality=0.06,
+            w_shot=0.06,
+            w_motion=0.08,
+            w_intent=0.16,
+            archival_newsreel_bonus=0.22,
+            prefer_archival_media=True,
+            person_hard_tier=False,
+            other_film_penalty=0.12,
+            photo_penalty=0.10,
+            max_photo_share=0.15,
+            photo_neighbour_penalty=0.50,
+            shot_rhythm_penalty=0.05,
+            micro_zoom_static=True,
+        ),
+        system_prompt=CINEMATIC_PROMPT,
     ),
 }
 

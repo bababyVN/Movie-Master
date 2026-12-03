@@ -78,6 +78,8 @@ def _add_render_args(p):
     p.add_argument("--no-master", action="store_true")
     p.add_argument("--mux-voice", type=Path, default=None,
                    help="optional audio file to mux into master_with_voice.mp4 after master concat")
+    p.add_argument("--burn-subs", type=Path, default=None,
+                   help="optional .srt or .ass file to burn into master_subtitled.mp4")
 
 
 def default_browser_profile() -> Path:
@@ -238,6 +240,21 @@ def _thumb_for_shot(extras):
     return resolve
 
 
+def _print_edit_notices(timeline: Timeline, beats, out_dir: Path, extras, pool=None) -> None:
+    from .report.html_report import write_edit_notices
+    notice_path, notices = write_edit_notices(
+        timeline, beats, out_dir,
+        subtitle_shots=getattr(extras, "subtitle_shots", None),
+        pool_shots=getattr(pool, "shots", None),
+    )
+    if notices:
+        print(f"edit notice: {len(notices)} clip(s) flagged for review -> {notice_path.name}")
+        for n in notices[:8]:
+            print(f"  - {n['clip']} @ {n['start']} [{', '.join(n['reasons'])}]: {n['query'] or n['narration'][:50]}")
+        if len(notices) > 8:
+            print(f"  ... and {len(notices) - 8} more in {notice_path.name}")
+
+
 def _run_vlm_rerank(args, assigner, extras, timeline: Timeline, beats) -> bool:
     """Run VLM contact-sheet reranker if enabled. Returns True when waiting for manual user answers."""
     from .match.vlm_rerank import RerankConfig, rerank_timeline
@@ -263,6 +280,8 @@ def _run_vlm_rerank(args, assigner, extras, timeline: Timeline, beats) -> bool:
     timeline.save(args.out)
     write_report(timeline, beats, args.out, thumb_resolver(extras, timeline.fps))
     write_missing(timeline, beats, args.out)
+    if not vstats.pending_sheets:
+        _print_edit_notices(timeline, beats, args.out, extras, assigner.pool)
     if vstats.pending_sheets:
         print("\nACTION NEEDED: AI Director contact sheets generated for manual review (free).")
         print("For each sheet below, upload sheet_XXX.jpg + paste prompt_XXX.txt into Gemini/ChatGPT,")
@@ -389,6 +408,8 @@ def cmd_run(args) -> int:
     if _run_vlm_rerank(args, assigner, extras, timeline, beats):
         print(f"report: {args.out / 'report.html'}")
         return EXIT_NEEDS_USER
+    if getattr(args, "vlm", "none") == "none":
+        _print_edit_notices(timeline, beats, args.out, extras, assigner.pool)
     print(f"report: {args.out / 'report.html'}")
     if args.no_render:
         return 0
@@ -594,12 +615,22 @@ def cmd_render(args, timeline: Timeline | None = None) -> int:
         print("master: concatenating clips")
         report["master"] = concat_master(timeline, args.out, settings)
         voice_to_mux = getattr(args, "mux_voice", None)
+        master_for_subs = args.out / "master_video.mp4"
         if report["master"].get("ok") and voice_to_mux:
             from .render import mux_voice
             out_voice = args.out / "master_with_voice.mp4"
             mux_voice(args.out / "master_video.mp4", Path(voice_to_mux), out_voice)
             report["master_with_voice"] = str(out_voice)
+            master_for_subs = out_voice
             print(f"voice mux: {out_voice}")
+        subs_path = getattr(args, "burn_subs", None)
+        if report["master"].get("ok") and subs_path:
+            from .render import burn_subtitles
+            out_subs = args.out / "master_subtitled.mp4"
+            burn_subtitles(master_for_subs, Path(subs_path), out_subs,
+                           width=timeline.width, height=timeline.height, crf=args.crf, preset=args.preset)
+            report["master_subtitled"] = str(out_subs)
+            print(f"subtitles: {out_subs}")
     atomic_write_text(args.out / "render_report.json", json.dumps(report, indent=1))
     print(json.dumps({k: v for k, v in report.items() if not k.endswith("_clips")}, indent=1))
     ok = report["failed"] == 0 and report["pending"] == 0 and rendered_frames == timeline.total_frames

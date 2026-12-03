@@ -1,0 +1,1664 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 9720,
+    "text": "Selena, the databases are full of calls, tips, and she's good, but the ground is",
+    "words": [
+      {
+        "word": "Selena,",
+        "start_ms": 0,
+        "end_ms": 980
+      },
+      {
+        "word": "the",
+        "start_ms": 1260,
+        "end_ms": 1420
+      },
+      {
+        "word": "databases",
+        "start_ms": 1420,
+        "end_ms": 2800
+      },
+      {
+        "word": "are",
+        "start_ms": 2800,
+        "end_ms": 3360
+      },
+      {
+        "word": "full",
+        "start_ms": 3360,
+        "end_ms": 3620
+      },
+      {
+        "word": "of",
+        "start_ms": 3620,
+        "end_ms": 3840
+      },
+      {
+        "word": "calls,",
+        "start_ms": 3840,
+        "end_ms": 4340
+      },
+      {
+        "word": "tips,",
+        "start_ms": 5340,
+        "end_ms": 5560
+      },
+      {
+        "word": "and",
+        "start_ms": 7400,
+        "end_ms": 7480
+      },
+      {
+        "word": "she's",
+        "start_ms": 7480,
+        "end_ms": 7820
+      },
+      {
+        "word": "good,",
+        "start_ms": 7820,
+        "end_ms": 8060
+      },
+      {
+        "word": "but",
+        "start_ms": 8660,
+        "end_ms": 8660
+      },
+      {
+        "word": "the",
+        "start_ms": 8660,
+        "end_ms": 8920
+      },
+      {
+        "word": "ground",
+        "start_ms": 8920,
+        "end_ms": 9540
+      },
+      {
+        "word": "is",
+        "start_ms": 9540,
+        "end_ms": 9720
+      }
+    ]
+  },
+  {
+    "start_ms": 9720,
+    "end_ms": 13660,
+    "text": "shrinking beneath her feet. We should send a place before she passes the",
+    "words": [
+      {
+        "word": "shrinking",
+        "start_ms": 9720,
+        "end_ms": 10000
+      },
+      {
+        "word": "beneath",
+        "start_ms": 10000,
+        "end_ms": 10480
+      },
+      {
+        "word": "her",
+        "start_ms": 10480,
+        "end_ms": 10760
+      },
+      {
+        "word": "feet.",
+        "start_ms": 10760,
+        "end_ms": 11040
+      },
+      {
+        "word": "We",
+        "start_ms": 11620,
+        "end_ms": 11660
+      },
+      {
+        "word": "should",
+        "start_ms": 11660,
+        "end_ms": 11820
+      },
+      {
+        "word": "send",
+        "start_ms": 11820,
+        "end_ms": 12040
+      },
+      {
+        "word": "a",
+        "start_ms": 12040,
+        "end_ms": 12180
+      },
+      {
+        "word": "place",
+        "start_ms": 12180,
+        "end_ms": 12360
+      },
+      {
+        "word": "before",
+        "start_ms": 12360,
+        "end_ms": 12940
+      },
+      {
+        "word": "she",
+        "start_ms": 12940,
+        "end_ms": 13120
+      },
+      {
+        "word": "passes",
+        "start_ms": 13120,
+        "end_ms": 13360
+      },
+      {
+        "word": "the",
+        "start_ms": 13360,
+        "end_ms": 13660
+      }
+    ]
+  },
+  {
+    "start_ms": 13660,
+    "end_ms": 18100,
+    "text": "purpose. She won't. She likes them too much, and they weren't what she was after.",
+    "words": [
+      {
+        "word": "purpose.",
+        "start_ms": 13660,
+        "end_ms": 13860
+      },
+      {
+        "word": "She",
+        "start_ms": 14360,
+        "end_ms": 14640
+      },
+      {
+        "word": "won't.",
+        "start_ms": 14640,
+        "end_ms": 14960
+      },
+      {
+        "word": "She",
+        "start_ms": 15260,
+        "end_ms": 15380
+      },
+      {
+        "word": "likes",
+        "start_ms": 15380,
+        "end_ms": 15540
+      },
+      {
+        "word": "them",
+        "start_ms": 15540,
+        "end_ms": 15740
+      },
+      {
+        "word": "too",
+        "start_ms": 15740,
+        "end_ms": 15900
+      },
+      {
+        "word": "much,",
+        "start_ms": 15900,
+        "end_ms": 16100
+      },
+      {
+        "word": "and",
+        "start_ms": 16440,
+        "end_ms": 16940
+      },
+      {
+        "word": "they",
+        "start_ms": 16940,
+        "end_ms": 17140
+      },
+      {
+        "word": "weren't",
+        "start_ms": 17140,
+        "end_ms": 17420
+      },
+      {
+        "word": "what",
+        "start_ms": 17420,
+        "end_ms": 17520
+      },
+      {
+        "word": "she",
+        "start_ms": 17520,
+        "end_ms": 17700
+      },
+      {
+        "word": "was",
+        "start_ms": 17700,
+        "end_ms": 17820
+      },
+      {
+        "word": "after.",
+        "start_ms": 17820,
+        "end_ms": 18100
+      }
+    ]
+  },
+  {
+    "start_ms": 18680,
+    "end_ms": 23160,
+    "text": "What was she after? My fingerprints. It was printed toner, it makes me graphite on",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 18680,
+        "end_ms": 18920
+      },
+      {
+        "word": "was",
+        "start_ms": 18920,
+        "end_ms": 19100
+      },
+      {
+        "word": "she",
+        "start_ms": 19100,
+        "end_ms": 19220
+      },
+      {
+        "word": "after?",
+        "start_ms": 19220,
+        "end_ms": 19360
+      },
+      {
+        "word": "My",
+        "start_ms": 19860,
+        "end_ms": 19960
+      },
+      {
+        "word": "fingerprints.",
+        "start_ms": 19960,
+        "end_ms": 20180
+      },
+      {
+        "word": "It",
+        "start_ms": 21140,
+        "end_ms": 21160
+      },
+      {
+        "word": "was",
+        "start_ms": 21160,
+        "end_ms": 21220
+      },
+      {
+        "word": "printed",
+        "start_ms": 21220,
+        "end_ms": 21420
+      },
+      {
+        "word": "toner,",
+        "start_ms": 21420,
+        "end_ms": 21900
+      },
+      {
+        "word": "it",
+        "start_ms": 22340,
+        "end_ms": 22340
+      },
+      {
+        "word": "makes",
+        "start_ms": 22340,
+        "end_ms": 22380
+      },
+      {
+        "word": "me",
+        "start_ms": 22380,
+        "end_ms": 22520
+      },
+      {
+        "word": "graphite",
+        "start_ms": 22520,
+        "end_ms": 22980
+      },
+      {
+        "word": "on",
+        "start_ms": 22980,
+        "end_ms": 23160
+      }
+    ]
+  },
+  {
+    "start_ms": 23160,
+    "end_ms": 28200,
+    "text": "the safe, gives a good pull and it's untraceable. Fascinating, you two should",
+    "words": [
+      {
+        "word": "the",
+        "start_ms": 23160,
+        "end_ms": 23280
+      },
+      {
+        "word": "safe,",
+        "start_ms": 23280,
+        "end_ms": 23520
+      },
+      {
+        "word": "gives",
+        "start_ms": 24260,
+        "end_ms": 24420
+      },
+      {
+        "word": "a",
+        "start_ms": 24420,
+        "end_ms": 24600
+      },
+      {
+        "word": "good",
+        "start_ms": 24600,
+        "end_ms": 24740
+      },
+      {
+        "word": "pull",
+        "start_ms": 24740,
+        "end_ms": 25040
+      },
+      {
+        "word": "and",
+        "start_ms": 25040,
+        "end_ms": 25480
+      },
+      {
+        "word": "it's",
+        "start_ms": 25480,
+        "end_ms": 25880
+      },
+      {
+        "word": "untraceable.",
+        "start_ms": 25880,
+        "end_ms": 26400
+      },
+      {
+        "word": "Fascinating,",
+        "start_ms": 27000,
+        "end_ms": 27320
+      },
+      {
+        "word": "you",
+        "start_ms": 27700,
+        "end_ms": 27760
+      },
+      {
+        "word": "two",
+        "start_ms": 27760,
+        "end_ms": 27960
+      },
+      {
+        "word": "should",
+        "start_ms": 27960,
+        "end_ms": 28210
+      }
+    ]
+  },
+  {
+    "start_ms": 28210,
+    "end_ms": 31330,
+    "text": "exchange notes over coffee. So now you're trying to set me up with a",
+    "words": [
+      {
+        "word": "exchange",
+        "start_ms": 28210,
+        "end_ms": 28550
+      },
+      {
+        "word": "notes",
+        "start_ms": 28550,
+        "end_ms": 28990
+      },
+      {
+        "word": "over",
+        "start_ms": 28990,
+        "end_ms": 29350
+      },
+      {
+        "word": "coffee.",
+        "start_ms": 29350,
+        "end_ms": 29630
+      },
+      {
+        "word": "So",
+        "start_ms": 29990,
+        "end_ms": 30070
+      },
+      {
+        "word": "now",
+        "start_ms": 30070,
+        "end_ms": 30230
+      },
+      {
+        "word": "you're",
+        "start_ms": 30230,
+        "end_ms": 30370
+      },
+      {
+        "word": "trying",
+        "start_ms": 30370,
+        "end_ms": 30550
+      },
+      {
+        "word": "to",
+        "start_ms": 30550,
+        "end_ms": 30670
+      },
+      {
+        "word": "set",
+        "start_ms": 30670,
+        "end_ms": 30810
+      },
+      {
+        "word": "me",
+        "start_ms": 30810,
+        "end_ms": 30970
+      },
+      {
+        "word": "up",
+        "start_ms": 30970,
+        "end_ms": 31090
+      },
+      {
+        "word": "with",
+        "start_ms": 31090,
+        "end_ms": 31250
+      },
+      {
+        "word": "a",
+        "start_ms": 31250,
+        "end_ms": 31330
+      }
+    ]
+  },
+  {
+    "start_ms": 31330,
+    "end_ms": 35350,
+    "text": "jawfeed? At this point I set you up with a chimpanzee if it brought you back to the",
+    "words": [
+      {
+        "word": "jawfeed?",
+        "start_ms": 31330,
+        "end_ms": 31770
+      },
+      {
+        "word": "At",
+        "start_ms": 31990,
+        "end_ms": 32090
+      },
+      {
+        "word": "this",
+        "start_ms": 32090,
+        "end_ms": 32230
+      },
+      {
+        "word": "point",
+        "start_ms": 32230,
+        "end_ms": 32490
+      },
+      {
+        "word": "I",
+        "start_ms": 32490,
+        "end_ms": 32710
+      },
+      {
+        "word": "set",
+        "start_ms": 32710,
+        "end_ms": 32870
+      },
+      {
+        "word": "you",
+        "start_ms": 32870,
+        "end_ms": 33050
+      },
+      {
+        "word": "up",
+        "start_ms": 33050,
+        "end_ms": 33130
+      },
+      {
+        "word": "with",
+        "start_ms": 33130,
+        "end_ms": 33250
+      },
+      {
+        "word": "a",
+        "start_ms": 33250,
+        "end_ms": 33310
+      },
+      {
+        "word": "chimpanzee",
+        "start_ms": 33310,
+        "end_ms": 34130
+      },
+      {
+        "word": "if",
+        "start_ms": 34130,
+        "end_ms": 34410
+      },
+      {
+        "word": "it",
+        "start_ms": 34410,
+        "end_ms": 34490
+      },
+      {
+        "word": "brought",
+        "start_ms": 34490,
+        "end_ms": 34630
+      },
+      {
+        "word": "you",
+        "start_ms": 34630,
+        "end_ms": 34870
+      },
+      {
+        "word": "back",
+        "start_ms": 34870,
+        "end_ms": 35070
+      },
+      {
+        "word": "to",
+        "start_ms": 35070,
+        "end_ms": 35250
+      },
+      {
+        "word": "the",
+        "start_ms": 35250,
+        "end_ms": 35350
+      }
+    ]
+  },
+  {
+    "start_ms": 35350,
+    "end_ms": 41890,
+    "text": "world. There's nothing out there for me. And that's the problem. You hung up your",
+    "words": [
+      {
+        "word": "world.",
+        "start_ms": 35350,
+        "end_ms": 35590
+      },
+      {
+        "word": "There's",
+        "start_ms": 36830,
+        "end_ms": 37230
+      },
+      {
+        "word": "nothing",
+        "start_ms": 37230,
+        "end_ms": 37550
+      },
+      {
+        "word": "out",
+        "start_ms": 37550,
+        "end_ms": 37870
+      },
+      {
+        "word": "there",
+        "start_ms": 37870,
+        "end_ms": 38230
+      },
+      {
+        "word": "for",
+        "start_ms": 38230,
+        "end_ms": 38590
+      },
+      {
+        "word": "me.",
+        "start_ms": 38590,
+        "end_ms": 38890
+      },
+      {
+        "word": "And",
+        "start_ms": 39430,
+        "end_ms": 39630
+      },
+      {
+        "word": "that's",
+        "start_ms": 39630,
+        "end_ms": 39830
+      },
+      {
+        "word": "the",
+        "start_ms": 39830,
+        "end_ms": 39930
+      },
+      {
+        "word": "problem.",
+        "start_ms": 39930,
+        "end_ms": 40190
+      },
+      {
+        "word": "You",
+        "start_ms": 41050,
+        "end_ms": 41330
+      },
+      {
+        "word": "hung",
+        "start_ms": 41330,
+        "end_ms": 41510
+      },
+      {
+        "word": "up",
+        "start_ms": 41510,
+        "end_ms": 41710
+      },
+      {
+        "word": "your",
+        "start_ms": 41710,
+        "end_ms": 41890
+      }
+    ]
+  },
+  {
+    "start_ms": 41890,
+    "end_ms": 45930,
+    "text": "cape and your cow, but you didn't move on. You never went to find a life, to find",
+    "words": [
+      {
+        "word": "cape",
+        "start_ms": 41890,
+        "end_ms": 42090
+      },
+      {
+        "word": "and",
+        "start_ms": 42090,
+        "end_ms": 42270
+      },
+      {
+        "word": "your",
+        "start_ms": 42270,
+        "end_ms": 42410
+      },
+      {
+        "word": "cow,",
+        "start_ms": 42410,
+        "end_ms": 42610
+      },
+      {
+        "word": "but",
+        "start_ms": 42710,
+        "end_ms": 42790
+      },
+      {
+        "word": "you",
+        "start_ms": 42790,
+        "end_ms": 42930
+      },
+      {
+        "word": "didn't",
+        "start_ms": 42930,
+        "end_ms": 43210
+      },
+      {
+        "word": "move",
+        "start_ms": 43210,
+        "end_ms": 43450
+      },
+      {
+        "word": "on.",
+        "start_ms": 43450,
+        "end_ms": 43650
+      },
+      {
+        "word": "You",
+        "start_ms": 43870,
+        "end_ms": 43870
+      },
+      {
+        "word": "never",
+        "start_ms": 43870,
+        "end_ms": 44030
+      },
+      {
+        "word": "went",
+        "start_ms": 44030,
+        "end_ms": 44250
+      },
+      {
+        "word": "to",
+        "start_ms": 44250,
+        "end_ms": 44390
+      },
+      {
+        "word": "find",
+        "start_ms": 44390,
+        "end_ms": 44650
+      },
+      {
+        "word": "a",
+        "start_ms": 44650,
+        "end_ms": 44790
+      },
+      {
+        "word": "life,",
+        "start_ms": 44790,
+        "end_ms": 45010
+      },
+      {
+        "word": "to",
+        "start_ms": 45470,
+        "end_ms": 45630
+      },
+      {
+        "word": "find",
+        "start_ms": 45630,
+        "end_ms": 45930
+      }
+    ]
+  },
+  {
+    "start_ms": 45930,
+    "end_ms": 52990,
+    "text": "somehow friend. I did find someone. I know, and you lost them, but that's all part of",
+    "words": [
+      {
+        "word": "somehow",
+        "start_ms": 45930,
+        "end_ms": 46430
+      },
+      {
+        "word": "friend.",
+        "start_ms": 46430,
+        "end_ms": 46890
+      },
+      {
+        "word": "I",
+        "start_ms": 48450,
+        "end_ms": 48850
+      },
+      {
+        "word": "did",
+        "start_ms": 48850,
+        "end_ms": 49070
+      },
+      {
+        "word": "find",
+        "start_ms": 49070,
+        "end_ms": 49430
+      },
+      {
+        "word": "someone.",
+        "start_ms": 49430,
+        "end_ms": 49730
+      },
+      {
+        "word": "I",
+        "start_ms": 50470,
+        "end_ms": 50870
+      },
+      {
+        "word": "know,",
+        "start_ms": 50870,
+        "end_ms": 51010
+      },
+      {
+        "word": "and",
+        "start_ms": 51210,
+        "end_ms": 51310
+      },
+      {
+        "word": "you",
+        "start_ms": 51310,
+        "end_ms": 51490
+      },
+      {
+        "word": "lost",
+        "start_ms": 51490,
+        "end_ms": 51690
+      },
+      {
+        "word": "them,",
+        "start_ms": 51690,
+        "end_ms": 51950
+      },
+      {
+        "word": "but",
+        "start_ms": 52050,
+        "end_ms": 52190
+      },
+      {
+        "word": "that's",
+        "start_ms": 52190,
+        "end_ms": 52410
+      },
+      {
+        "word": "all",
+        "start_ms": 52410,
+        "end_ms": 52550
+      },
+      {
+        "word": "part",
+        "start_ms": 52550,
+        "end_ms": 52790
+      },
+      {
+        "word": "of",
+        "start_ms": 52790,
+        "end_ms": 52990
+      }
+    ]
+  },
+  {
+    "start_ms": 52990,
+    "end_ms": 57450,
+    "text": "living, sir. But you're not living. You're just waiting, hoping for things to go bad",
+    "words": [
+      {
+        "word": "living,",
+        "start_ms": 52990,
+        "end_ms": 53190
+      },
+      {
+        "word": "sir.",
+        "start_ms": 53190,
+        "end_ms": 53450
+      },
+      {
+        "word": "But",
+        "start_ms": 54110,
+        "end_ms": 54510
+      },
+      {
+        "word": "you're",
+        "start_ms": 54510,
+        "end_ms": 54750
+      },
+      {
+        "word": "not",
+        "start_ms": 54750,
+        "end_ms": 54910
+      },
+      {
+        "word": "living.",
+        "start_ms": 54910,
+        "end_ms": 55130
+      },
+      {
+        "word": "You're",
+        "start_ms": 55390,
+        "end_ms": 55470
+      },
+      {
+        "word": "just",
+        "start_ms": 55470,
+        "end_ms": 55690
+      },
+      {
+        "word": "waiting,",
+        "start_ms": 55690,
+        "end_ms": 55950
+      },
+      {
+        "word": "hoping",
+        "start_ms": 56330,
+        "end_ms": 56490
+      },
+      {
+        "word": "for",
+        "start_ms": 56490,
+        "end_ms": 56690
+      },
+      {
+        "word": "things",
+        "start_ms": 56690,
+        "end_ms": 56910
+      },
+      {
+        "word": "to",
+        "start_ms": 56910,
+        "end_ms": 57070
+      },
+      {
+        "word": "go",
+        "start_ms": 57070,
+        "end_ms": 57190
+      },
+      {
+        "word": "bad",
+        "start_ms": 57190,
+        "end_ms": 57450
+      }
+    ]
+  },
+  {
+    "start_ms": 57450,
+    "end_ms": 64410,
+    "text": "again. Remember when you left Gotham, before all this, before Batman, you were",
+    "words": [
+      {
+        "word": "again.",
+        "start_ms": 57450,
+        "end_ms": 57710
+      },
+      {
+        "word": "Remember",
+        "start_ms": 58510,
+        "end_ms": 58990
+      },
+      {
+        "word": "when",
+        "start_ms": 58990,
+        "end_ms": 59270
+      },
+      {
+        "word": "you",
+        "start_ms": 59270,
+        "end_ms": 59390
+      },
+      {
+        "word": "left",
+        "start_ms": 59390,
+        "end_ms": 59570
+      },
+      {
+        "word": "Gotham,",
+        "start_ms": 59570,
+        "end_ms": 59770
+      },
+      {
+        "word": "before",
+        "start_ms": 60290,
+        "end_ms": 60550
+      },
+      {
+        "word": "all",
+        "start_ms": 60550,
+        "end_ms": 60830
+      },
+      {
+        "word": "this,",
+        "start_ms": 60830,
+        "end_ms": 61010
+      },
+      {
+        "word": "before",
+        "start_ms": 61550,
+        "end_ms": 62130
+      },
+      {
+        "word": "Batman,",
+        "start_ms": 62130,
+        "end_ms": 62450
+      },
+      {
+        "word": "you",
+        "start_ms": 62950,
+        "end_ms": 64330
+      },
+      {
+        "word": "were",
+        "start_ms": 64330,
+        "end_ms": 64410
+      }
+    ]
+  },
+  {
+    "start_ms": 64410,
+    "end_ms": 70250,
+    "text": "gone seven years. Seven years I waited, hoping that you wouldn't come back. Every",
+    "words": [
+      {
+        "word": "gone",
+        "start_ms": 64410,
+        "end_ms": 64530
+      },
+      {
+        "word": "seven",
+        "start_ms": 64530,
+        "end_ms": 64790
+      },
+      {
+        "word": "years.",
+        "start_ms": 64790,
+        "end_ms": 65110
+      },
+      {
+        "word": "Seven",
+        "start_ms": 65350,
+        "end_ms": 65610
+      },
+      {
+        "word": "years",
+        "start_ms": 65610,
+        "end_ms": 66010
+      },
+      {
+        "word": "I",
+        "start_ms": 66010,
+        "end_ms": 66410
+      },
+      {
+        "word": "waited,",
+        "start_ms": 66410,
+        "end_ms": 66750
+      },
+      {
+        "word": "hoping",
+        "start_ms": 67070,
+        "end_ms": 67450
+      },
+      {
+        "word": "that",
+        "start_ms": 67450,
+        "end_ms": 67950
+      },
+      {
+        "word": "you",
+        "start_ms": 67950,
+        "end_ms": 68090
+      },
+      {
+        "word": "wouldn't",
+        "start_ms": 68090,
+        "end_ms": 68410
+      },
+      {
+        "word": "come",
+        "start_ms": 68410,
+        "end_ms": 68590
+      },
+      {
+        "word": "back.",
+        "start_ms": 68590,
+        "end_ms": 68830
+      },
+      {
+        "word": "Every",
+        "start_ms": 69710,
+        "end_ms": 70250
+      }
+    ]
+  },
+  {
+    "start_ms": 70250,
+    "end_ms": 76330,
+    "text": "year I took a holiday. I went to Florence, this cafe on the banks of the island. Every",
+    "words": [
+      {
+        "word": "year",
+        "start_ms": 70250,
+        "end_ms": 70530
+      },
+      {
+        "word": "I",
+        "start_ms": 70530,
+        "end_ms": 71610
+      },
+      {
+        "word": "took",
+        "start_ms": 71610,
+        "end_ms": 71770
+      },
+      {
+        "word": "a",
+        "start_ms": 71770,
+        "end_ms": 71930
+      },
+      {
+        "word": "holiday.",
+        "start_ms": 71930,
+        "end_ms": 72150
+      },
+      {
+        "word": "I",
+        "start_ms": 72530,
+        "end_ms": 72530
+      },
+      {
+        "word": "went",
+        "start_ms": 72530,
+        "end_ms": 72830
+      },
+      {
+        "word": "to",
+        "start_ms": 72830,
+        "end_ms": 72970
+      },
+      {
+        "word": "Florence,",
+        "start_ms": 72970,
+        "end_ms": 73290
+      },
+      {
+        "word": "this",
+        "start_ms": 73290,
+        "end_ms": 73510
+      },
+      {
+        "word": "cafe",
+        "start_ms": 73510,
+        "end_ms": 74130
+      },
+      {
+        "word": "on",
+        "start_ms": 74130,
+        "end_ms": 75050
+      },
+      {
+        "word": "the",
+        "start_ms": 75050,
+        "end_ms": 75170
+      },
+      {
+        "word": "banks",
+        "start_ms": 75170,
+        "end_ms": 75370
+      },
+      {
+        "word": "of",
+        "start_ms": 75370,
+        "end_ms": 75550
+      },
+      {
+        "word": "the",
+        "start_ms": 75550,
+        "end_ms": 75670
+      },
+      {
+        "word": "island.",
+        "start_ms": 75670,
+        "end_ms": 75830
+      },
+      {
+        "word": "Every",
+        "start_ms": 76130,
+        "end_ms": 76330
+      }
+    ]
+  },
+  {
+    "start_ms": 76330,
+    "end_ms": 83990,
+    "text": "fine evening I'd sit there and order a fernie banker. I had this fantasy that I",
+    "words": [
+      {
+        "word": "fine",
+        "start_ms": 76330,
+        "end_ms": 76550
+      },
+      {
+        "word": "evening",
+        "start_ms": 76550,
+        "end_ms": 76810
+      },
+      {
+        "word": "I'd",
+        "start_ms": 76810,
+        "end_ms": 77190
+      },
+      {
+        "word": "sit",
+        "start_ms": 77190,
+        "end_ms": 77330
+      },
+      {
+        "word": "there",
+        "start_ms": 77330,
+        "end_ms": 77570
+      },
+      {
+        "word": "and",
+        "start_ms": 77570,
+        "end_ms": 77750
+      },
+      {
+        "word": "order",
+        "start_ms": 77750,
+        "end_ms": 77950
+      },
+      {
+        "word": "a",
+        "start_ms": 77950,
+        "end_ms": 78290
+      },
+      {
+        "word": "fernie",
+        "start_ms": 78290,
+        "end_ms": 78650
+      },
+      {
+        "word": "banker.",
+        "start_ms": 78650,
+        "end_ms": 78830
+      },
+      {
+        "word": "I",
+        "start_ms": 79990,
+        "end_ms": 80530
+      },
+      {
+        "word": "had",
+        "start_ms": 80530,
+        "end_ms": 80650
+      },
+      {
+        "word": "this",
+        "start_ms": 80650,
+        "end_ms": 80830
+      },
+      {
+        "word": "fantasy",
+        "start_ms": 80830,
+        "end_ms": 81110
+      },
+      {
+        "word": "that",
+        "start_ms": 81110,
+        "end_ms": 83850
+      },
+      {
+        "word": "I",
+        "start_ms": 83850,
+        "end_ms": 83990
+      }
+    ]
+  },
+  {
+    "start_ms": 83990,
+    "end_ms": 92190,
+    "text": "would look across the tables and I'd see you there with a wife, maybe a couple of",
+    "words": [
+      {
+        "word": "would",
+        "start_ms": 83990,
+        "end_ms": 84130
+      },
+      {
+        "word": "look",
+        "start_ms": 84130,
+        "end_ms": 84610
+      },
+      {
+        "word": "across",
+        "start_ms": 84610,
+        "end_ms": 84930
+      },
+      {
+        "word": "the",
+        "start_ms": 84930,
+        "end_ms": 85150
+      },
+      {
+        "word": "tables",
+        "start_ms": 85150,
+        "end_ms": 85490
+      },
+      {
+        "word": "and",
+        "start_ms": 85490,
+        "end_ms": 87230
+      },
+      {
+        "word": "I'd",
+        "start_ms": 87230,
+        "end_ms": 87410
+      },
+      {
+        "word": "see",
+        "start_ms": 87410,
+        "end_ms": 87550
+      },
+      {
+        "word": "you",
+        "start_ms": 87550,
+        "end_ms": 87810
+      },
+      {
+        "word": "there",
+        "start_ms": 87810,
+        "end_ms": 88010
+      },
+      {
+        "word": "with",
+        "start_ms": 88010,
+        "end_ms": 89250
+      },
+      {
+        "word": "a",
+        "start_ms": 89250,
+        "end_ms": 89370
+      },
+      {
+        "word": "wife,",
+        "start_ms": 89370,
+        "end_ms": 90250
+      },
+      {
+        "word": "maybe",
+        "start_ms": 90690,
+        "end_ms": 90930
+      },
+      {
+        "word": "a",
+        "start_ms": 90930,
+        "end_ms": 91310
+      },
+      {
+        "word": "couple",
+        "start_ms": 91310,
+        "end_ms": 92070
+      },
+      {
+        "word": "of",
+        "start_ms": 92070,
+        "end_ms": 92190
+      }
+    ]
+  },
+  {
+    "start_ms": 92190,
+    "end_ms": 102230,
+    "text": "kids. You wouldn't say anything to me, nor me to you. But we both know that you'd",
+    "words": [
+      {
+        "word": "kids.",
+        "start_ms": 92190,
+        "end_ms": 92430
+      },
+      {
+        "word": "You",
+        "start_ms": 94170,
+        "end_ms": 94710
+      },
+      {
+        "word": "wouldn't",
+        "start_ms": 94710,
+        "end_ms": 94930
+      },
+      {
+        "word": "say",
+        "start_ms": 94930,
+        "end_ms": 95110
+      },
+      {
+        "word": "anything",
+        "start_ms": 95110,
+        "end_ms": 95290
+      },
+      {
+        "word": "to",
+        "start_ms": 95290,
+        "end_ms": 95570
+      },
+      {
+        "word": "me,",
+        "start_ms": 95570,
+        "end_ms": 95730
+      },
+      {
+        "word": "nor",
+        "start_ms": 96070,
+        "end_ms": 96950
+      },
+      {
+        "word": "me",
+        "start_ms": 96950,
+        "end_ms": 97110
+      },
+      {
+        "word": "to",
+        "start_ms": 97110,
+        "end_ms": 97270
+      },
+      {
+        "word": "you.",
+        "start_ms": 97270,
+        "end_ms": 97470
+      },
+      {
+        "word": "But",
+        "start_ms": 99390,
+        "end_ms": 99930
+      },
+      {
+        "word": "we",
+        "start_ms": 99930,
+        "end_ms": 100110
+      },
+      {
+        "word": "both",
+        "start_ms": 100110,
+        "end_ms": 100350
+      },
+      {
+        "word": "know",
+        "start_ms": 100350,
+        "end_ms": 100630
+      },
+      {
+        "word": "that",
+        "start_ms": 100630,
+        "end_ms": 101950
+      },
+      {
+        "word": "you'd",
+        "start_ms": 101950,
+        "end_ms": 102230
+      }
+    ]
+  },
+  {
+    "start_ms": 102230,
+    "end_ms": 114090,
+    "text": "made it. That you were happy. I never wanted you to come back to Gotham. I always",
+    "words": [
+      {
+        "word": "made",
+        "start_ms": 102230,
+        "end_ms": 102410
+      },
+      {
+        "word": "it.",
+        "start_ms": 102410,
+        "end_ms": 102530
+      },
+      {
+        "word": "That",
+        "start_ms": 104270,
+        "end_ms": 104570
+      },
+      {
+        "word": "you",
+        "start_ms": 104570,
+        "end_ms": 104690
+      },
+      {
+        "word": "were",
+        "start_ms": 104690,
+        "end_ms": 104830
+      },
+      {
+        "word": "happy.",
+        "start_ms": 104830,
+        "end_ms": 105030
+      },
+      {
+        "word": "I",
+        "start_ms": 108550,
+        "end_ms": 108990
+      },
+      {
+        "word": "never",
+        "start_ms": 108990,
+        "end_ms": 109130
+      },
+      {
+        "word": "wanted",
+        "start_ms": 109130,
+        "end_ms": 109410
+      },
+      {
+        "word": "you",
+        "start_ms": 109410,
+        "end_ms": 109730
+      },
+      {
+        "word": "to",
+        "start_ms": 109730,
+        "end_ms": 110930
+      },
+      {
+        "word": "come",
+        "start_ms": 110930,
+        "end_ms": 111090
+      },
+      {
+        "word": "back",
+        "start_ms": 111090,
+        "end_ms": 111310
+      },
+      {
+        "word": "to",
+        "start_ms": 111310,
+        "end_ms": 111450
+      },
+      {
+        "word": "Gotham.",
+        "start_ms": 111450,
+        "end_ms": 111630
+      },
+      {
+        "word": "I",
+        "start_ms": 113470,
+        "end_ms": 113910
+      },
+      {
+        "word": "always",
+        "start_ms": 113910,
+        "end_ms": 114090
+      }
+    ]
+  },
+  {
+    "start_ms": 114090,
+    "end_ms": 118790,
+    "text": "knew there was nothing here for you, except pain and tragedy. And I wanted",
+    "words": [
+      {
+        "word": "knew",
+        "start_ms": 114090,
+        "end_ms": 114310
+      },
+      {
+        "word": "there",
+        "start_ms": 114310,
+        "end_ms": 114470
+      },
+      {
+        "word": "was",
+        "start_ms": 114470,
+        "end_ms": 114590
+      },
+      {
+        "word": "nothing",
+        "start_ms": 114590,
+        "end_ms": 114890
+      },
+      {
+        "word": "here",
+        "start_ms": 114890,
+        "end_ms": 115170
+      },
+      {
+        "word": "for",
+        "start_ms": 115170,
+        "end_ms": 115330
+      },
+      {
+        "word": "you,",
+        "start_ms": 115330,
+        "end_ms": 115510
+      },
+      {
+        "word": "except",
+        "start_ms": 115730,
+        "end_ms": 115890
+      },
+      {
+        "word": "pain",
+        "start_ms": 115890,
+        "end_ms": 116250
+      },
+      {
+        "word": "and",
+        "start_ms": 116250,
+        "end_ms": 117210
+      },
+      {
+        "word": "tragedy.",
+        "start_ms": 117210,
+        "end_ms": 117570
+      },
+      {
+        "word": "And",
+        "start_ms": 118490,
+        "end_ms": 118570
+      },
+      {
+        "word": "I",
+        "start_ms": 118570,
+        "end_ms": 118650
+      },
+      {
+        "word": "wanted",
+        "start_ms": 118650,
+        "end_ms": 118790
+      }
+    ]
+  },
+  {
+    "start_ms": 118790,
+    "end_ms": 120470,
+    "text": "something more for you than that.",
+    "words": [
+      {
+        "word": "something",
+        "start_ms": 118790,
+        "end_ms": 119150
+      },
+      {
+        "word": "more",
+        "start_ms": 119150,
+        "end_ms": 119570
+      },
+      {
+        "word": "for",
+        "start_ms": 119570,
+        "end_ms": 119870
+      },
+      {
+        "word": "you",
+        "start_ms": 119870,
+        "end_ms": 120050
+      },
+      {
+        "word": "than",
+        "start_ms": 120050,
+        "end_ms": 120270
+      },
+      {
+        "word": "that.",
+        "start_ms": 120270,
+        "end_ms": 120470
+      }
+    ]
+  },
+  {
+    "start_ms": 125710,
+    "end_ms": 126850,
+    "text": "I still do.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 125710,
+        "end_ms": 126150
+      },
+      {
+        "word": "still",
+        "start_ms": 126150,
+        "end_ms": 126590
+      },
+      {
+        "word": "do.",
+        "start_ms": 126590,
+        "end_ms": 126850
+      }
+    ]
+  }
+]

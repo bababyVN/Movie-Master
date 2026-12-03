@@ -1,0 +1,2062 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 5140,
+    "text": "You've got the basic layout, book store, cafe, almost everything else is here too.",
+    "words": [
+      {
+        "word": "You've",
+        "start_ms": 0,
+        "end_ms": 520
+      },
+      {
+        "word": "got",
+        "start_ms": 520,
+        "end_ms": 620
+      },
+      {
+        "word": "the",
+        "start_ms": 620,
+        "end_ms": 780
+      },
+      {
+        "word": "basic",
+        "start_ms": 780,
+        "end_ms": 1060
+      },
+      {
+        "word": "layout,",
+        "start_ms": 1060,
+        "end_ms": 1440
+      },
+      {
+        "word": "book",
+        "start_ms": 1960,
+        "end_ms": 2180
+      },
+      {
+        "word": "store,",
+        "start_ms": 2180,
+        "end_ms": 2500
+      },
+      {
+        "word": "cafe,",
+        "start_ms": 3000,
+        "end_ms": 3280
+      },
+      {
+        "word": "almost",
+        "start_ms": 3960,
+        "end_ms": 3960
+      },
+      {
+        "word": "everything",
+        "start_ms": 3960,
+        "end_ms": 4260
+      },
+      {
+        "word": "else",
+        "start_ms": 4260,
+        "end_ms": 4560
+      },
+      {
+        "word": "is",
+        "start_ms": 4560,
+        "end_ms": 4740
+      },
+      {
+        "word": "here",
+        "start_ms": 4740,
+        "end_ms": 4940
+      },
+      {
+        "word": "too.",
+        "start_ms": 4940,
+        "end_ms": 5140
+      }
+    ]
+  },
+  {
+    "start_ms": 5560,
+    "end_ms": 6300,
+    "text": "Who are the people?",
+    "words": [
+      {
+        "word": "Who",
+        "start_ms": 5560,
+        "end_ms": 5780
+      },
+      {
+        "word": "are",
+        "start_ms": 5780,
+        "end_ms": 5860
+      },
+      {
+        "word": "the",
+        "start_ms": 5860,
+        "end_ms": 5960
+      },
+      {
+        "word": "people?",
+        "start_ms": 5960,
+        "end_ms": 6300
+      }
+    ]
+  },
+  {
+    "start_ms": 6700,
+    "end_ms": 7780,
+    "text": "Projections in my subconscious.",
+    "words": [
+      {
+        "word": "Projections",
+        "start_ms": 6700,
+        "end_ms": 7180
+      },
+      {
+        "word": "in",
+        "start_ms": 7180,
+        "end_ms": 7300
+      },
+      {
+        "word": "my",
+        "start_ms": 7300,
+        "end_ms": 7440
+      },
+      {
+        "word": "subconscious.",
+        "start_ms": 7440,
+        "end_ms": 7780
+      }
+    ]
+  },
+  {
+    "start_ms": 8560,
+    "end_ms": 8960,
+    "text": "Yours?",
+    "words": [
+      {
+        "word": "Yours?",
+        "start_ms": 8560,
+        "end_ms": 8960
+      }
+    ]
+  },
+  {
+    "start_ms": 9300,
+    "end_ms": 9580,
+    "text": "Yes.",
+    "words": [
+      {
+        "word": "Yes.",
+        "start_ms": 9300,
+        "end_ms": 9580
+      }
+    ]
+  },
+  {
+    "start_ms": 9940,
+    "end_ms": 11200,
+    "text": "Remember, you are the dreamer.",
+    "words": [
+      {
+        "word": "Remember,",
+        "start_ms": 9940,
+        "end_ms": 10140
+      },
+      {
+        "word": "you",
+        "start_ms": 10380,
+        "end_ms": 10480
+      },
+      {
+        "word": "are",
+        "start_ms": 10480,
+        "end_ms": 10660
+      },
+      {
+        "word": "the",
+        "start_ms": 10660,
+        "end_ms": 10800
+      },
+      {
+        "word": "dreamer.",
+        "start_ms": 10800,
+        "end_ms": 11200
+      }
+    ]
+  },
+  {
+    "start_ms": 11300,
+    "end_ms": 12080,
+    "text": "You build this world.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 11300,
+        "end_ms": 11340
+      },
+      {
+        "word": "build",
+        "start_ms": 11340,
+        "end_ms": 11520
+      },
+      {
+        "word": "this",
+        "start_ms": 11520,
+        "end_ms": 11780
+      },
+      {
+        "word": "world.",
+        "start_ms": 11780,
+        "end_ms": 12080
+      }
+    ]
+  },
+  {
+    "start_ms": 12640,
+    "end_ms": 13240,
+    "text": "I am the subject.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 12640,
+        "end_ms": 12660
+      },
+      {
+        "word": "am",
+        "start_ms": 12660,
+        "end_ms": 12760
+      },
+      {
+        "word": "the",
+        "start_ms": 12760,
+        "end_ms": 12880
+      },
+      {
+        "word": "subject.",
+        "start_ms": 12880,
+        "end_ms": 13240
+      }
+    ]
+  },
+  {
+    "start_ms": 13820,
+    "end_ms": 14820,
+    "text": "My mind populates.",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 13820,
+        "end_ms": 13840
+      },
+      {
+        "word": "mind",
+        "start_ms": 13840,
+        "end_ms": 14200
+      },
+      {
+        "word": "populates.",
+        "start_ms": 14200,
+        "end_ms": 14820
+      }
+    ]
+  },
+  {
+    "start_ms": 15180,
+    "end_ms": 17260,
+    "text": "You can literally talk to my subconscious.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 15180,
+        "end_ms": 15500
+      },
+      {
+        "word": "can",
+        "start_ms": 15500,
+        "end_ms": 15600
+      },
+      {
+        "word": "literally",
+        "start_ms": 15600,
+        "end_ms": 15840
+      },
+      {
+        "word": "talk",
+        "start_ms": 15840,
+        "end_ms": 16620
+      },
+      {
+        "word": "to",
+        "start_ms": 16620,
+        "end_ms": 16840
+      },
+      {
+        "word": "my",
+        "start_ms": 16840,
+        "end_ms": 16980
+      },
+      {
+        "word": "subconscious.",
+        "start_ms": 16980,
+        "end_ms": 17260
+      }
+    ]
+  },
+  {
+    "start_ms": 17700,
+    "end_ms": 19980,
+    "text": "That's one of the ways we extract information from the subject.",
+    "words": [
+      {
+        "word": "That's",
+        "start_ms": 17700,
+        "end_ms": 17800
+      },
+      {
+        "word": "one",
+        "start_ms": 17800,
+        "end_ms": 17900
+      },
+      {
+        "word": "of",
+        "start_ms": 17900,
+        "end_ms": 18000
+      },
+      {
+        "word": "the",
+        "start_ms": 18000,
+        "end_ms": 18040
+      },
+      {
+        "word": "ways",
+        "start_ms": 18040,
+        "end_ms": 18220
+      },
+      {
+        "word": "we",
+        "start_ms": 18220,
+        "end_ms": 18420
+      },
+      {
+        "word": "extract",
+        "start_ms": 18420,
+        "end_ms": 18720
+      },
+      {
+        "word": "information",
+        "start_ms": 18720,
+        "end_ms": 18960
+      },
+      {
+        "word": "from",
+        "start_ms": 18960,
+        "end_ms": 19660
+      },
+      {
+        "word": "the",
+        "start_ms": 19660,
+        "end_ms": 19780
+      },
+      {
+        "word": "subject.",
+        "start_ms": 19780,
+        "end_ms": 19980
+      }
+    ]
+  },
+  {
+    "start_ms": 20260,
+    "end_ms": 21120,
+    "text": "Or else do you do it?",
+    "words": [
+      {
+        "word": "Or",
+        "start_ms": 20260,
+        "end_ms": 20460
+      },
+      {
+        "word": "else",
+        "start_ms": 20460,
+        "end_ms": 20600
+      },
+      {
+        "word": "do",
+        "start_ms": 20600,
+        "end_ms": 20780
+      },
+      {
+        "word": "you",
+        "start_ms": 20780,
+        "end_ms": 20860
+      },
+      {
+        "word": "do",
+        "start_ms": 20860,
+        "end_ms": 20980
+      },
+      {
+        "word": "it?",
+        "start_ms": 20980,
+        "end_ms": 21120
+      }
+    ]
+  },
+  {
+    "start_ms": 21800,
+    "end_ms": 27880,
+    "text": "By creating something secure like a bank vault or a jail, the mind automatically fills it with",
+    "words": [
+      {
+        "word": "By",
+        "start_ms": 21800,
+        "end_ms": 22060
+      },
+      {
+        "word": "creating",
+        "start_ms": 22060,
+        "end_ms": 22400
+      },
+      {
+        "word": "something",
+        "start_ms": 22400,
+        "end_ms": 22740
+      },
+      {
+        "word": "secure",
+        "start_ms": 22740,
+        "end_ms": 23240
+      },
+      {
+        "word": "like",
+        "start_ms": 23240,
+        "end_ms": 23600
+      },
+      {
+        "word": "a",
+        "start_ms": 23600,
+        "end_ms": 23800
+      },
+      {
+        "word": "bank",
+        "start_ms": 23800,
+        "end_ms": 25040
+      },
+      {
+        "word": "vault",
+        "start_ms": 25040,
+        "end_ms": 25340
+      },
+      {
+        "word": "or",
+        "start_ms": 25340,
+        "end_ms": 25620
+      },
+      {
+        "word": "a",
+        "start_ms": 25620,
+        "end_ms": 25720
+      },
+      {
+        "word": "jail,",
+        "start_ms": 25720,
+        "end_ms": 25940
+      },
+      {
+        "word": "the",
+        "start_ms": 26160,
+        "end_ms": 26220
+      },
+      {
+        "word": "mind",
+        "start_ms": 26220,
+        "end_ms": 26380
+      },
+      {
+        "word": "automatically",
+        "start_ms": 26380,
+        "end_ms": 27080
+      },
+      {
+        "word": "fills",
+        "start_ms": 27080,
+        "end_ms": 27540
+      },
+      {
+        "word": "it",
+        "start_ms": 27540,
+        "end_ms": 27760
+      },
+      {
+        "word": "with",
+        "start_ms": 27760,
+        "end_ms": 27880
+      }
+    ]
+  },
+  {
+    "start_ms": 27880,
+    "end_ms": 29240,
+    "text": "information that's trying to protect.",
+    "words": [
+      {
+        "word": "information",
+        "start_ms": 27880,
+        "end_ms": 28180
+      },
+      {
+        "word": "that's",
+        "start_ms": 28180,
+        "end_ms": 28640
+      },
+      {
+        "word": "trying",
+        "start_ms": 28640,
+        "end_ms": 28840
+      },
+      {
+        "word": "to",
+        "start_ms": 28840,
+        "end_ms": 28960
+      },
+      {
+        "word": "protect.",
+        "start_ms": 28960,
+        "end_ms": 29240
+      }
+    ]
+  },
+  {
+    "start_ms": 29920,
+    "end_ms": 30360,
+    "text": "You understand?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 29920,
+        "end_ms": 30160
+      },
+      {
+        "word": "understand?",
+        "start_ms": 30160,
+        "end_ms": 30360
+      }
+    ]
+  },
+  {
+    "start_ms": 30960,
+    "end_ms": 32320,
+    "text": "Then you break in and steal it.",
+    "words": [
+      {
+        "word": "Then",
+        "start_ms": 30960,
+        "end_ms": 31340
+      },
+      {
+        "word": "you",
+        "start_ms": 31340,
+        "end_ms": 31440
+      },
+      {
+        "word": "break",
+        "start_ms": 31440,
+        "end_ms": 31620
+      },
+      {
+        "word": "in",
+        "start_ms": 31620,
+        "end_ms": 31800
+      },
+      {
+        "word": "and",
+        "start_ms": 31800,
+        "end_ms": 31900
+      },
+      {
+        "word": "steal",
+        "start_ms": 31900,
+        "end_ms": 32120
+      },
+      {
+        "word": "it.",
+        "start_ms": 32120,
+        "end_ms": 32320
+      }
+    ]
+  },
+  {
+    "start_ms": 32820,
+    "end_ms": 38800,
+    "text": "Well, I guess I thought that the dream space would be all about the visual, but it's more",
+    "words": [
+      {
+        "word": "Well,",
+        "start_ms": 32820,
+        "end_ms": 33300
+      },
+      {
+        "word": "I",
+        "start_ms": 34060,
+        "end_ms": 34300
+      },
+      {
+        "word": "guess",
+        "start_ms": 34300,
+        "end_ms": 34440
+      },
+      {
+        "word": "I",
+        "start_ms": 34440,
+        "end_ms": 34580
+      },
+      {
+        "word": "thought",
+        "start_ms": 34580,
+        "end_ms": 34760
+      },
+      {
+        "word": "that",
+        "start_ms": 34760,
+        "end_ms": 34940
+      },
+      {
+        "word": "the",
+        "start_ms": 34940,
+        "end_ms": 35780
+      },
+      {
+        "word": "dream",
+        "start_ms": 35780,
+        "end_ms": 36080
+      },
+      {
+        "word": "space",
+        "start_ms": 36080,
+        "end_ms": 36380
+      },
+      {
+        "word": "would",
+        "start_ms": 36380,
+        "end_ms": 36640
+      },
+      {
+        "word": "be",
+        "start_ms": 36640,
+        "end_ms": 36800
+      },
+      {
+        "word": "all",
+        "start_ms": 36800,
+        "end_ms": 36920
+      },
+      {
+        "word": "about",
+        "start_ms": 36920,
+        "end_ms": 37160
+      },
+      {
+        "word": "the",
+        "start_ms": 37160,
+        "end_ms": 37320
+      },
+      {
+        "word": "visual,",
+        "start_ms": 37320,
+        "end_ms": 37640
+      },
+      {
+        "word": "but",
+        "start_ms": 37920,
+        "end_ms": 38000
+      },
+      {
+        "word": "it's",
+        "start_ms": 38000,
+        "end_ms": 38660
+      },
+      {
+        "word": "more",
+        "start_ms": 38660,
+        "end_ms": 38800
+      }
+    ]
+  },
+  {
+    "start_ms": 38800,
+    "end_ms": 39840,
+    "text": "about the feel of it.",
+    "words": [
+      {
+        "word": "about",
+        "start_ms": 38800,
+        "end_ms": 39060
+      },
+      {
+        "word": "the",
+        "start_ms": 39060,
+        "end_ms": 39220
+      },
+      {
+        "word": "feel",
+        "start_ms": 39220,
+        "end_ms": 39520
+      },
+      {
+        "word": "of",
+        "start_ms": 39520,
+        "end_ms": 39780
+      },
+      {
+        "word": "it.",
+        "start_ms": 39780,
+        "end_ms": 39840
+      }
+    ]
+  },
+  {
+    "start_ms": 40700,
+    "end_ms": 44300,
+    "text": "My question is, what happens when you start messing with the physics of it all?",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 40700,
+        "end_ms": 41180
+      },
+      {
+        "word": "question",
+        "start_ms": 41180,
+        "end_ms": 41520
+      },
+      {
+        "word": "is,",
+        "start_ms": 41520,
+        "end_ms": 41800
+      },
+      {
+        "word": "what",
+        "start_ms": 41800,
+        "end_ms": 41960
+      },
+      {
+        "word": "happens",
+        "start_ms": 41960,
+        "end_ms": 42220
+      },
+      {
+        "word": "when",
+        "start_ms": 42220,
+        "end_ms": 42480
+      },
+      {
+        "word": "you",
+        "start_ms": 42480,
+        "end_ms": 42620
+      },
+      {
+        "word": "start",
+        "start_ms": 42620,
+        "end_ms": 42840
+      },
+      {
+        "word": "messing",
+        "start_ms": 42840,
+        "end_ms": 43040
+      },
+      {
+        "word": "with",
+        "start_ms": 43040,
+        "end_ms": 43400
+      },
+      {
+        "word": "the",
+        "start_ms": 43400,
+        "end_ms": 43500
+      },
+      {
+        "word": "physics",
+        "start_ms": 43500,
+        "end_ms": 43780
+      },
+      {
+        "word": "of",
+        "start_ms": 43780,
+        "end_ms": 44060
+      },
+      {
+        "word": "it",
+        "start_ms": 44060,
+        "end_ms": 44180
+      },
+      {
+        "word": "all?",
+        "start_ms": 44180,
+        "end_ms": 44300
+      }
+    ]
+  },
+  {
+    "start_ms": 86880,
+    "end_ms": 87620,
+    "text": "Something, isn't it?",
+    "words": [
+      {
+        "word": "Something,",
+        "start_ms": 86880,
+        "end_ms": 87240
+      },
+      {
+        "word": "isn't",
+        "start_ms": 87360,
+        "end_ms": 87500
+      },
+      {
+        "word": "it?",
+        "start_ms": 87500,
+        "end_ms": 87620
+      }
+    ]
+  },
+  {
+    "start_ms": 89220,
+    "end_ms": 89920,
+    "text": "Yes, it is.",
+    "words": [
+      {
+        "word": "Yes,",
+        "start_ms": 89220,
+        "end_ms": 89580
+      },
+      {
+        "word": "it",
+        "start_ms": 89620,
+        "end_ms": 89700
+      },
+      {
+        "word": "is.",
+        "start_ms": 89700,
+        "end_ms": 89920
+      }
+    ]
+  },
+  {
+    "start_ms": 112260,
+    "end_ms": 119900,
+    "text": "Why are they all looking at me?",
+    "words": [
+      {
+        "word": "Why",
+        "start_ms": 112260,
+        "end_ms": 113660
+      },
+      {
+        "word": "are",
+        "start_ms": 113660,
+        "end_ms": 115060
+      },
+      {
+        "word": "they",
+        "start_ms": 115060,
+        "end_ms": 115180
+      },
+      {
+        "word": "all",
+        "start_ms": 115180,
+        "end_ms": 115260
+      },
+      {
+        "word": "looking",
+        "start_ms": 115260,
+        "end_ms": 115520
+      },
+      {
+        "word": "at",
+        "start_ms": 115520,
+        "end_ms": 119900
+      },
+      {
+        "word": "me?",
+        "start_ms": 119900,
+        "end_ms": 119900
+      }
+    ]
+  },
+  {
+    "start_ms": 139640,
+    "end_ms": 142720,
+    "text": "I'm telling you, if you keep changing things like this.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 139640,
+        "end_ms": 140280
+      },
+      {
+        "word": "telling",
+        "start_ms": 140280,
+        "end_ms": 140920
+      },
+      {
+        "word": "you,",
+        "start_ms": 140920,
+        "end_ms": 141240
+      },
+      {
+        "word": "if",
+        "start_ms": 141280,
+        "end_ms": 141280
+      },
+      {
+        "word": "you",
+        "start_ms": 141280,
+        "end_ms": 141380
+      },
+      {
+        "word": "keep",
+        "start_ms": 141380,
+        "end_ms": 141540
+      },
+      {
+        "word": "changing",
+        "start_ms": 141540,
+        "end_ms": 141880
+      },
+      {
+        "word": "things",
+        "start_ms": 141880,
+        "end_ms": 142260
+      },
+      {
+        "word": "like",
+        "start_ms": 142260,
+        "end_ms": 142480
+      },
+      {
+        "word": "this.",
+        "start_ms": 142480,
+        "end_ms": 142720
+      }
+    ]
+  },
+  {
+    "start_ms": 147780,
+    "end_ms": 149980,
+    "text": "Mind telling your subconscious to take it easy?",
+    "words": [
+      {
+        "word": "Mind",
+        "start_ms": 147780,
+        "end_ms": 148340
+      },
+      {
+        "word": "telling",
+        "start_ms": 148340,
+        "end_ms": 148620
+      },
+      {
+        "word": "your",
+        "start_ms": 148620,
+        "end_ms": 148820
+      },
+      {
+        "word": "subconscious",
+        "start_ms": 148820,
+        "end_ms": 149100
+      },
+      {
+        "word": "to",
+        "start_ms": 149100,
+        "end_ms": 149460
+      },
+      {
+        "word": "take",
+        "start_ms": 149460,
+        "end_ms": 149640
+      },
+      {
+        "word": "it",
+        "start_ms": 149640,
+        "end_ms": 149800
+      },
+      {
+        "word": "easy?",
+        "start_ms": 149800,
+        "end_ms": 149980
+      }
+    ]
+  },
+  {
+    "start_ms": 150440,
+    "end_ms": 151100,
+    "text": "My subconscious.",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 150440,
+        "end_ms": 150700
+      },
+      {
+        "word": "subconscious.",
+        "start_ms": 150700,
+        "end_ms": 151100
+      }
+    ]
+  },
+  {
+    "start_ms": 151840,
+    "end_ms": 153040,
+    "text": "Remember, I can't control it.",
+    "words": [
+      {
+        "word": "Remember,",
+        "start_ms": 151840,
+        "end_ms": 151900
+      },
+      {
+        "word": "I",
+        "start_ms": 152160,
+        "end_ms": 152180
+      },
+      {
+        "word": "can't",
+        "start_ms": 152180,
+        "end_ms": 152460
+      },
+      {
+        "word": "control",
+        "start_ms": 152460,
+        "end_ms": 152820
+      },
+      {
+        "word": "it.",
+        "start_ms": 152820,
+        "end_ms": 153040
+      }
+    ]
+  },
+  {
+    "start_ms": 180220,
+    "end_ms": 183020,
+    "text": "I can't control it.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 180220,
+        "end_ms": 181620
+      },
+      {
+        "word": "can't",
+        "start_ms": 181620,
+        "end_ms": 183020
+      },
+      {
+        "word": "control",
+        "start_ms": 183020,
+        "end_ms": 183020
+      },
+      {
+        "word": "it.",
+        "start_ms": 183020,
+        "end_ms": 183020
+      }
+    ]
+  },
+  {
+    "start_ms": 210200,
+    "end_ms": 213000,
+    "text": "I can't control it.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 210200,
+        "end_ms": 211600
+      },
+      {
+        "word": "can't",
+        "start_ms": 211600,
+        "end_ms": 213000
+      },
+      {
+        "word": "control",
+        "start_ms": 213000,
+        "end_ms": 213000
+      },
+      {
+        "word": "it.",
+        "start_ms": 213000,
+        "end_ms": 213000
+      }
+    ]
+  },
+  {
+    "start_ms": 219620,
+    "end_ms": 220720,
+    "text": "I know this bridge.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 219620,
+        "end_ms": 220060
+      },
+      {
+        "word": "know",
+        "start_ms": 220060,
+        "end_ms": 220220
+      },
+      {
+        "word": "this",
+        "start_ms": 220220,
+        "end_ms": 220440
+      },
+      {
+        "word": "bridge.",
+        "start_ms": 220440,
+        "end_ms": 220720
+      }
+    ]
+  },
+  {
+    "start_ms": 221820,
+    "end_ms": 223400,
+    "text": "This place is real, isn't it?",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 221820,
+        "end_ms": 222260
+      },
+      {
+        "word": "place",
+        "start_ms": 222260,
+        "end_ms": 222500
+      },
+      {
+        "word": "is",
+        "start_ms": 222500,
+        "end_ms": 222700
+      },
+      {
+        "word": "real,",
+        "start_ms": 222700,
+        "end_ms": 222900
+      },
+      {
+        "word": "isn't",
+        "start_ms": 222900,
+        "end_ms": 223300
+      },
+      {
+        "word": "it?",
+        "start_ms": 223300,
+        "end_ms": 223400
+      }
+    ]
+  },
+  {
+    "start_ms": 223680,
+    "end_ms": 225600,
+    "text": "Yeah, I cross it every day to get to the college.",
+    "words": [
+      {
+        "word": "Yeah,",
+        "start_ms": 223680,
+        "end_ms": 223940
+      },
+      {
+        "word": "I",
+        "start_ms": 224080,
+        "end_ms": 224140
+      },
+      {
+        "word": "cross",
+        "start_ms": 224140,
+        "end_ms": 224340
+      },
+      {
+        "word": "it",
+        "start_ms": 224340,
+        "end_ms": 224520
+      },
+      {
+        "word": "every",
+        "start_ms": 224520,
+        "end_ms": 224660
+      },
+      {
+        "word": "day",
+        "start_ms": 224660,
+        "end_ms": 224880
+      },
+      {
+        "word": "to",
+        "start_ms": 224880,
+        "end_ms": 224980
+      },
+      {
+        "word": "get",
+        "start_ms": 224980,
+        "end_ms": 225100
+      },
+      {
+        "word": "to",
+        "start_ms": 225100,
+        "end_ms": 225240
+      },
+      {
+        "word": "the",
+        "start_ms": 225240,
+        "end_ms": 225340
+      },
+      {
+        "word": "college.",
+        "start_ms": 225340,
+        "end_ms": 225600
+      }
+    ]
+  },
+  {
+    "start_ms": 226160,
+    "end_ms": 227960,
+    "text": "Never recreate places from your memory.",
+    "words": [
+      {
+        "word": "Never",
+        "start_ms": 226160,
+        "end_ms": 226420
+      },
+      {
+        "word": "recreate",
+        "start_ms": 226420,
+        "end_ms": 226760
+      },
+      {
+        "word": "places",
+        "start_ms": 226760,
+        "end_ms": 227400
+      },
+      {
+        "word": "from",
+        "start_ms": 227400,
+        "end_ms": 227640
+      },
+      {
+        "word": "your",
+        "start_ms": 227640,
+        "end_ms": 227720
+      },
+      {
+        "word": "memory.",
+        "start_ms": 227720,
+        "end_ms": 227960
+      }
+    ]
+  },
+  {
+    "start_ms": 228260,
+    "end_ms": 229460,
+    "text": "Always imagine new places.",
+    "words": [
+      {
+        "word": "Always",
+        "start_ms": 228260,
+        "end_ms": 228380
+      },
+      {
+        "word": "imagine",
+        "start_ms": 228380,
+        "end_ms": 228680
+      },
+      {
+        "word": "new",
+        "start_ms": 228680,
+        "end_ms": 229120
+      },
+      {
+        "word": "places.",
+        "start_ms": 229120,
+        "end_ms": 229460
+      }
+    ]
+  },
+  {
+    "start_ms": 229780,
+    "end_ms": 231340,
+    "text": "You gotta draw from stuff you know, right?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 229780,
+        "end_ms": 229880
+      },
+      {
+        "word": "gotta",
+        "start_ms": 229880,
+        "end_ms": 230040
+      },
+      {
+        "word": "draw",
+        "start_ms": 230040,
+        "end_ms": 230340
+      },
+      {
+        "word": "from",
+        "start_ms": 230340,
+        "end_ms": 230540
+      },
+      {
+        "word": "stuff",
+        "start_ms": 230540,
+        "end_ms": 230760
+      },
+      {
+        "word": "you",
+        "start_ms": 230760,
+        "end_ms": 230920
+      },
+      {
+        "word": "know,",
+        "start_ms": 230920,
+        "end_ms": 231100
+      },
+      {
+        "word": "right?",
+        "start_ms": 231300,
+        "end_ms": 231340
+      }
+    ]
+  },
+  {
+    "start_ms": 231600,
+    "end_ms": 232240,
+    "text": "Only use details.",
+    "words": [
+      {
+        "word": "Only",
+        "start_ms": 231600,
+        "end_ms": 231740
+      },
+      {
+        "word": "use",
+        "start_ms": 231740,
+        "end_ms": 231980
+      },
+      {
+        "word": "details.",
+        "start_ms": 231980,
+        "end_ms": 232240
+      }
+    ]
+  },
+  {
+    "start_ms": 233020,
+    "end_ms": 235820,
+    "text": "A street lamp or a phone with never entire areas.",
+    "words": [
+      {
+        "word": "A",
+        "start_ms": 233020,
+        "end_ms": 233460
+      },
+      {
+        "word": "street",
+        "start_ms": 233460,
+        "end_ms": 233740
+      },
+      {
+        "word": "lamp",
+        "start_ms": 233740,
+        "end_ms": 234000
+      },
+      {
+        "word": "or",
+        "start_ms": 234000,
+        "end_ms": 234220
+      },
+      {
+        "word": "a",
+        "start_ms": 234220,
+        "end_ms": 234280
+      },
+      {
+        "word": "phone",
+        "start_ms": 234280,
+        "end_ms": 234540
+      },
+      {
+        "word": "with",
+        "start_ms": 234540,
+        "end_ms": 234720
+      },
+      {
+        "word": "never",
+        "start_ms": 234720,
+        "end_ms": 235000
+      },
+      {
+        "word": "entire",
+        "start_ms": 235000,
+        "end_ms": 235120
+      },
+      {
+        "word": "areas.",
+        "start_ms": 235120,
+        "end_ms": 235820
+      }
+    ]
+  },
+  {
+    "start_ms": 236020,
+    "end_ms": 236280,
+    "text": "Why not?",
+    "words": [
+      {
+        "word": "Why",
+        "start_ms": 236020,
+        "end_ms": 236100
+      },
+      {
+        "word": "not?",
+        "start_ms": 236100,
+        "end_ms": 236280
+      }
+    ]
+  },
+  {
+    "start_ms": 236860,
+    "end_ms": 240660,
+    "text": "Because building a dream from your memory is the easiest way to lose your grasp on what's real",
+    "words": [
+      {
+        "word": "Because",
+        "start_ms": 236860,
+        "end_ms": 237080
+      },
+      {
+        "word": "building",
+        "start_ms": 237080,
+        "end_ms": 237360
+      },
+      {
+        "word": "a",
+        "start_ms": 237360,
+        "end_ms": 237520
+      },
+      {
+        "word": "dream",
+        "start_ms": 237520,
+        "end_ms": 237700
+      },
+      {
+        "word": "from",
+        "start_ms": 237700,
+        "end_ms": 237920
+      },
+      {
+        "word": "your",
+        "start_ms": 237920,
+        "end_ms": 238060
+      },
+      {
+        "word": "memory",
+        "start_ms": 238060,
+        "end_ms": 238320
+      },
+      {
+        "word": "is",
+        "start_ms": 238320,
+        "end_ms": 238520
+      },
+      {
+        "word": "the",
+        "start_ms": 238520,
+        "end_ms": 238600
+      },
+      {
+        "word": "easiest",
+        "start_ms": 238600,
+        "end_ms": 238820
+      },
+      {
+        "word": "way",
+        "start_ms": 238820,
+        "end_ms": 239160
+      },
+      {
+        "word": "to",
+        "start_ms": 239160,
+        "end_ms": 239260
+      },
+      {
+        "word": "lose",
+        "start_ms": 239260,
+        "end_ms": 239460
+      },
+      {
+        "word": "your",
+        "start_ms": 239460,
+        "end_ms": 239640
+      },
+      {
+        "word": "grasp",
+        "start_ms": 239640,
+        "end_ms": 239940
+      },
+      {
+        "word": "on",
+        "start_ms": 239940,
+        "end_ms": 240180
+      },
+      {
+        "word": "what's",
+        "start_ms": 240180,
+        "end_ms": 240500
+      },
+      {
+        "word": "real",
+        "start_ms": 240500,
+        "end_ms": 240660
+      }
+    ]
+  },
+  {
+    "start_ms": 240660,
+    "end_ms": 241720,
+    "text": "and what is a dream.",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 240660,
+        "end_ms": 241100
+      },
+      {
+        "word": "what",
+        "start_ms": 241100,
+        "end_ms": 241320
+      },
+      {
+        "word": "is",
+        "start_ms": 241320,
+        "end_ms": 241420
+      },
+      {
+        "word": "a",
+        "start_ms": 241420,
+        "end_ms": 241540
+      },
+      {
+        "word": "dream.",
+        "start_ms": 241540,
+        "end_ms": 241720
+      }
+    ]
+  },
+  {
+    "start_ms": 241720,
+    "end_ms": 242740,
+    "text": "Is that what happened to you?",
+    "words": [
+      {
+        "word": "Is",
+        "start_ms": 241720,
+        "end_ms": 242080
+      },
+      {
+        "word": "that",
+        "start_ms": 242080,
+        "end_ms": 242160
+      },
+      {
+        "word": "what",
+        "start_ms": 242160,
+        "end_ms": 242260
+      },
+      {
+        "word": "happened",
+        "start_ms": 242260,
+        "end_ms": 242420
+      },
+      {
+        "word": "to",
+        "start_ms": 242420,
+        "end_ms": 242620
+      },
+      {
+        "word": "you?",
+        "start_ms": 242620,
+        "end_ms": 242740
+      }
+    ]
+  },
+  {
+    "start_ms": 243620,
+    "end_ms": 245500,
+    "text": "This is nothing to do with what you understand.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 243620,
+        "end_ms": 244060
+      },
+      {
+        "word": "is",
+        "start_ms": 244060,
+        "end_ms": 244160
+      },
+      {
+        "word": "nothing",
+        "start_ms": 244160,
+        "end_ms": 244340
+      },
+      {
+        "word": "to",
+        "start_ms": 244340,
+        "end_ms": 244600
+      },
+      {
+        "word": "do",
+        "start_ms": 244600,
+        "end_ms": 244740
+      },
+      {
+        "word": "with",
+        "start_ms": 244740,
+        "end_ms": 244900
+      },
+      {
+        "word": "what",
+        "start_ms": 244900,
+        "end_ms": 244940
+      },
+      {
+        "word": "you",
+        "start_ms": 244940,
+        "end_ms": 245220
+      },
+      {
+        "word": "understand.",
+        "start_ms": 245220,
+        "end_ms": 245500
+      }
+    ]
+  },
+  {
+    "start_ms": 245920,
+    "end_ms": 247500,
+    "text": "Is that why you need me to build your dreams?",
+    "words": [
+      {
+        "word": "Is",
+        "start_ms": 245920,
+        "end_ms": 246160
+      },
+      {
+        "word": "that",
+        "start_ms": 246160,
+        "end_ms": 246260
+      },
+      {
+        "word": "why",
+        "start_ms": 246260,
+        "end_ms": 246420
+      },
+      {
+        "word": "you",
+        "start_ms": 246420,
+        "end_ms": 246520
+      },
+      {
+        "word": "need",
+        "start_ms": 246520,
+        "end_ms": 246640
+      },
+      {
+        "word": "me",
+        "start_ms": 246640,
+        "end_ms": 246780
+      },
+      {
+        "word": "to",
+        "start_ms": 246780,
+        "end_ms": 246920
+      },
+      {
+        "word": "build",
+        "start_ms": 246920,
+        "end_ms": 247060
+      },
+      {
+        "word": "your",
+        "start_ms": 247060,
+        "end_ms": 247200
+      },
+      {
+        "word": "dreams?",
+        "start_ms": 247200,
+        "end_ms": 247500
+      }
+    ]
+  },
+  {
+    "start_ms": 248640,
+    "end_ms": 249560,
+    "text": "Get off of it.",
+    "words": [
+      {
+        "word": "Get",
+        "start_ms": 248640,
+        "end_ms": 249080
+      },
+      {
+        "word": "off",
+        "start_ms": 249080,
+        "end_ms": 249220
+      },
+      {
+        "word": "of",
+        "start_ms": 249220,
+        "end_ms": 249380
+      },
+      {
+        "word": "it.",
+        "start_ms": 249380,
+        "end_ms": 249560
+      }
+    ]
+  },
+  {
+    "start_ms": 249820,
+    "end_ms": 250260,
+    "text": "Back up.",
+    "words": [
+      {
+        "word": "Back",
+        "start_ms": 249820,
+        "end_ms": 250040
+      },
+      {
+        "word": "up.",
+        "start_ms": 250040,
+        "end_ms": 250260
+      }
+    ]
+  },
+  {
+    "start_ms": 250820,
+    "end_ms": 251500,
+    "text": "Back up.",
+    "words": [
+      {
+        "word": "Back",
+        "start_ms": 250820,
+        "end_ms": 250900
+      },
+      {
+        "word": "up.",
+        "start_ms": 250900,
+        "end_ms": 251500
+      }
+    ]
+  },
+  {
+    "start_ms": 251840,
+    "end_ms": 253200,
+    "text": "Get off of it.",
+    "words": [
+      {
+        "word": "Get",
+        "start_ms": 251840,
+        "end_ms": 252040
+      },
+      {
+        "word": "off",
+        "start_ms": 252040,
+        "end_ms": 252240
+      },
+      {
+        "word": "of",
+        "start_ms": 252240,
+        "end_ms": 252460
+      },
+      {
+        "word": "it.",
+        "start_ms": 252460,
+        "end_ms": 253200
+      }
+    ]
+  },
+  {
+    "start_ms": 253260,
+    "end_ms": 253680,
+    "text": "Here you go.",
+    "words": [
+      {
+        "word": "Here",
+        "start_ms": 253260,
+        "end_ms": 253340
+      },
+      {
+        "word": "you",
+        "start_ms": 253340,
+        "end_ms": 253460
+      },
+      {
+        "word": "go.",
+        "start_ms": 253460,
+        "end_ms": 253680
+      }
+    ]
+  },
+  {
+    "start_ms": 253980,
+    "end_ms": 254700,
+    "text": "Oh my god.",
+    "words": [
+      {
+        "word": "Oh",
+        "start_ms": 253980,
+        "end_ms": 254180
+      },
+      {
+        "word": "my",
+        "start_ms": 254180,
+        "end_ms": 254480
+      },
+      {
+        "word": "god.",
+        "start_ms": 254480,
+        "end_ms": 254700
+      }
+    ]
+  },
+  {
+    "start_ms": 255540,
+    "end_ms": 256060,
+    "text": "Come on.",
+    "words": [
+      {
+        "word": "Come",
+        "start_ms": 255540,
+        "end_ms": 255640
+      },
+      {
+        "word": "on.",
+        "start_ms": 255640,
+        "end_ms": 256060
+      }
+    ]
+  },
+  {
+    "start_ms": 256580,
+    "end_ms": 257280,
+    "text": "Wake me up.",
+    "words": [
+      {
+        "word": "Wake",
+        "start_ms": 256580,
+        "end_ms": 256820
+      },
+      {
+        "word": "me",
+        "start_ms": 256820,
+        "end_ms": 257020
+      },
+      {
+        "word": "up.",
+        "start_ms": 257020,
+        "end_ms": 257280
+      }
+    ]
+  },
+  {
+    "start_ms": 257760,
+    "end_ms": 258280,
+    "text": "Wake me up.",
+    "words": [
+      {
+        "word": "Wake",
+        "start_ms": 257760,
+        "end_ms": 257940
+      },
+      {
+        "word": "me",
+        "start_ms": 257940,
+        "end_ms": 258060
+      },
+      {
+        "word": "up.",
+        "start_ms": 258060,
+        "end_ms": 258280
+      }
+    ]
+  },
+  {
+    "start_ms": 259700,
+    "end_ms": 260420,
+    "text": "Wake me up.",
+    "words": [
+      {
+        "word": "Wake",
+        "start_ms": 259700,
+        "end_ms": 259940
+      },
+      {
+        "word": "me",
+        "start_ms": 259940,
+        "end_ms": 260200
+      },
+      {
+        "word": "up.",
+        "start_ms": 260200,
+        "end_ms": 260420
+      }
+    ]
+  },
+  {
+    "start_ms": 260760,
+    "end_ms": 261320,
+    "text": "Wake me up.",
+    "words": [
+      {
+        "word": "Wake",
+        "start_ms": 260760,
+        "end_ms": 260840
+      },
+      {
+        "word": "me",
+        "start_ms": 260840,
+        "end_ms": 261120
+      },
+      {
+        "word": "up.",
+        "start_ms": 261120,
+        "end_ms": 261320
+      }
+    ]
+  },
+  {
+    "start_ms": 262620,
+    "end_ms": 263060,
+    "text": "Hey.",
+    "words": [
+      {
+        "word": "Hey.",
+        "start_ms": 262620,
+        "end_ms": 263060
+      }
+    ]
+  },
+  {
+    "start_ms": 263380,
+    "end_ms": 263780,
+    "text": "Hey.",
+    "words": [
+      {
+        "word": "Hey.",
+        "start_ms": 263380,
+        "end_ms": 263780
+      }
+    ]
+  },
+  {
+    "start_ms": 264500,
+    "end_ms": 264660,
+    "text": "Look at me.",
+    "words": [
+      {
+        "word": "Look",
+        "start_ms": 264500,
+        "end_ms": 264500
+      },
+      {
+        "word": "at",
+        "start_ms": 264500,
+        "end_ms": 264580
+      },
+      {
+        "word": "me.",
+        "start_ms": 264580,
+        "end_ms": 264660
+      }
+    ]
+  },
+  {
+    "start_ms": 265040,
+    "end_ms": 265320,
+    "text": "You're okay.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 265040,
+        "end_ms": 265200
+      },
+      {
+        "word": "okay.",
+        "start_ms": 265200,
+        "end_ms": 265320
+      }
+    ]
+  },
+  {
+    "start_ms": 265800,
+    "end_ms": 266000,
+    "text": "You're okay.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 265800,
+        "end_ms": 265920
+      },
+      {
+        "word": "okay.",
+        "start_ms": 265920,
+        "end_ms": 266000
+      }
+    ]
+  },
+  {
+    "start_ms": 267460,
+    "end_ms": 269340,
+    "text": "Why would I wake up?",
+    "words": [
+      {
+        "word": "Why",
+        "start_ms": 267460,
+        "end_ms": 267720
+      },
+      {
+        "word": "would",
+        "start_ms": 267720,
+        "end_ms": 268860
+      },
+      {
+        "word": "I",
+        "start_ms": 268860,
+        "end_ms": 268980
+      },
+      {
+        "word": "wake",
+        "start_ms": 268980,
+        "end_ms": 269140
+      },
+      {
+        "word": "up?",
+        "start_ms": 269140,
+        "end_ms": 269340
+      }
+    ]
+  },
+  {
+    "start_ms": 269340,
+    "end_ms": 269380,
+    "text": "No.",
+    "words": [
+      {
+        "word": "No.",
+        "start_ms": 269340,
+        "end_ms": 269380
+      }
+    ]
+  }
+]

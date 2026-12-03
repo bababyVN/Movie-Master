@@ -1,0 +1,1183 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 1620,
+    "text": "Targeting me won't get their money back.",
+    "words": [
+      {
+        "word": "Targeting",
+        "start_ms": 0,
+        "end_ms": 640
+      },
+      {
+        "word": "me",
+        "start_ms": 640,
+        "end_ms": 740
+      },
+      {
+        "word": "won't",
+        "start_ms": 740,
+        "end_ms": 940
+      },
+      {
+        "word": "get",
+        "start_ms": 940,
+        "end_ms": 1040
+      },
+      {
+        "word": "their",
+        "start_ms": 1040,
+        "end_ms": 1180
+      },
+      {
+        "word": "money",
+        "start_ms": 1180,
+        "end_ms": 1380
+      },
+      {
+        "word": "back.",
+        "start_ms": 1380,
+        "end_ms": 1620
+      }
+    ]
+  },
+  {
+    "start_ms": 2120,
+    "end_ms": 4460,
+    "text": "I knew the mob wouldn't go down without a fight, but this is different.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 2120,
+        "end_ms": 2200
+      },
+      {
+        "word": "knew",
+        "start_ms": 2200,
+        "end_ms": 2300
+      },
+      {
+        "word": "the",
+        "start_ms": 2300,
+        "end_ms": 2400
+      },
+      {
+        "word": "mob",
+        "start_ms": 2400,
+        "end_ms": 2580
+      },
+      {
+        "word": "wouldn't",
+        "start_ms": 2580,
+        "end_ms": 2840
+      },
+      {
+        "word": "go",
+        "start_ms": 2840,
+        "end_ms": 2940
+      },
+      {
+        "word": "down",
+        "start_ms": 2940,
+        "end_ms": 3200
+      },
+      {
+        "word": "without",
+        "start_ms": 3200,
+        "end_ms": 3300
+      },
+      {
+        "word": "a",
+        "start_ms": 3300,
+        "end_ms": 3480
+      },
+      {
+        "word": "fight,",
+        "start_ms": 3480,
+        "end_ms": 3700
+      },
+      {
+        "word": "but",
+        "start_ms": 3880,
+        "end_ms": 3900
+      },
+      {
+        "word": "this",
+        "start_ms": 3900,
+        "end_ms": 4060
+      },
+      {
+        "word": "is",
+        "start_ms": 4060,
+        "end_ms": 4140
+      },
+      {
+        "word": "different.",
+        "start_ms": 4140,
+        "end_ms": 4460
+      }
+    ]
+  },
+  {
+    "start_ms": 4820,
+    "end_ms": 5620,
+    "text": "They've crossed the line.",
+    "words": [
+      {
+        "word": "They've",
+        "start_ms": 4820,
+        "end_ms": 5080
+      },
+      {
+        "word": "crossed",
+        "start_ms": 5080,
+        "end_ms": 5240
+      },
+      {
+        "word": "the",
+        "start_ms": 5240,
+        "end_ms": 5440
+      },
+      {
+        "word": "line.",
+        "start_ms": 5440,
+        "end_ms": 5620
+      }
+    ]
+  },
+  {
+    "start_ms": 5840,
+    "end_ms": 9960,
+    "text": "You crossed the line first, so you squeezed them, you hammered them to the point of desperation.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 5840,
+        "end_ms": 6100
+      },
+      {
+        "word": "crossed",
+        "start_ms": 6100,
+        "end_ms": 6360
+      },
+      {
+        "word": "the",
+        "start_ms": 6360,
+        "end_ms": 6580
+      },
+      {
+        "word": "line",
+        "start_ms": 6580,
+        "end_ms": 6820
+      },
+      {
+        "word": "first,",
+        "start_ms": 6820,
+        "end_ms": 7080
+      },
+      {
+        "word": "so",
+        "start_ms": 7320,
+        "end_ms": 7360
+      },
+      {
+        "word": "you",
+        "start_ms": 7360,
+        "end_ms": 7520
+      },
+      {
+        "word": "squeezed",
+        "start_ms": 7520,
+        "end_ms": 7900
+      },
+      {
+        "word": "them,",
+        "start_ms": 7900,
+        "end_ms": 8160
+      },
+      {
+        "word": "you",
+        "start_ms": 8340,
+        "end_ms": 8360
+      },
+      {
+        "word": "hammered",
+        "start_ms": 8360,
+        "end_ms": 8600
+      },
+      {
+        "word": "them",
+        "start_ms": 8600,
+        "end_ms": 8860
+      },
+      {
+        "word": "to",
+        "start_ms": 8860,
+        "end_ms": 9020
+      },
+      {
+        "word": "the",
+        "start_ms": 9020,
+        "end_ms": 9140
+      },
+      {
+        "word": "point",
+        "start_ms": 9140,
+        "end_ms": 9400
+      },
+      {
+        "word": "of",
+        "start_ms": 9400,
+        "end_ms": 9580
+      },
+      {
+        "word": "desperation.",
+        "start_ms": 9580,
+        "end_ms": 9960
+      }
+    ]
+  },
+  {
+    "start_ms": 11200,
+    "end_ms": 14380,
+    "text": "And in that desperation, they turned to a man they didn't fully understand.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 11200,
+        "end_ms": 11240
+      },
+      {
+        "word": "in",
+        "start_ms": 11240,
+        "end_ms": 11340
+      },
+      {
+        "word": "that",
+        "start_ms": 11340,
+        "end_ms": 11520
+      },
+      {
+        "word": "desperation,",
+        "start_ms": 11520,
+        "end_ms": 11920
+      },
+      {
+        "word": "they",
+        "start_ms": 12520,
+        "end_ms": 12700
+      },
+      {
+        "word": "turned",
+        "start_ms": 12700,
+        "end_ms": 12960
+      },
+      {
+        "word": "to",
+        "start_ms": 12960,
+        "end_ms": 13200
+      },
+      {
+        "word": "a",
+        "start_ms": 13200,
+        "end_ms": 13280
+      },
+      {
+        "word": "man",
+        "start_ms": 13280,
+        "end_ms": 13440
+      },
+      {
+        "word": "they",
+        "start_ms": 13440,
+        "end_ms": 13640
+      },
+      {
+        "word": "didn't",
+        "start_ms": 13640,
+        "end_ms": 13920
+      },
+      {
+        "word": "fully",
+        "start_ms": 13920,
+        "end_ms": 14120
+      },
+      {
+        "word": "understand.",
+        "start_ms": 14120,
+        "end_ms": 14380
+      }
+    ]
+  },
+  {
+    "start_ms": 16600,
+    "end_ms": 18160,
+    "text": "Criminals aren't complicated, Alfred.",
+    "words": [
+      {
+        "word": "Criminals",
+        "start_ms": 16600,
+        "end_ms": 17040
+      },
+      {
+        "word": "aren't",
+        "start_ms": 17040,
+        "end_ms": 17280
+      },
+      {
+        "word": "complicated,",
+        "start_ms": 17280,
+        "end_ms": 17760
+      },
+      {
+        "word": "Alfred.",
+        "start_ms": 18040,
+        "end_ms": 18160
+      }
+    ]
+  },
+  {
+    "start_ms": 19060,
+    "end_ms": 20900,
+    "text": "We just need to figure out what he's after.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 19060,
+        "end_ms": 19500
+      },
+      {
+        "word": "just",
+        "start_ms": 19500,
+        "end_ms": 19620
+      },
+      {
+        "word": "need",
+        "start_ms": 19620,
+        "end_ms": 19720
+      },
+      {
+        "word": "to",
+        "start_ms": 19720,
+        "end_ms": 19860
+      },
+      {
+        "word": "figure",
+        "start_ms": 19860,
+        "end_ms": 20060
+      },
+      {
+        "word": "out",
+        "start_ms": 20060,
+        "end_ms": 20300
+      },
+      {
+        "word": "what",
+        "start_ms": 20300,
+        "end_ms": 20440
+      },
+      {
+        "word": "he's",
+        "start_ms": 20440,
+        "end_ms": 20600
+      },
+      {
+        "word": "after.",
+        "start_ms": 20600,
+        "end_ms": 20900
+      }
+    ]
+  },
+  {
+    "start_ms": 21620,
+    "end_ms": 25800,
+    "text": "We respect Master Wayne, perhaps this is a man you don't fully understand either.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 21620,
+        "end_ms": 21860
+      },
+      {
+        "word": "respect",
+        "start_ms": 21860,
+        "end_ms": 22160
+      },
+      {
+        "word": "Master",
+        "start_ms": 22160,
+        "end_ms": 22540
+      },
+      {
+        "word": "Wayne,",
+        "start_ms": 22540,
+        "end_ms": 22820
+      },
+      {
+        "word": "perhaps",
+        "start_ms": 23080,
+        "end_ms": 23320
+      },
+      {
+        "word": "this",
+        "start_ms": 23320,
+        "end_ms": 23500
+      },
+      {
+        "word": "is",
+        "start_ms": 23500,
+        "end_ms": 23680
+      },
+      {
+        "word": "a",
+        "start_ms": 23680,
+        "end_ms": 23800
+      },
+      {
+        "word": "man",
+        "start_ms": 23800,
+        "end_ms": 23960
+      },
+      {
+        "word": "you",
+        "start_ms": 23960,
+        "end_ms": 24180
+      },
+      {
+        "word": "don't",
+        "start_ms": 24180,
+        "end_ms": 24480
+      },
+      {
+        "word": "fully",
+        "start_ms": 24480,
+        "end_ms": 24660
+      },
+      {
+        "word": "understand",
+        "start_ms": 24660,
+        "end_ms": 25240
+      },
+      {
+        "word": "either.",
+        "start_ms": 25240,
+        "end_ms": 25800
+      }
+    ]
+  },
+  {
+    "start_ms": 26720,
+    "end_ms": 33200,
+    "text": "A long time ago, I was in Burma and my friends and I were working for the local government.",
+    "words": [
+      {
+        "word": "A",
+        "start_ms": 26720,
+        "end_ms": 27260
+      },
+      {
+        "word": "long",
+        "start_ms": 27260,
+        "end_ms": 27400
+      },
+      {
+        "word": "time",
+        "start_ms": 27400,
+        "end_ms": 27700
+      },
+      {
+        "word": "ago,",
+        "start_ms": 27700,
+        "end_ms": 28120
+      },
+      {
+        "word": "I",
+        "start_ms": 29060,
+        "end_ms": 29240
+      },
+      {
+        "word": "was",
+        "start_ms": 29240,
+        "end_ms": 29380
+      },
+      {
+        "word": "in",
+        "start_ms": 29380,
+        "end_ms": 29580
+      },
+      {
+        "word": "Burma",
+        "start_ms": 29580,
+        "end_ms": 29840
+      },
+      {
+        "word": "and",
+        "start_ms": 29840,
+        "end_ms": 30180
+      },
+      {
+        "word": "my",
+        "start_ms": 30180,
+        "end_ms": 30320
+      },
+      {
+        "word": "friends",
+        "start_ms": 30320,
+        "end_ms": 30600
+      },
+      {
+        "word": "and",
+        "start_ms": 30600,
+        "end_ms": 30780
+      },
+      {
+        "word": "I",
+        "start_ms": 30780,
+        "end_ms": 31000
+      },
+      {
+        "word": "were",
+        "start_ms": 31000,
+        "end_ms": 31440
+      },
+      {
+        "word": "working",
+        "start_ms": 31440,
+        "end_ms": 31860
+      },
+      {
+        "word": "for",
+        "start_ms": 31860,
+        "end_ms": 32340
+      },
+      {
+        "word": "the",
+        "start_ms": 32340,
+        "end_ms": 32480
+      },
+      {
+        "word": "local",
+        "start_ms": 32480,
+        "end_ms": 32720
+      },
+      {
+        "word": "government.",
+        "start_ms": 32720,
+        "end_ms": 33200
+      }
+    ]
+  },
+  {
+    "start_ms": 33600,
+    "end_ms": 38280,
+    "text": "They were trying to buy the loyalty of tribal leaders by bribing them with precious stones.",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 33600,
+        "end_ms": 33620
+      },
+      {
+        "word": "were",
+        "start_ms": 33620,
+        "end_ms": 33740
+      },
+      {
+        "word": "trying",
+        "start_ms": 33740,
+        "end_ms": 33940
+      },
+      {
+        "word": "to",
+        "start_ms": 33940,
+        "end_ms": 34020
+      },
+      {
+        "word": "buy",
+        "start_ms": 34020,
+        "end_ms": 34180
+      },
+      {
+        "word": "the",
+        "start_ms": 34180,
+        "end_ms": 34320
+      },
+      {
+        "word": "loyalty",
+        "start_ms": 34320,
+        "end_ms": 34780
+      },
+      {
+        "word": "of",
+        "start_ms": 34780,
+        "end_ms": 35180
+      },
+      {
+        "word": "tribal",
+        "start_ms": 35180,
+        "end_ms": 35380
+      },
+      {
+        "word": "leaders",
+        "start_ms": 35380,
+        "end_ms": 35900
+      },
+      {
+        "word": "by",
+        "start_ms": 35900,
+        "end_ms": 36200
+      },
+      {
+        "word": "bribing",
+        "start_ms": 36200,
+        "end_ms": 36720
+      },
+      {
+        "word": "them",
+        "start_ms": 36720,
+        "end_ms": 36920
+      },
+      {
+        "word": "with",
+        "start_ms": 36920,
+        "end_ms": 37520
+      },
+      {
+        "word": "precious",
+        "start_ms": 37520,
+        "end_ms": 37820
+      },
+      {
+        "word": "stones.",
+        "start_ms": 37820,
+        "end_ms": 38280
+      }
+    ]
+  },
+  {
+    "start_ms": 39280,
+    "end_ms": 43660,
+    "text": "But their caravans were being raided in a forest not for Vrancun by a bandit,",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 39280,
+        "end_ms": 39380
+      },
+      {
+        "word": "their",
+        "start_ms": 39380,
+        "end_ms": 39520
+      },
+      {
+        "word": "caravans",
+        "start_ms": 39520,
+        "end_ms": 40180
+      },
+      {
+        "word": "were",
+        "start_ms": 40180,
+        "end_ms": 40620
+      },
+      {
+        "word": "being",
+        "start_ms": 40620,
+        "end_ms": 40820
+      },
+      {
+        "word": "raided",
+        "start_ms": 40820,
+        "end_ms": 41160
+      },
+      {
+        "word": "in",
+        "start_ms": 41160,
+        "end_ms": 41400
+      },
+      {
+        "word": "a",
+        "start_ms": 41400,
+        "end_ms": 41480
+      },
+      {
+        "word": "forest",
+        "start_ms": 41480,
+        "end_ms": 41700
+      },
+      {
+        "word": "not",
+        "start_ms": 41700,
+        "end_ms": 42100
+      },
+      {
+        "word": "for",
+        "start_ms": 42100,
+        "end_ms": 42320
+      },
+      {
+        "word": "Vrancun",
+        "start_ms": 42320,
+        "end_ms": 42800
+      },
+      {
+        "word": "by",
+        "start_ms": 42800,
+        "end_ms": 43140
+      },
+      {
+        "word": "a",
+        "start_ms": 43140,
+        "end_ms": 43240
+      },
+      {
+        "word": "bandit,",
+        "start_ms": 43240,
+        "end_ms": 43660
+      }
+    ]
+  },
+  {
+    "start_ms": 43860,
+    "end_ms": 45740,
+    "text": "so we went looking for the stones.",
+    "words": [
+      {
+        "word": "so",
+        "start_ms": 43860,
+        "end_ms": 44360
+      },
+      {
+        "word": "we",
+        "start_ms": 44360,
+        "end_ms": 44560
+      },
+      {
+        "word": "went",
+        "start_ms": 44560,
+        "end_ms": 44780
+      },
+      {
+        "word": "looking",
+        "start_ms": 44780,
+        "end_ms": 45180
+      },
+      {
+        "word": "for",
+        "start_ms": 45180,
+        "end_ms": 45420
+      },
+      {
+        "word": "the",
+        "start_ms": 45420,
+        "end_ms": 45520
+      },
+      {
+        "word": "stones.",
+        "start_ms": 45520,
+        "end_ms": 45740
+      }
+    ]
+  },
+  {
+    "start_ms": 47300,
+    "end_ms": 52380,
+    "text": "But in six months, we never met anyone who traded with him.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 47300,
+        "end_ms": 47840
+      },
+      {
+        "word": "in",
+        "start_ms": 47840,
+        "end_ms": 47980
+      },
+      {
+        "word": "six",
+        "start_ms": 47980,
+        "end_ms": 48180
+      },
+      {
+        "word": "months,",
+        "start_ms": 48180,
+        "end_ms": 48520
+      },
+      {
+        "word": "we",
+        "start_ms": 49080,
+        "end_ms": 49640
+      },
+      {
+        "word": "never",
+        "start_ms": 49640,
+        "end_ms": 49800
+      },
+      {
+        "word": "met",
+        "start_ms": 49800,
+        "end_ms": 50060
+      },
+      {
+        "word": "anyone",
+        "start_ms": 50060,
+        "end_ms": 50500
+      },
+      {
+        "word": "who",
+        "start_ms": 50500,
+        "end_ms": 51620
+      },
+      {
+        "word": "traded",
+        "start_ms": 51620,
+        "end_ms": 51820
+      },
+      {
+        "word": "with",
+        "start_ms": 51820,
+        "end_ms": 52220
+      },
+      {
+        "word": "him.",
+        "start_ms": 52220,
+        "end_ms": 52380
+      }
+    ]
+  },
+  {
+    "start_ms": 53120,
+    "end_ms": 59240,
+    "text": "One day, I saw a child playing with a ruby the size of a tangerine.",
+    "words": [
+      {
+        "word": "One",
+        "start_ms": 53120,
+        "end_ms": 53680
+      },
+      {
+        "word": "day,",
+        "start_ms": 53680,
+        "end_ms": 53960
+      },
+      {
+        "word": "I",
+        "start_ms": 54220,
+        "end_ms": 55020
+      },
+      {
+        "word": "saw",
+        "start_ms": 55020,
+        "end_ms": 55240
+      },
+      {
+        "word": "a",
+        "start_ms": 55240,
+        "end_ms": 55240
+      },
+      {
+        "word": "child",
+        "start_ms": 55240,
+        "end_ms": 55580
+      },
+      {
+        "word": "playing",
+        "start_ms": 55580,
+        "end_ms": 55960
+      },
+      {
+        "word": "with",
+        "start_ms": 55960,
+        "end_ms": 56880
+      },
+      {
+        "word": "a",
+        "start_ms": 56880,
+        "end_ms": 56960
+      },
+      {
+        "word": "ruby",
+        "start_ms": 56960,
+        "end_ms": 57180
+      },
+      {
+        "word": "the",
+        "start_ms": 57180,
+        "end_ms": 57720
+      },
+      {
+        "word": "size",
+        "start_ms": 57720,
+        "end_ms": 58040
+      },
+      {
+        "word": "of",
+        "start_ms": 58040,
+        "end_ms": 58600
+      },
+      {
+        "word": "a",
+        "start_ms": 58600,
+        "end_ms": 58680
+      },
+      {
+        "word": "tangerine.",
+        "start_ms": 58680,
+        "end_ms": 59240
+      }
+    ]
+  },
+  {
+    "start_ms": 60840,
+    "end_ms": 63640,
+    "text": "The bandit had been throwing them away.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 60840,
+        "end_ms": 61040
+      },
+      {
+        "word": "bandit",
+        "start_ms": 61040,
+        "end_ms": 61520
+      },
+      {
+        "word": "had",
+        "start_ms": 61520,
+        "end_ms": 62680
+      },
+      {
+        "word": "been",
+        "start_ms": 62680,
+        "end_ms": 62840
+      },
+      {
+        "word": "throwing",
+        "start_ms": 62840,
+        "end_ms": 63100
+      },
+      {
+        "word": "them",
+        "start_ms": 63100,
+        "end_ms": 63360
+      },
+      {
+        "word": "away.",
+        "start_ms": 63360,
+        "end_ms": 63640
+      }
+    ]
+  },
+  {
+    "start_ms": 64880,
+    "end_ms": 72180,
+    "text": "So I still, well, because he thought it was good sport, because some men aren't looking for anything logical, like money.",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 64880,
+        "end_ms": 65220
+      },
+      {
+        "word": "I",
+        "start_ms": 65220,
+        "end_ms": 65440
+      },
+      {
+        "word": "still,",
+        "start_ms": 65440,
+        "end_ms": 65720
+      },
+      {
+        "word": "well,",
+        "start_ms": 65900,
+        "end_ms": 66220
+      },
+      {
+        "word": "because",
+        "start_ms": 66540,
+        "end_ms": 66580
+      },
+      {
+        "word": "he",
+        "start_ms": 66580,
+        "end_ms": 66740
+      },
+      {
+        "word": "thought",
+        "start_ms": 66740,
+        "end_ms": 66920
+      },
+      {
+        "word": "it",
+        "start_ms": 66920,
+        "end_ms": 67040
+      },
+      {
+        "word": "was",
+        "start_ms": 67040,
+        "end_ms": 67180
+      },
+      {
+        "word": "good",
+        "start_ms": 67180,
+        "end_ms": 67380
+      },
+      {
+        "word": "sport,",
+        "start_ms": 67380,
+        "end_ms": 67700
+      },
+      {
+        "word": "because",
+        "start_ms": 67920,
+        "end_ms": 68160
+      },
+      {
+        "word": "some",
+        "start_ms": 68160,
+        "end_ms": 69020
+      },
+      {
+        "word": "men",
+        "start_ms": 69020,
+        "end_ms": 69320
+      },
+      {
+        "word": "aren't",
+        "start_ms": 69320,
+        "end_ms": 69920
+      },
+      {
+        "word": "looking",
+        "start_ms": 69920,
+        "end_ms": 70180
+      },
+      {
+        "word": "for",
+        "start_ms": 70180,
+        "end_ms": 70400
+      },
+      {
+        "word": "anything",
+        "start_ms": 70400,
+        "end_ms": 70580
+      },
+      {
+        "word": "logical,",
+        "start_ms": 70580,
+        "end_ms": 71080
+      },
+      {
+        "word": "like",
+        "start_ms": 71860,
+        "end_ms": 71880
+      },
+      {
+        "word": "money.",
+        "start_ms": 71880,
+        "end_ms": 72180
+      }
+    ]
+  },
+  {
+    "start_ms": 72900,
+    "end_ms": 76920,
+    "text": "They can't be bullied, reasoned, or negotiated with.",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 72900,
+        "end_ms": 73180
+      },
+      {
+        "word": "can't",
+        "start_ms": 73180,
+        "end_ms": 73420
+      },
+      {
+        "word": "be",
+        "start_ms": 73420,
+        "end_ms": 73560
+      },
+      {
+        "word": "bullied,",
+        "start_ms": 73560,
+        "end_ms": 73780
+      },
+      {
+        "word": "reasoned,",
+        "start_ms": 74720,
+        "end_ms": 75180
+      },
+      {
+        "word": "or",
+        "start_ms": 75960,
+        "end_ms": 75980
+      },
+      {
+        "word": "negotiated",
+        "start_ms": 75980,
+        "end_ms": 76380
+      },
+      {
+        "word": "with.",
+        "start_ms": 76380,
+        "end_ms": 76920
+      }
+    ]
+  },
+  {
+    "start_ms": 77640,
+    "end_ms": 80440,
+    "text": "Some men just want to watch the wild burn.",
+    "words": [
+      {
+        "word": "Some",
+        "start_ms": 77640,
+        "end_ms": 77940
+      },
+      {
+        "word": "men",
+        "start_ms": 77940,
+        "end_ms": 78220
+      },
+      {
+        "word": "just",
+        "start_ms": 78220,
+        "end_ms": 79200
+      },
+      {
+        "word": "want",
+        "start_ms": 79200,
+        "end_ms": 79400
+      },
+      {
+        "word": "to",
+        "start_ms": 79400,
+        "end_ms": 79500
+      },
+      {
+        "word": "watch",
+        "start_ms": 79500,
+        "end_ms": 79680
+      },
+      {
+        "word": "the",
+        "start_ms": 79680,
+        "end_ms": 79900
+      },
+      {
+        "word": "wild",
+        "start_ms": 79900,
+        "end_ms": 80120
+      },
+      {
+        "word": "burn.",
+        "start_ms": 80120,
+        "end_ms": 80440
+      }
+    ]
+  }
+]

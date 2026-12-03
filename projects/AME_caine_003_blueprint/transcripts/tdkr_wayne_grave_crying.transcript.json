@@ -1,0 +1,86 @@
+[
+  {
+    "start_ms": 13240,
+    "end_ms": 16260,
+    "text": "I'm so sorry. I failed you.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 13240,
+        "end_ms": 14000
+      },
+      {
+        "word": "so",
+        "start_ms": 14000,
+        "end_ms": 14140
+      },
+      {
+        "word": "sorry.",
+        "start_ms": 14140,
+        "end_ms": 14580
+      },
+      {
+        "word": "I",
+        "start_ms": 15580,
+        "end_ms": 15600
+      },
+      {
+        "word": "failed",
+        "start_ms": 15600,
+        "end_ms": 15980
+      },
+      {
+        "word": "you.",
+        "start_ms": 15980,
+        "end_ms": 16260
+      }
+    ]
+  },
+  {
+    "start_ms": 19000,
+    "end_ms": 23380,
+    "text": "You trusted me. I love I failed you.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 18720,
+        "end_ms": 19100
+      },
+      {
+        "word": "trusted",
+        "start_ms": 19100,
+        "end_ms": 19860
+      },
+      {
+        "word": "me.",
+        "start_ms": 19860,
+        "end_ms": 20240
+      },
+      {
+        "word": "I",
+        "start_ms": 22360,
+        "end_ms": 22560
+      },
+      {
+        "word": "love",
+        "start_ms": 22560,
+        "end_ms": 22740
+      },
+      {
+        "word": "I",
+        "start_ms": 22740,
+        "end_ms": 23020
+      },
+      {
+        "word": "failed",
+        "start_ms": 23020,
+        "end_ms": 23200
+      },
+      {
+        "word": "you.",
+        "start_ms": 23200,
+        "end_ms": 23380
+      }
+    ]
+  }
+]

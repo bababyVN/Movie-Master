@@ -1,0 +1,3939 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 9080,
+    "text": "Five, four, three, two, one, go.",
+    "words": [
+      {
+        "word": "Five,",
+        "start_ms": 0,
+        "end_ms": 660
+      },
+      {
+        "word": "four,",
+        "start_ms": 1420,
+        "end_ms": 2460
+      },
+      {
+        "word": "three,",
+        "start_ms": 3820,
+        "end_ms": 4200
+      },
+      {
+        "word": "two,",
+        "start_ms": 5480,
+        "end_ms": 5760
+      },
+      {
+        "word": "one,",
+        "start_ms": 7500,
+        "end_ms": 7500
+      },
+      {
+        "word": "go.",
+        "start_ms": 8600,
+        "end_ms": 9080
+      }
+    ]
+  },
+  {
+    "start_ms": 16620,
+    "end_ms": 20480,
+    "text": "It is hard to think of Sir Michael Kane without thinking of this.",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 16620,
+        "end_ms": 16900
+      },
+      {
+        "word": "is",
+        "start_ms": 16900,
+        "end_ms": 17060
+      },
+      {
+        "word": "hard",
+        "start_ms": 17060,
+        "end_ms": 17360
+      },
+      {
+        "word": "to",
+        "start_ms": 17360,
+        "end_ms": 17560
+      },
+      {
+        "word": "think",
+        "start_ms": 17560,
+        "end_ms": 17780
+      },
+      {
+        "word": "of",
+        "start_ms": 17780,
+        "end_ms": 17960
+      },
+      {
+        "word": "Sir",
+        "start_ms": 17960,
+        "end_ms": 18140
+      },
+      {
+        "word": "Michael",
+        "start_ms": 18140,
+        "end_ms": 18460
+      },
+      {
+        "word": "Kane",
+        "start_ms": 18460,
+        "end_ms": 18820
+      },
+      {
+        "word": "without",
+        "start_ms": 18820,
+        "end_ms": 19380
+      },
+      {
+        "word": "thinking",
+        "start_ms": 19380,
+        "end_ms": 19900
+      },
+      {
+        "word": "of",
+        "start_ms": 19900,
+        "end_ms": 20260
+      },
+      {
+        "word": "this.",
+        "start_ms": 20260,
+        "end_ms": 20480
+      }
+    ]
+  },
+  {
+    "start_ms": 21000,
+    "end_ms": 24140,
+    "text": "You're only supposed to blow the bloody doors off.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 21000,
+        "end_ms": 21320
+      },
+      {
+        "word": "only",
+        "start_ms": 21320,
+        "end_ms": 21560
+      },
+      {
+        "word": "supposed",
+        "start_ms": 21560,
+        "end_ms": 22080
+      },
+      {
+        "word": "to",
+        "start_ms": 22080,
+        "end_ms": 22540
+      },
+      {
+        "word": "blow",
+        "start_ms": 22540,
+        "end_ms": 22740
+      },
+      {
+        "word": "the",
+        "start_ms": 22740,
+        "end_ms": 23020
+      },
+      {
+        "word": "bloody",
+        "start_ms": 23020,
+        "end_ms": 23300
+      },
+      {
+        "word": "doors",
+        "start_ms": 23300,
+        "end_ms": 23800
+      },
+      {
+        "word": "off.",
+        "start_ms": 23800,
+        "end_ms": 24140
+      }
+    ]
+  },
+  {
+    "start_ms": 24880,
+    "end_ms": 29420,
+    "text": "It had taken this working class actor well over a decade to get really noticed.",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 24880,
+        "end_ms": 25100
+      },
+      {
+        "word": "had",
+        "start_ms": 25100,
+        "end_ms": 25160
+      },
+      {
+        "word": "taken",
+        "start_ms": 25160,
+        "end_ms": 25500
+      },
+      {
+        "word": "this",
+        "start_ms": 25500,
+        "end_ms": 25720
+      },
+      {
+        "word": "working",
+        "start_ms": 25720,
+        "end_ms": 25980
+      },
+      {
+        "word": "class",
+        "start_ms": 25980,
+        "end_ms": 26380
+      },
+      {
+        "word": "actor",
+        "start_ms": 26380,
+        "end_ms": 26760
+      },
+      {
+        "word": "well",
+        "start_ms": 26760,
+        "end_ms": 27080
+      },
+      {
+        "word": "over",
+        "start_ms": 27080,
+        "end_ms": 27400
+      },
+      {
+        "word": "a",
+        "start_ms": 27400,
+        "end_ms": 27520
+      },
+      {
+        "word": "decade",
+        "start_ms": 27520,
+        "end_ms": 27900
+      },
+      {
+        "word": "to",
+        "start_ms": 27900,
+        "end_ms": 28420
+      },
+      {
+        "word": "get",
+        "start_ms": 28420,
+        "end_ms": 28580
+      },
+      {
+        "word": "really",
+        "start_ms": 28580,
+        "end_ms": 29000
+      },
+      {
+        "word": "noticed.",
+        "start_ms": 29000,
+        "end_ms": 29420
+      }
+    ]
+  },
+  {
+    "start_ms": 30700,
+    "end_ms": 35920,
+    "text": "In 1964, Zulu, which required this cockney to play an upper-class officer.",
+    "words": [
+      {
+        "word": "In",
+        "start_ms": 30700,
+        "end_ms": 31260
+      },
+      {
+        "word": "1964,",
+        "start_ms": 31260,
+        "end_ms": 31820
+      },
+      {
+        "word": "Zulu,",
+        "start_ms": 32260,
+        "end_ms": 32600
+      },
+      {
+        "word": "which",
+        "start_ms": 33160,
+        "end_ms": 33160
+      },
+      {
+        "word": "required",
+        "start_ms": 33160,
+        "end_ms": 33480
+      },
+      {
+        "word": "this",
+        "start_ms": 33480,
+        "end_ms": 33800
+      },
+      {
+        "word": "cockney",
+        "start_ms": 33800,
+        "end_ms": 34320
+      },
+      {
+        "word": "to",
+        "start_ms": 34320,
+        "end_ms": 34660
+      },
+      {
+        "word": "play",
+        "start_ms": 34660,
+        "end_ms": 34860
+      },
+      {
+        "word": "an",
+        "start_ms": 34860,
+        "end_ms": 35020
+      },
+      {
+        "word": "upper",
+        "start_ms": 35020,
+        "end_ms": 35100
+      },
+      {
+        "word": "-class",
+        "start_ms": 35100,
+        "end_ms": 35380
+      },
+      {
+        "word": "officer.",
+        "start_ms": 35380,
+        "end_ms": 35920
+      }
+    ]
+  },
+  {
+    "start_ms": 36200,
+    "end_ms": 39080,
+    "text": "If 1,200 men couldn't hold a defensive position this morning,",
+    "words": [
+      {
+        "word": "If",
+        "start_ms": 36200,
+        "end_ms": 36260
+      },
+      {
+        "word": "1",
+        "start_ms": 36260,
+        "end_ms": 36420
+      },
+      {
+        "word": ",200",
+        "start_ms": 36420,
+        "end_ms": 36920
+      },
+      {
+        "word": "men",
+        "start_ms": 36920,
+        "end_ms": 37260
+      },
+      {
+        "word": "couldn't",
+        "start_ms": 37260,
+        "end_ms": 37580
+      },
+      {
+        "word": "hold",
+        "start_ms": 37580,
+        "end_ms": 37760
+      },
+      {
+        "word": "a",
+        "start_ms": 37760,
+        "end_ms": 37900
+      },
+      {
+        "word": "defensive",
+        "start_ms": 37900,
+        "end_ms": 38080
+      },
+      {
+        "word": "position",
+        "start_ms": 38080,
+        "end_ms": 38600
+      },
+      {
+        "word": "this",
+        "start_ms": 38600,
+        "end_ms": 38800
+      },
+      {
+        "word": "morning,",
+        "start_ms": 38800,
+        "end_ms": 39080
+      }
+    ]
+  },
+  {
+    "start_ms": 39500,
+    "end_ms": 40540,
+    "text": "what chance would we with a hundred?",
+    "words": [
+      {
+        "word": "what",
+        "start_ms": 39500,
+        "end_ms": 39580
+      },
+      {
+        "word": "chance",
+        "start_ms": 39580,
+        "end_ms": 39800
+      },
+      {
+        "word": "would",
+        "start_ms": 39800,
+        "end_ms": 39980
+      },
+      {
+        "word": "we",
+        "start_ms": 39980,
+        "end_ms": 40120
+      },
+      {
+        "word": "with",
+        "start_ms": 40120,
+        "end_ms": 40260
+      },
+      {
+        "word": "a",
+        "start_ms": 40260,
+        "end_ms": 40360
+      },
+      {
+        "word": "hundred?",
+        "start_ms": 40360,
+        "end_ms": 40540
+      }
+    ]
+  },
+  {
+    "start_ms": 40780,
+    "end_ms": 43760,
+    "text": "It was the moment he announced himself as a screen star.",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 40780,
+        "end_ms": 40800
+      },
+      {
+        "word": "was",
+        "start_ms": 40800,
+        "end_ms": 40880
+      },
+      {
+        "word": "the",
+        "start_ms": 40880,
+        "end_ms": 40980
+      },
+      {
+        "word": "moment",
+        "start_ms": 40980,
+        "end_ms": 41320
+      },
+      {
+        "word": "he",
+        "start_ms": 41320,
+        "end_ms": 41540
+      },
+      {
+        "word": "announced",
+        "start_ms": 41540,
+        "end_ms": 41840
+      },
+      {
+        "word": "himself",
+        "start_ms": 41840,
+        "end_ms": 42400
+      },
+      {
+        "word": "as",
+        "start_ms": 42400,
+        "end_ms": 42860
+      },
+      {
+        "word": "a",
+        "start_ms": 42860,
+        "end_ms": 42980
+      },
+      {
+        "word": "screen",
+        "start_ms": 42980,
+        "end_ms": 43260
+      },
+      {
+        "word": "star.",
+        "start_ms": 43260,
+        "end_ms": 43760
+      }
+    ]
+  },
+  {
+    "start_ms": 44480,
+    "end_ms": 49420,
+    "text": "In truth, his name is Michael Kane, and no one will forget his name.",
+    "words": [
+      {
+        "word": "In",
+        "start_ms": 44480,
+        "end_ms": 45040
+      },
+      {
+        "word": "truth,",
+        "start_ms": 45040,
+        "end_ms": 45360
+      },
+      {
+        "word": "his",
+        "start_ms": 45780,
+        "end_ms": 45860
+      },
+      {
+        "word": "name",
+        "start_ms": 45860,
+        "end_ms": 46140
+      },
+      {
+        "word": "is",
+        "start_ms": 46140,
+        "end_ms": 46420
+      },
+      {
+        "word": "Michael",
+        "start_ms": 46420,
+        "end_ms": 46680
+      },
+      {
+        "word": "Kane,",
+        "start_ms": 46680,
+        "end_ms": 47140
+      },
+      {
+        "word": "and",
+        "start_ms": 47580,
+        "end_ms": 47880
+      },
+      {
+        "word": "no",
+        "start_ms": 47880,
+        "end_ms": 48140
+      },
+      {
+        "word": "one",
+        "start_ms": 48140,
+        "end_ms": 48380
+      },
+      {
+        "word": "will",
+        "start_ms": 48380,
+        "end_ms": 48580
+      },
+      {
+        "word": "forget",
+        "start_ms": 48580,
+        "end_ms": 48860
+      },
+      {
+        "word": "his",
+        "start_ms": 48860,
+        "end_ms": 49180
+      },
+      {
+        "word": "name.",
+        "start_ms": 49180,
+        "end_ms": 49420
+      }
+    ]
+  },
+  {
+    "start_ms": 49920,
+    "end_ms": 53300,
+    "text": "The following year, he was spy Harry Palmer in the Ipcrest file.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 49920,
+        "end_ms": 50080
+      },
+      {
+        "word": "following",
+        "start_ms": 50080,
+        "end_ms": 50340
+      },
+      {
+        "word": "year,",
+        "start_ms": 50340,
+        "end_ms": 50680
+      },
+      {
+        "word": "he",
+        "start_ms": 50920,
+        "end_ms": 50940
+      },
+      {
+        "word": "was",
+        "start_ms": 50940,
+        "end_ms": 51080
+      },
+      {
+        "word": "spy",
+        "start_ms": 51080,
+        "end_ms": 51360
+      },
+      {
+        "word": "Harry",
+        "start_ms": 51360,
+        "end_ms": 51680
+      },
+      {
+        "word": "Palmer",
+        "start_ms": 51680,
+        "end_ms": 52100
+      },
+      {
+        "word": "in",
+        "start_ms": 52100,
+        "end_ms": 52420
+      },
+      {
+        "word": "the",
+        "start_ms": 52420,
+        "end_ms": 52540
+      },
+      {
+        "word": "Ipcrest",
+        "start_ms": 52540,
+        "end_ms": 52980
+      },
+      {
+        "word": "file.",
+        "start_ms": 52980,
+        "end_ms": 53300
+      }
+    ]
+  },
+  {
+    "start_ms": 53920,
+    "end_ms": 59020,
+    "text": "The thick-rimmed spectacles, the sharp suit, his accent, the opposite of James Bond.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 53920,
+        "end_ms": 54180
+      },
+      {
+        "word": "thick",
+        "start_ms": 54180,
+        "end_ms": 54380
+      },
+      {
+        "word": "-rimmed",
+        "start_ms": 54380,
+        "end_ms": 54840
+      },
+      {
+        "word": "spectacles,",
+        "start_ms": 54840,
+        "end_ms": 55460
+      },
+      {
+        "word": "the",
+        "start_ms": 55820,
+        "end_ms": 55960
+      },
+      {
+        "word": "sharp",
+        "start_ms": 55960,
+        "end_ms": 56200
+      },
+      {
+        "word": "suit,",
+        "start_ms": 56200,
+        "end_ms": 56620
+      },
+      {
+        "word": "his",
+        "start_ms": 56880,
+        "end_ms": 57000
+      },
+      {
+        "word": "accent,",
+        "start_ms": 57000,
+        "end_ms": 57340
+      },
+      {
+        "word": "the",
+        "start_ms": 57800,
+        "end_ms": 57860
+      },
+      {
+        "word": "opposite",
+        "start_ms": 57860,
+        "end_ms": 58100
+      },
+      {
+        "word": "of",
+        "start_ms": 58100,
+        "end_ms": 58460
+      },
+      {
+        "word": "James",
+        "start_ms": 58460,
+        "end_ms": 58700
+      },
+      {
+        "word": "Bond.",
+        "start_ms": 58700,
+        "end_ms": 59020
+      }
+    ]
+  },
+  {
+    "start_ms": 59020,
+    "end_ms": 62240,
+    "text": "Someone is trying to frame me. You've got to help me.",
+    "words": [
+      {
+        "word": "Someone",
+        "start_ms": 59020,
+        "end_ms": 60080
+      },
+      {
+        "word": "is",
+        "start_ms": 60080,
+        "end_ms": 60420
+      },
+      {
+        "word": "trying",
+        "start_ms": 60420,
+        "end_ms": 60560
+      },
+      {
+        "word": "to",
+        "start_ms": 60560,
+        "end_ms": 60780
+      },
+      {
+        "word": "frame",
+        "start_ms": 60780,
+        "end_ms": 61060
+      },
+      {
+        "word": "me.",
+        "start_ms": 61060,
+        "end_ms": 61320
+      },
+      {
+        "word": "You've",
+        "start_ms": 61580,
+        "end_ms": 61640
+      },
+      {
+        "word": "got",
+        "start_ms": 61640,
+        "end_ms": 61780
+      },
+      {
+        "word": "to",
+        "start_ms": 61780,
+        "end_ms": 61840
+      },
+      {
+        "word": "help",
+        "start_ms": 61840,
+        "end_ms": 62060
+      },
+      {
+        "word": "me.",
+        "start_ms": 62060,
+        "end_ms": 62240
+      }
+    ]
+  },
+  {
+    "start_ms": 62360,
+    "end_ms": 68740,
+    "text": "British film had a new kind of nude man, and British cinema, one of its most iconic films ever.",
+    "words": [
+      {
+        "word": "British",
+        "start_ms": 62360,
+        "end_ms": 62520
+      },
+      {
+        "word": "film",
+        "start_ms": 62520,
+        "end_ms": 62860
+      },
+      {
+        "word": "had",
+        "start_ms": 62860,
+        "end_ms": 63100
+      },
+      {
+        "word": "a",
+        "start_ms": 63100,
+        "end_ms": 63240
+      },
+      {
+        "word": "new",
+        "start_ms": 63240,
+        "end_ms": 63480
+      },
+      {
+        "word": "kind",
+        "start_ms": 63480,
+        "end_ms": 63820
+      },
+      {
+        "word": "of",
+        "start_ms": 63820,
+        "end_ms": 64040
+      },
+      {
+        "word": "nude",
+        "start_ms": 64040,
+        "end_ms": 64220
+      },
+      {
+        "word": "man,",
+        "start_ms": 64220,
+        "end_ms": 64600
+      },
+      {
+        "word": "and",
+        "start_ms": 65340,
+        "end_ms": 65460
+      },
+      {
+        "word": "British",
+        "start_ms": 65460,
+        "end_ms": 65720
+      },
+      {
+        "word": "cinema,",
+        "start_ms": 65720,
+        "end_ms": 66100
+      },
+      {
+        "word": "one",
+        "start_ms": 66480,
+        "end_ms": 66680
+      },
+      {
+        "word": "of",
+        "start_ms": 66680,
+        "end_ms": 66800
+      },
+      {
+        "word": "its",
+        "start_ms": 66800,
+        "end_ms": 66900
+      },
+      {
+        "word": "most",
+        "start_ms": 66900,
+        "end_ms": 67200
+      },
+      {
+        "word": "iconic",
+        "start_ms": 67200,
+        "end_ms": 67580
+      },
+      {
+        "word": "films",
+        "start_ms": 67580,
+        "end_ms": 68140
+      },
+      {
+        "word": "ever.",
+        "start_ms": 68140,
+        "end_ms": 68740
+      }
+    ]
+  },
+  {
+    "start_ms": 69960,
+    "end_ms": 76880,
+    "text": "Born Maurice McElwight in East London in 1933, his mother, Eclina, his father, a porter in a fish market.",
+    "words": [
+      {
+        "word": "Born",
+        "start_ms": 69960,
+        "end_ms": 70300
+      },
+      {
+        "word": "Maurice",
+        "start_ms": 70300,
+        "end_ms": 70640
+      },
+      {
+        "word": "McElwight",
+        "start_ms": 70640,
+        "end_ms": 71280
+      },
+      {
+        "word": "in",
+        "start_ms": 71280,
+        "end_ms": 71460
+      },
+      {
+        "word": "East",
+        "start_ms": 71460,
+        "end_ms": 71580
+      },
+      {
+        "word": "London",
+        "start_ms": 71580,
+        "end_ms": 71860
+      },
+      {
+        "word": "in",
+        "start_ms": 71860,
+        "end_ms": 72140
+      },
+      {
+        "word": "1933,",
+        "start_ms": 72140,
+        "end_ms": 72840
+      },
+      {
+        "word": "his",
+        "start_ms": 73680,
+        "end_ms": 73760
+      },
+      {
+        "word": "mother,",
+        "start_ms": 73760,
+        "end_ms": 74060
+      },
+      {
+        "word": "Eclina,",
+        "start_ms": 74180,
+        "end_ms": 74580
+      },
+      {
+        "word": "his",
+        "start_ms": 74940,
+        "end_ms": 75040
+      },
+      {
+        "word": "father,",
+        "start_ms": 75040,
+        "end_ms": 75400
+      },
+      {
+        "word": "a",
+        "start_ms": 75560,
+        "end_ms": 75580
+      },
+      {
+        "word": "porter",
+        "start_ms": 75580,
+        "end_ms": 76000
+      },
+      {
+        "word": "in",
+        "start_ms": 76000,
+        "end_ms": 76160
+      },
+      {
+        "word": "a",
+        "start_ms": 76160,
+        "end_ms": 76280
+      },
+      {
+        "word": "fish",
+        "start_ms": 76280,
+        "end_ms": 76460
+      },
+      {
+        "word": "market.",
+        "start_ms": 76460,
+        "end_ms": 76880
+      }
+    ]
+  },
+  {
+    "start_ms": 77580,
+    "end_ms": 81040,
+    "text": "After serving in the British army in Korea, he changed his name,",
+    "words": [
+      {
+        "word": "After",
+        "start_ms": 77580,
+        "end_ms": 77660
+      },
+      {
+        "word": "serving",
+        "start_ms": 77660,
+        "end_ms": 78000
+      },
+      {
+        "word": "in",
+        "start_ms": 78000,
+        "end_ms": 78220
+      },
+      {
+        "word": "the",
+        "start_ms": 78220,
+        "end_ms": 78340
+      },
+      {
+        "word": "British",
+        "start_ms": 78340,
+        "end_ms": 78580
+      },
+      {
+        "word": "army",
+        "start_ms": 78580,
+        "end_ms": 78920
+      },
+      {
+        "word": "in",
+        "start_ms": 78920,
+        "end_ms": 79140
+      },
+      {
+        "word": "Korea,",
+        "start_ms": 79140,
+        "end_ms": 79420
+      },
+      {
+        "word": "he",
+        "start_ms": 80120,
+        "end_ms": 80220
+      },
+      {
+        "word": "changed",
+        "start_ms": 80220,
+        "end_ms": 80480
+      },
+      {
+        "word": "his",
+        "start_ms": 80480,
+        "end_ms": 80780
+      },
+      {
+        "word": "name,",
+        "start_ms": 80780,
+        "end_ms": 81040
+      }
+    ]
+  },
+  {
+    "start_ms": 81540,
+    "end_ms": 85840,
+    "text": "and Michael Kane took advantage of the changing 60s landscape.",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 81540,
+        "end_ms": 81700
+      },
+      {
+        "word": "Michael",
+        "start_ms": 81700,
+        "end_ms": 82100
+      },
+      {
+        "word": "Kane",
+        "start_ms": 82100,
+        "end_ms": 82440
+      },
+      {
+        "word": "took",
+        "start_ms": 82440,
+        "end_ms": 83080
+      },
+      {
+        "word": "advantage",
+        "start_ms": 83080,
+        "end_ms": 83520
+      },
+      {
+        "word": "of",
+        "start_ms": 83520,
+        "end_ms": 84120
+      },
+      {
+        "word": "the",
+        "start_ms": 84120,
+        "end_ms": 84260
+      },
+      {
+        "word": "changing",
+        "start_ms": 84260,
+        "end_ms": 84600
+      },
+      {
+        "word": "60s",
+        "start_ms": 84600,
+        "end_ms": 85380
+      },
+      {
+        "word": "landscape.",
+        "start_ms": 85380,
+        "end_ms": 85840
+      }
+    ]
+  },
+  {
+    "start_ms": 85840,
+    "end_ms": 91120,
+    "text": "I thought, well, if I can just go on the screen and play a real working-class person,",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 85840,
+        "end_ms": 86480
+      },
+      {
+        "word": "thought,",
+        "start_ms": 86480,
+        "end_ms": 86680
+      },
+      {
+        "word": "well,",
+        "start_ms": 86760,
+        "end_ms": 86820
+      },
+      {
+        "word": "if",
+        "start_ms": 86820,
+        "end_ms": 86980
+      },
+      {
+        "word": "I",
+        "start_ms": 86980,
+        "end_ms": 87100
+      },
+      {
+        "word": "can",
+        "start_ms": 87100,
+        "end_ms": 87280
+      },
+      {
+        "word": "just",
+        "start_ms": 87280,
+        "end_ms": 87500
+      },
+      {
+        "word": "go",
+        "start_ms": 87500,
+        "end_ms": 87760
+      },
+      {
+        "word": "on",
+        "start_ms": 87760,
+        "end_ms": 88020
+      },
+      {
+        "word": "the",
+        "start_ms": 88020,
+        "end_ms": 88200
+      },
+      {
+        "word": "screen",
+        "start_ms": 88200,
+        "end_ms": 88580
+      },
+      {
+        "word": "and",
+        "start_ms": 88580,
+        "end_ms": 89240
+      },
+      {
+        "word": "play",
+        "start_ms": 89240,
+        "end_ms": 89460
+      },
+      {
+        "word": "a",
+        "start_ms": 89460,
+        "end_ms": 89720
+      },
+      {
+        "word": "real",
+        "start_ms": 89720,
+        "end_ms": 89880
+      },
+      {
+        "word": "working",
+        "start_ms": 89880,
+        "end_ms": 90260
+      },
+      {
+        "word": "-class",
+        "start_ms": 90260,
+        "end_ms": 90560
+      },
+      {
+        "word": "person,",
+        "start_ms": 90560,
+        "end_ms": 91120
+      }
+    ]
+  },
+  {
+    "start_ms": 91520,
+    "end_ms": 93840,
+    "text": "he's not some cockney, he's not some groveling guy,",
+    "words": [
+      {
+        "word": "he's",
+        "start_ms": 91520,
+        "end_ms": 91680
+      },
+      {
+        "word": "not",
+        "start_ms": 91680,
+        "end_ms": 91820
+      },
+      {
+        "word": "some",
+        "start_ms": 91820,
+        "end_ms": 92080
+      },
+      {
+        "word": "cockney,",
+        "start_ms": 92080,
+        "end_ms": 92820
+      },
+      {
+        "word": "he's",
+        "start_ms": 92920,
+        "end_ms": 92920
+      },
+      {
+        "word": "not",
+        "start_ms": 92920,
+        "end_ms": 93020
+      },
+      {
+        "word": "some",
+        "start_ms": 93020,
+        "end_ms": 93240
+      },
+      {
+        "word": "groveling",
+        "start_ms": 93240,
+        "end_ms": 93800
+      },
+      {
+        "word": "guy,",
+        "start_ms": 93800,
+        "end_ms": 94060
+      }
+    ]
+  },
+  {
+    "start_ms": 94540,
+    "end_ms": 96740,
+    "text": "with a cap going, yes, gov, anything you like.",
+    "words": [
+      {
+        "word": "with",
+        "start_ms": 94540,
+        "end_ms": 94560
+      },
+      {
+        "word": "a",
+        "start_ms": 94560,
+        "end_ms": 94680
+      },
+      {
+        "word": "cap",
+        "start_ms": 94680,
+        "end_ms": 95160
+      },
+      {
+        "word": "going,",
+        "start_ms": 95160,
+        "end_ms": 95440
+      },
+      {
+        "word": "yes,",
+        "start_ms": 95600,
+        "end_ms": 95720
+      },
+      {
+        "word": "gov,",
+        "start_ms": 95920,
+        "end_ms": 96120
+      },
+      {
+        "word": "anything",
+        "start_ms": 96360,
+        "end_ms": 96360
+      },
+      {
+        "word": "you",
+        "start_ms": 96360,
+        "end_ms": 96600
+      },
+      {
+        "word": "like.",
+        "start_ms": 96600,
+        "end_ms": 96740
+      }
+    ]
+  },
+  {
+    "start_ms": 96960,
+    "end_ms": 98260,
+    "text": "He's a fair cockman, all this bull.",
+    "words": [
+      {
+        "word": "He's",
+        "start_ms": 96960,
+        "end_ms": 97100
+      },
+      {
+        "word": "a",
+        "start_ms": 97100,
+        "end_ms": 97180
+      },
+      {
+        "word": "fair",
+        "start_ms": 97180,
+        "end_ms": 97360
+      },
+      {
+        "word": "cockman,",
+        "start_ms": 97360,
+        "end_ms": 97820
+      },
+      {
+        "word": "all",
+        "start_ms": 97880,
+        "end_ms": 97920
+      },
+      {
+        "word": "this",
+        "start_ms": 97920,
+        "end_ms": 98060
+      },
+      {
+        "word": "bull.",
+        "start_ms": 98060,
+        "end_ms": 98260
+      }
+    ]
+  },
+  {
+    "start_ms": 99480,
+    "end_ms": 101620,
+    "text": "He's a real person. A real person.",
+    "words": [
+      {
+        "word": "He's",
+        "start_ms": 99480,
+        "end_ms": 100000
+      },
+      {
+        "word": "a",
+        "start_ms": 100000,
+        "end_ms": 100100
+      },
+      {
+        "word": "real",
+        "start_ms": 100100,
+        "end_ms": 100220
+      },
+      {
+        "word": "person.",
+        "start_ms": 100220,
+        "end_ms": 100700
+      },
+      {
+        "word": "A",
+        "start_ms": 100960,
+        "end_ms": 100960
+      },
+      {
+        "word": "real",
+        "start_ms": 100960,
+        "end_ms": 101320
+      },
+      {
+        "word": "person.",
+        "start_ms": 101320,
+        "end_ms": 101620
+      }
+    ]
+  },
+  {
+    "start_ms": 102020,
+    "end_ms": 103440,
+    "text": "My name is... Alfie.",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 102020,
+        "end_ms": 102340
+      },
+      {
+        "word": "name",
+        "start_ms": 102340,
+        "end_ms": 102540
+      },
+      {
+        "word": "is...",
+        "start_ms": 102540,
+        "end_ms": 102960
+      },
+      {
+        "word": "Alfie.",
+        "start_ms": 102960,
+        "end_ms": 103440
+      }
+    ]
+  },
+  {
+    "start_ms": 105580,
+    "end_ms": 106100,
+    "text": "Alfie.",
+    "words": [
+      {
+        "word": "Alfie.",
+        "start_ms": 105580,
+        "end_ms": 106100
+      }
+    ]
+  },
+  {
+    "start_ms": 106380,
+    "end_ms": 111740,
+    "text": "This reality extended to Alfie, set against the backdrop of the swinging 60s,",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 106380,
+        "end_ms": 106640
+      },
+      {
+        "word": "reality",
+        "start_ms": 106640,
+        "end_ms": 106940
+      },
+      {
+        "word": "extended",
+        "start_ms": 106940,
+        "end_ms": 107700
+      },
+      {
+        "word": "to",
+        "start_ms": 107700,
+        "end_ms": 108140
+      },
+      {
+        "word": "Alfie,",
+        "start_ms": 108140,
+        "end_ms": 108700
+      },
+      {
+        "word": "set",
+        "start_ms": 109060,
+        "end_ms": 109360
+      },
+      {
+        "word": "against",
+        "start_ms": 109360,
+        "end_ms": 109620
+      },
+      {
+        "word": "the",
+        "start_ms": 109620,
+        "end_ms": 109920
+      },
+      {
+        "word": "backdrop",
+        "start_ms": 109920,
+        "end_ms": 110220
+      },
+      {
+        "word": "of",
+        "start_ms": 110220,
+        "end_ms": 110500
+      },
+      {
+        "word": "the",
+        "start_ms": 110500,
+        "end_ms": 110640
+      },
+      {
+        "word": "swinging",
+        "start_ms": 110640,
+        "end_ms": 110860
+      },
+      {
+        "word": "60s,",
+        "start_ms": 110860,
+        "end_ms": 111740
+      }
+    ]
+  },
+  {
+    "start_ms": 112020,
+    "end_ms": 114600,
+    "text": "taboos like pregnancy and abortion were explored.",
+    "words": [
+      {
+        "word": "taboos",
+        "start_ms": 112020,
+        "end_ms": 112320
+      },
+      {
+        "word": "like",
+        "start_ms": 112320,
+        "end_ms": 112640
+      },
+      {
+        "word": "pregnancy",
+        "start_ms": 112640,
+        "end_ms": 112960
+      },
+      {
+        "word": "and",
+        "start_ms": 112960,
+        "end_ms": 113540
+      },
+      {
+        "word": "abortion",
+        "start_ms": 113540,
+        "end_ms": 113920
+      },
+      {
+        "word": "were",
+        "start_ms": 113920,
+        "end_ms": 114280
+      },
+      {
+        "word": "explored.",
+        "start_ms": 114280,
+        "end_ms": 114600
+      }
+    ]
+  },
+  {
+    "start_ms": 114600,
+    "end_ms": 117020,
+    "text": "I mean, you can't be sure there's something there yet, can you?",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 114600,
+        "end_ms": 114940
+      },
+      {
+        "word": "mean,",
+        "start_ms": 114940,
+        "end_ms": 115100
+      },
+      {
+        "word": "you",
+        "start_ms": 115200,
+        "end_ms": 115260
+      },
+      {
+        "word": "can't",
+        "start_ms": 115260,
+        "end_ms": 115500
+      },
+      {
+        "word": "be",
+        "start_ms": 115500,
+        "end_ms": 115640
+      },
+      {
+        "word": "sure",
+        "start_ms": 115640,
+        "end_ms": 115840
+      },
+      {
+        "word": "there's",
+        "start_ms": 115840,
+        "end_ms": 116020
+      },
+      {
+        "word": "something",
+        "start_ms": 116020,
+        "end_ms": 116180
+      },
+      {
+        "word": "there",
+        "start_ms": 116180,
+        "end_ms": 116480
+      },
+      {
+        "word": "yet,",
+        "start_ms": 116480,
+        "end_ms": 116680
+      },
+      {
+        "word": "can",
+        "start_ms": 116840,
+        "end_ms": 116900
+      },
+      {
+        "word": "you?",
+        "start_ms": 116900,
+        "end_ms": 117020
+      }
+    ]
+  },
+  {
+    "start_ms": 117180,
+    "end_ms": 119520,
+    "text": "The film brought Kane his first Oscar nomination.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 117180,
+        "end_ms": 117260
+      },
+      {
+        "word": "film",
+        "start_ms": 117260,
+        "end_ms": 117460
+      },
+      {
+        "word": "brought",
+        "start_ms": 117460,
+        "end_ms": 117700
+      },
+      {
+        "word": "Kane",
+        "start_ms": 117700,
+        "end_ms": 117980
+      },
+      {
+        "word": "his",
+        "start_ms": 117980,
+        "end_ms": 118320
+      },
+      {
+        "word": "first",
+        "start_ms": 118320,
+        "end_ms": 118620
+      },
+      {
+        "word": "Oscar",
+        "start_ms": 118620,
+        "end_ms": 119000
+      },
+      {
+        "word": "nomination.",
+        "start_ms": 119000,
+        "end_ms": 119520
+      }
+    ]
+  },
+  {
+    "start_ms": 121640,
+    "end_ms": 128420,
+    "text": "He would go on to win two in his career for Best Supporting Actor, in Hannah and her sisters in 1987.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 121640,
+        "end_ms": 122080
+      },
+      {
+        "word": "would",
+        "start_ms": 122080,
+        "end_ms": 122220
+      },
+      {
+        "word": "go",
+        "start_ms": 122220,
+        "end_ms": 122420
+      },
+      {
+        "word": "on",
+        "start_ms": 122420,
+        "end_ms": 122560
+      },
+      {
+        "word": "to",
+        "start_ms": 122560,
+        "end_ms": 122760
+      },
+      {
+        "word": "win",
+        "start_ms": 122760,
+        "end_ms": 122960
+      },
+      {
+        "word": "two",
+        "start_ms": 122960,
+        "end_ms": 123300
+      },
+      {
+        "word": "in",
+        "start_ms": 123300,
+        "end_ms": 123520
+      },
+      {
+        "word": "his",
+        "start_ms": 123520,
+        "end_ms": 123680
+      },
+      {
+        "word": "career",
+        "start_ms": 123680,
+        "end_ms": 124080
+      },
+      {
+        "word": "for",
+        "start_ms": 124080,
+        "end_ms": 124500
+      },
+      {
+        "word": "Best",
+        "start_ms": 124500,
+        "end_ms": 124700
+      },
+      {
+        "word": "Supporting",
+        "start_ms": 124700,
+        "end_ms": 125040
+      },
+      {
+        "word": "Actor,",
+        "start_ms": 125040,
+        "end_ms": 125520
+      },
+      {
+        "word": "in",
+        "start_ms": 125980,
+        "end_ms": 126120
+      },
+      {
+        "word": "Hannah",
+        "start_ms": 126120,
+        "end_ms": 126340
+      },
+      {
+        "word": "and",
+        "start_ms": 126340,
+        "end_ms": 126620
+      },
+      {
+        "word": "her",
+        "start_ms": 126620,
+        "end_ms": 126820
+      },
+      {
+        "word": "sisters",
+        "start_ms": 126820,
+        "end_ms": 127140
+      },
+      {
+        "word": "in",
+        "start_ms": 127140,
+        "end_ms": 127400
+      },
+      {
+        "word": "1987.",
+        "start_ms": 127400,
+        "end_ms": 128420
+      }
+    ]
+  },
+  {
+    "start_ms": 128640,
+    "end_ms": 131480,
+    "text": "She gives me a very deep feeling of being part of something.",
+    "words": [
+      {
+        "word": "She",
+        "start_ms": 128640,
+        "end_ms": 128760
+      },
+      {
+        "word": "gives",
+        "start_ms": 128760,
+        "end_ms": 128860
+      },
+      {
+        "word": "me",
+        "start_ms": 128860,
+        "end_ms": 129040
+      },
+      {
+        "word": "a",
+        "start_ms": 129040,
+        "end_ms": 129120
+      },
+      {
+        "word": "very",
+        "start_ms": 129120,
+        "end_ms": 129280
+      },
+      {
+        "word": "deep",
+        "start_ms": 129280,
+        "end_ms": 129500
+      },
+      {
+        "word": "feeling",
+        "start_ms": 129500,
+        "end_ms": 129920
+      },
+      {
+        "word": "of",
+        "start_ms": 129920,
+        "end_ms": 130340
+      },
+      {
+        "word": "being",
+        "start_ms": 130340,
+        "end_ms": 130540
+      },
+      {
+        "word": "part",
+        "start_ms": 130540,
+        "end_ms": 130940
+      },
+      {
+        "word": "of",
+        "start_ms": 130940,
+        "end_ms": 131140
+      },
+      {
+        "word": "something.",
+        "start_ms": 131140,
+        "end_ms": 131480
+      }
+    ]
+  },
+  {
+    "start_ms": 132060,
+    "end_ms": 134920,
+    "text": "And 13 years later, for the cider house rules.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 132060,
+        "end_ms": 132280
+      },
+      {
+        "word": "13",
+        "start_ms": 132280,
+        "end_ms": 132600
+      },
+      {
+        "word": "years",
+        "start_ms": 132600,
+        "end_ms": 132980
+      },
+      {
+        "word": "later,",
+        "start_ms": 132980,
+        "end_ms": 133440
+      },
+      {
+        "word": "for",
+        "start_ms": 133880,
+        "end_ms": 133900
+      },
+      {
+        "word": "the",
+        "start_ms": 133900,
+        "end_ms": 134000
+      },
+      {
+        "word": "cider",
+        "start_ms": 134000,
+        "end_ms": 134280
+      },
+      {
+        "word": "house",
+        "start_ms": 134280,
+        "end_ms": 134680
+      },
+      {
+        "word": "rules.",
+        "start_ms": 134680,
+        "end_ms": 134920
+      }
+    ]
+  },
+  {
+    "start_ms": 136300,
+    "end_ms": 141400,
+    "text": "Now, I know you're an expert on Blake now, but I haven't had the benefit of your wisdom on the subject.",
+    "words": [
+      {
+        "word": "Now,",
+        "start_ms": 136300,
+        "end_ms": 136740
+      },
+      {
+        "word": "I",
+        "start_ms": 136840,
+        "end_ms": 136980
+      },
+      {
+        "word": "know",
+        "start_ms": 136980,
+        "end_ms": 137260
+      },
+      {
+        "word": "you're",
+        "start_ms": 137260,
+        "end_ms": 137560
+      },
+      {
+        "word": "an",
+        "start_ms": 137560,
+        "end_ms": 137680
+      },
+      {
+        "word": "expert",
+        "start_ms": 137680,
+        "end_ms": 137900
+      },
+      {
+        "word": "on",
+        "start_ms": 137900,
+        "end_ms": 138140
+      },
+      {
+        "word": "Blake",
+        "start_ms": 138140,
+        "end_ms": 138280
+      },
+      {
+        "word": "now,",
+        "start_ms": 138280,
+        "end_ms": 138620
+      },
+      {
+        "word": "but",
+        "start_ms": 138820,
+        "end_ms": 139320
+      },
+      {
+        "word": "I",
+        "start_ms": 139320,
+        "end_ms": 139520
+      },
+      {
+        "word": "haven't",
+        "start_ms": 139520,
+        "end_ms": 139800
+      },
+      {
+        "word": "had",
+        "start_ms": 139800,
+        "end_ms": 139880
+      },
+      {
+        "word": "the",
+        "start_ms": 139880,
+        "end_ms": 140000
+      },
+      {
+        "word": "benefit",
+        "start_ms": 140000,
+        "end_ms": 140280
+      },
+      {
+        "word": "of",
+        "start_ms": 140280,
+        "end_ms": 140500
+      },
+      {
+        "word": "your",
+        "start_ms": 140500,
+        "end_ms": 140620
+      },
+      {
+        "word": "wisdom",
+        "start_ms": 140620,
+        "end_ms": 140920
+      },
+      {
+        "word": "on",
+        "start_ms": 140920,
+        "end_ms": 141080
+      },
+      {
+        "word": "the",
+        "start_ms": 141080,
+        "end_ms": 141180
+      },
+      {
+        "word": "subject.",
+        "start_ms": 141180,
+        "end_ms": 141400
+      }
+    ]
+  },
+  {
+    "start_ms": 141400,
+    "end_ms": 145040,
+    "text": "He showed his range in the variety of roles he took on,",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 141400,
+        "end_ms": 142140
+      },
+      {
+        "word": "showed",
+        "start_ms": 142140,
+        "end_ms": 142360
+      },
+      {
+        "word": "his",
+        "start_ms": 142360,
+        "end_ms": 142560
+      },
+      {
+        "word": "range",
+        "start_ms": 142560,
+        "end_ms": 142900
+      },
+      {
+        "word": "in",
+        "start_ms": 142900,
+        "end_ms": 143240
+      },
+      {
+        "word": "the",
+        "start_ms": 143240,
+        "end_ms": 143340
+      },
+      {
+        "word": "variety",
+        "start_ms": 143340,
+        "end_ms": 143700
+      },
+      {
+        "word": "of",
+        "start_ms": 143700,
+        "end_ms": 144020
+      },
+      {
+        "word": "roles",
+        "start_ms": 144020,
+        "end_ms": 144340
+      },
+      {
+        "word": "he",
+        "start_ms": 144340,
+        "end_ms": 144540
+      },
+      {
+        "word": "took",
+        "start_ms": 144540,
+        "end_ms": 144740
+      },
+      {
+        "word": "on,",
+        "start_ms": 144740,
+        "end_ms": 145040
+      }
+    ]
+  },
+  {
+    "start_ms": 145460,
+    "end_ms": 150200,
+    "text": "winning a Best Actor BAFTA for playing a jaded and alcoholic university tutor",
+    "words": [
+      {
+        "word": "winning",
+        "start_ms": 145460,
+        "end_ms": 145700
+      },
+      {
+        "word": "a",
+        "start_ms": 145700,
+        "end_ms": 145900
+      },
+      {
+        "word": "Best",
+        "start_ms": 145900,
+        "end_ms": 146080
+      },
+      {
+        "word": "Actor",
+        "start_ms": 146080,
+        "end_ms": 146460
+      },
+      {
+        "word": "BAFTA",
+        "start_ms": 146460,
+        "end_ms": 146840
+      },
+      {
+        "word": "for",
+        "start_ms": 146840,
+        "end_ms": 147340
+      },
+      {
+        "word": "playing",
+        "start_ms": 147340,
+        "end_ms": 147640
+      },
+      {
+        "word": "a",
+        "start_ms": 147640,
+        "end_ms": 147760
+      },
+      {
+        "word": "jaded",
+        "start_ms": 147760,
+        "end_ms": 148260
+      },
+      {
+        "word": "and",
+        "start_ms": 148260,
+        "end_ms": 148420
+      },
+      {
+        "word": "alcoholic",
+        "start_ms": 148420,
+        "end_ms": 148800
+      },
+      {
+        "word": "university",
+        "start_ms": 148800,
+        "end_ms": 149540
+      },
+      {
+        "word": "tutor",
+        "start_ms": 149540,
+        "end_ms": 150200
+      }
+    ]
+  },
+  {
+    "start_ms": 150200,
+    "end_ms": 153440,
+    "text": "in educating Rita opposite Julie Walters.",
+    "words": [
+      {
+        "word": "in",
+        "start_ms": 150200,
+        "end_ms": 150860
+      },
+      {
+        "word": "educating",
+        "start_ms": 150860,
+        "end_ms": 151300
+      },
+      {
+        "word": "Rita",
+        "start_ms": 151300,
+        "end_ms": 151800
+      },
+      {
+        "word": "opposite",
+        "start_ms": 151800,
+        "end_ms": 152560
+      },
+      {
+        "word": "Julie",
+        "start_ms": 152560,
+        "end_ms": 153000
+      },
+      {
+        "word": "Walters.",
+        "start_ms": 153000,
+        "end_ms": 153440
+      }
+    ]
+  },
+  {
+    "start_ms": 153860,
+    "end_ms": 156980,
+    "text": "Bitter? Why didn't you walk in here 20 years ago?",
+    "words": [
+      {
+        "word": "Bitter?",
+        "start_ms": 153860,
+        "end_ms": 154300
+      },
+      {
+        "word": "Why",
+        "start_ms": 154940,
+        "end_ms": 155380
+      },
+      {
+        "word": "didn't",
+        "start_ms": 155380,
+        "end_ms": 155680
+      },
+      {
+        "word": "you",
+        "start_ms": 155680,
+        "end_ms": 155760
+      },
+      {
+        "word": "walk",
+        "start_ms": 155760,
+        "end_ms": 156000
+      },
+      {
+        "word": "in",
+        "start_ms": 156000,
+        "end_ms": 156120
+      },
+      {
+        "word": "here",
+        "start_ms": 156120,
+        "end_ms": 156240
+      },
+      {
+        "word": "20",
+        "start_ms": 156240,
+        "end_ms": 156400
+      },
+      {
+        "word": "years",
+        "start_ms": 156400,
+        "end_ms": 156760
+      },
+      {
+        "word": "ago?",
+        "start_ms": 156760,
+        "end_ms": 156980
+      }
+    ]
+  },
+  {
+    "start_ms": 157760,
+    "end_ms": 159860,
+    "text": "I don't think they would have accepted me at the age of six.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 157760,
+        "end_ms": 157900
+      },
+      {
+        "word": "don't",
+        "start_ms": 157900,
+        "end_ms": 158060
+      },
+      {
+        "word": "think",
+        "start_ms": 158060,
+        "end_ms": 158180
+      },
+      {
+        "word": "they",
+        "start_ms": 158180,
+        "end_ms": 158280
+      },
+      {
+        "word": "would",
+        "start_ms": 158280,
+        "end_ms": 158400
+      },
+      {
+        "word": "have",
+        "start_ms": 158400,
+        "end_ms": 158520
+      },
+      {
+        "word": "accepted",
+        "start_ms": 158520,
+        "end_ms": 158780
+      },
+      {
+        "word": "me",
+        "start_ms": 158780,
+        "end_ms": 159120
+      },
+      {
+        "word": "at",
+        "start_ms": 159120,
+        "end_ms": 159240
+      },
+      {
+        "word": "the",
+        "start_ms": 159240,
+        "end_ms": 159320
+      },
+      {
+        "word": "age",
+        "start_ms": 159320,
+        "end_ms": 159520
+      },
+      {
+        "word": "of",
+        "start_ms": 159520,
+        "end_ms": 159640
+      },
+      {
+        "word": "six.",
+        "start_ms": 159640,
+        "end_ms": 159860
+      }
+    ]
+  },
+  {
+    "start_ms": 161460,
+    "end_ms": 163300,
+    "text": "Will you be one in the back putter?",
+    "words": [
+      {
+        "word": "Will",
+        "start_ms": 161460,
+        "end_ms": 161900
+      },
+      {
+        "word": "you",
+        "start_ms": 161900,
+        "end_ms": 162020
+      },
+      {
+        "word": "be",
+        "start_ms": 162020,
+        "end_ms": 162220
+      },
+      {
+        "word": "one",
+        "start_ms": 162220,
+        "end_ms": 162420
+      },
+      {
+        "word": "in",
+        "start_ms": 162420,
+        "end_ms": 162580
+      },
+      {
+        "word": "the",
+        "start_ms": 162580,
+        "end_ms": 162700
+      },
+      {
+        "word": "back",
+        "start_ms": 162700,
+        "end_ms": 162840
+      },
+      {
+        "word": "putter?",
+        "start_ms": 162840,
+        "end_ms": 163300
+      }
+    ]
+  },
+  {
+    "start_ms": 163460,
+    "end_ms": 165220,
+    "text": "In the middle of the day Alfred, not very subtle.",
+    "words": [
+      {
+        "word": "In",
+        "start_ms": 163460,
+        "end_ms": 163520
+      },
+      {
+        "word": "the",
+        "start_ms": 163520,
+        "end_ms": 163540
+      },
+      {
+        "word": "middle",
+        "start_ms": 163540,
+        "end_ms": 163660
+      },
+      {
+        "word": "of",
+        "start_ms": 163660,
+        "end_ms": 163840
+      },
+      {
+        "word": "the",
+        "start_ms": 163840,
+        "end_ms": 163880
+      },
+      {
+        "word": "day",
+        "start_ms": 163880,
+        "end_ms": 164040
+      },
+      {
+        "word": "Alfred,",
+        "start_ms": 164040,
+        "end_ms": 164280
+      },
+      {
+        "word": "not",
+        "start_ms": 164700,
+        "end_ms": 164780
+      },
+      {
+        "word": "very",
+        "start_ms": 164780,
+        "end_ms": 164920
+      },
+      {
+        "word": "subtle.",
+        "start_ms": 164920,
+        "end_ms": 165220
+      }
+    ]
+  },
+  {
+    "start_ms": 165620,
+    "end_ms": 166400,
+    "text": "Don't let him book any day.",
+    "words": [
+      {
+        "word": "Don't",
+        "start_ms": 165620,
+        "end_ms": 165640
+      },
+      {
+        "word": "let",
+        "start_ms": 165640,
+        "end_ms": 165780
+      },
+      {
+        "word": "him",
+        "start_ms": 165780,
+        "end_ms": 165820
+      },
+      {
+        "word": "book",
+        "start_ms": 165820,
+        "end_ms": 166020
+      },
+      {
+        "word": "any",
+        "start_ms": 166020,
+        "end_ms": 166180
+      },
+      {
+        "word": "day.",
+        "start_ms": 166180,
+        "end_ms": 166400
+      }
+    ]
+  },
+  {
+    "start_ms": 168660,
+    "end_ms": 169620,
+    "text": "Much more subtle.",
+    "words": [
+      {
+        "word": "Much",
+        "start_ms": 168660,
+        "end_ms": 169100
+      },
+      {
+        "word": "more",
+        "start_ms": 169100,
+        "end_ms": 169440
+      },
+      {
+        "word": "subtle.",
+        "start_ms": 169440,
+        "end_ms": 169620
+      }
+    ]
+  },
+  {
+    "start_ms": 170640,
+    "end_ms": 175500,
+    "text": "Kane enjoyed a long collaboration with writer and director Christopher Nolan.",
+    "words": [
+      {
+        "word": "Kane",
+        "start_ms": 170640,
+        "end_ms": 171200
+      },
+      {
+        "word": "enjoyed",
+        "start_ms": 171200,
+        "end_ms": 171660
+      },
+      {
+        "word": "a",
+        "start_ms": 171660,
+        "end_ms": 172040
+      },
+      {
+        "word": "long",
+        "start_ms": 172040,
+        "end_ms": 172240
+      },
+      {
+        "word": "collaboration",
+        "start_ms": 172240,
+        "end_ms": 172860
+      },
+      {
+        "word": "with",
+        "start_ms": 172860,
+        "end_ms": 173560
+      },
+      {
+        "word": "writer",
+        "start_ms": 173560,
+        "end_ms": 173820
+      },
+      {
+        "word": "and",
+        "start_ms": 173820,
+        "end_ms": 174180
+      },
+      {
+        "word": "director",
+        "start_ms": 174180,
+        "end_ms": 174460
+      },
+      {
+        "word": "Christopher",
+        "start_ms": 174460,
+        "end_ms": 175100
+      },
+      {
+        "word": "Nolan.",
+        "start_ms": 175100,
+        "end_ms": 175500
+      }
+    ]
+  },
+  {
+    "start_ms": 175720,
+    "end_ms": 179700,
+    "text": "You crossed the line first, so you squeezed him, you hammered him to the point of desperation.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 175720,
+        "end_ms": 175800
+      },
+      {
+        "word": "crossed",
+        "start_ms": 175800,
+        "end_ms": 176060
+      },
+      {
+        "word": "the",
+        "start_ms": 176060,
+        "end_ms": 176300
+      },
+      {
+        "word": "line",
+        "start_ms": 176300,
+        "end_ms": 176500
+      },
+      {
+        "word": "first,",
+        "start_ms": 176500,
+        "end_ms": 176800
+      },
+      {
+        "word": "so",
+        "start_ms": 177040,
+        "end_ms": 177040
+      },
+      {
+        "word": "you",
+        "start_ms": 177040,
+        "end_ms": 177240
+      },
+      {
+        "word": "squeezed",
+        "start_ms": 177240,
+        "end_ms": 177580
+      },
+      {
+        "word": "him,",
+        "start_ms": 177580,
+        "end_ms": 177860
+      },
+      {
+        "word": "you",
+        "start_ms": 178020,
+        "end_ms": 178080
+      },
+      {
+        "word": "hammered",
+        "start_ms": 178080,
+        "end_ms": 178340
+      },
+      {
+        "word": "him",
+        "start_ms": 178340,
+        "end_ms": 178580
+      },
+      {
+        "word": "to",
+        "start_ms": 178580,
+        "end_ms": 178740
+      },
+      {
+        "word": "the",
+        "start_ms": 178740,
+        "end_ms": 178860
+      },
+      {
+        "word": "point",
+        "start_ms": 178860,
+        "end_ms": 179100
+      },
+      {
+        "word": "of",
+        "start_ms": 179100,
+        "end_ms": 179280
+      },
+      {
+        "word": "desperation.",
+        "start_ms": 179280,
+        "end_ms": 179700
+      }
+    ]
+  },
+  {
+    "start_ms": 180680,
+    "end_ms": 185280,
+    "text": "But for all the quality, he was not averse to taking roles simply for the money.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 180680,
+        "end_ms": 180800
+      },
+      {
+        "word": "for",
+        "start_ms": 180800,
+        "end_ms": 180920
+      },
+      {
+        "word": "all",
+        "start_ms": 180920,
+        "end_ms": 181100
+      },
+      {
+        "word": "the",
+        "start_ms": 181100,
+        "end_ms": 181220
+      },
+      {
+        "word": "quality,",
+        "start_ms": 181220,
+        "end_ms": 181560
+      },
+      {
+        "word": "he",
+        "start_ms": 182140,
+        "end_ms": 182260
+      },
+      {
+        "word": "was",
+        "start_ms": 182260,
+        "end_ms": 182380
+      },
+      {
+        "word": "not",
+        "start_ms": 182380,
+        "end_ms": 182600
+      },
+      {
+        "word": "averse",
+        "start_ms": 182600,
+        "end_ms": 182960
+      },
+      {
+        "word": "to",
+        "start_ms": 182960,
+        "end_ms": 183200
+      },
+      {
+        "word": "taking",
+        "start_ms": 183200,
+        "end_ms": 183520
+      },
+      {
+        "word": "roles",
+        "start_ms": 183520,
+        "end_ms": 183880
+      },
+      {
+        "word": "simply",
+        "start_ms": 183880,
+        "end_ms": 184520
+      },
+      {
+        "word": "for",
+        "start_ms": 184520,
+        "end_ms": 184940
+      },
+      {
+        "word": "the",
+        "start_ms": 184940,
+        "end_ms": 185040
+      },
+      {
+        "word": "money.",
+        "start_ms": 185040,
+        "end_ms": 185280
+      }
+    ]
+  },
+  {
+    "start_ms": 185940,
+    "end_ms": 190400,
+    "text": "Jaws 4 was critically panned, and he said afterwards, it brought him a house.",
+    "words": [
+      {
+        "word": "Jaws",
+        "start_ms": 185940,
+        "end_ms": 186120
+      },
+      {
+        "word": "4",
+        "start_ms": 186120,
+        "end_ms": 186420
+      },
+      {
+        "word": "was",
+        "start_ms": 186420,
+        "end_ms": 186720
+      },
+      {
+        "word": "critically",
+        "start_ms": 186720,
+        "end_ms": 187180
+      },
+      {
+        "word": "panned,",
+        "start_ms": 187180,
+        "end_ms": 187820
+      },
+      {
+        "word": "and",
+        "start_ms": 188320,
+        "end_ms": 188320
+      },
+      {
+        "word": "he",
+        "start_ms": 188320,
+        "end_ms": 188380
+      },
+      {
+        "word": "said",
+        "start_ms": 188380,
+        "end_ms": 188580
+      },
+      {
+        "word": "afterwards,",
+        "start_ms": 188580,
+        "end_ms": 188960
+      },
+      {
+        "word": "it",
+        "start_ms": 189320,
+        "end_ms": 189480
+      },
+      {
+        "word": "brought",
+        "start_ms": 189480,
+        "end_ms": 189680
+      },
+      {
+        "word": "him",
+        "start_ms": 189680,
+        "end_ms": 189980
+      },
+      {
+        "word": "a",
+        "start_ms": 189980,
+        "end_ms": 190180
+      },
+      {
+        "word": "house.",
+        "start_ms": 190180,
+        "end_ms": 190400
+      }
+    ]
+  },
+  {
+    "start_ms": 192340,
+    "end_ms": 195360,
+    "text": "Hugely prolific, his career brought him much recognition.",
+    "words": [
+      {
+        "word": "Hugely",
+        "start_ms": 192340,
+        "end_ms": 192900
+      },
+      {
+        "word": "prolific,",
+        "start_ms": 192900,
+        "end_ms": 193180
+      },
+      {
+        "word": "his",
+        "start_ms": 193660,
+        "end_ms": 193720
+      },
+      {
+        "word": "career",
+        "start_ms": 193720,
+        "end_ms": 194040
+      },
+      {
+        "word": "brought",
+        "start_ms": 194040,
+        "end_ms": 194380
+      },
+      {
+        "word": "him",
+        "start_ms": 194380,
+        "end_ms": 194640
+      },
+      {
+        "word": "much",
+        "start_ms": 194640,
+        "end_ms": 194840
+      },
+      {
+        "word": "recognition.",
+        "start_ms": 194840,
+        "end_ms": 195360
+      }
+    ]
+  },
+  {
+    "start_ms": 196680,
+    "end_ms": 201940,
+    "text": "Knighted by the Queen in 2000, his wife Shakira, and two daughters by his side.",
+    "words": [
+      {
+        "word": "Knighted",
+        "start_ms": 196680,
+        "end_ms": 197160
+      },
+      {
+        "word": "by",
+        "start_ms": 197160,
+        "end_ms": 197340
+      },
+      {
+        "word": "the",
+        "start_ms": 197340,
+        "end_ms": 197500
+      },
+      {
+        "word": "Queen",
+        "start_ms": 197500,
+        "end_ms": 197740
+      },
+      {
+        "word": "in",
+        "start_ms": 197740,
+        "end_ms": 197960
+      },
+      {
+        "word": "2000,",
+        "start_ms": 197960,
+        "end_ms": 198260
+      },
+      {
+        "word": "his",
+        "start_ms": 198980,
+        "end_ms": 199140
+      },
+      {
+        "word": "wife",
+        "start_ms": 199140,
+        "end_ms": 199400
+      },
+      {
+        "word": "Shakira,",
+        "start_ms": 199400,
+        "end_ms": 200040
+      },
+      {
+        "word": "and",
+        "start_ms": 200440,
+        "end_ms": 200460
+      },
+      {
+        "word": "two",
+        "start_ms": 200460,
+        "end_ms": 200760
+      },
+      {
+        "word": "daughters",
+        "start_ms": 200760,
+        "end_ms": 201120
+      },
+      {
+        "word": "by",
+        "start_ms": 201120,
+        "end_ms": 201440
+      },
+      {
+        "word": "his",
+        "start_ms": 201440,
+        "end_ms": 201640
+      },
+      {
+        "word": "side.",
+        "start_ms": 201640,
+        "end_ms": 201940
+      }
+    ]
+  },
+  {
+    "start_ms": 202560,
+    "end_ms": 205220,
+    "text": "The ceremony had been particularly poignant for him.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 202560,
+        "end_ms": 202640
+      },
+      {
+        "word": "ceremony",
+        "start_ms": 202640,
+        "end_ms": 202960
+      },
+      {
+        "word": "had",
+        "start_ms": 202960,
+        "end_ms": 203360
+      },
+      {
+        "word": "been",
+        "start_ms": 203360,
+        "end_ms": 203520
+      },
+      {
+        "word": "particularly",
+        "start_ms": 203520,
+        "end_ms": 203920
+      },
+      {
+        "word": "poignant",
+        "start_ms": 203920,
+        "end_ms": 204700
+      },
+      {
+        "word": "for",
+        "start_ms": 204700,
+        "end_ms": 204980
+      },
+      {
+        "word": "him.",
+        "start_ms": 204980,
+        "end_ms": 205220
+      }
+    ]
+  },
+  {
+    "start_ms": 205720,
+    "end_ms": 208140,
+    "text": "My real name is Maurice Mickelwhite, it's my father's name.",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 205720,
+        "end_ms": 205800
+      },
+      {
+        "word": "real",
+        "start_ms": 205800,
+        "end_ms": 206060
+      },
+      {
+        "word": "name",
+        "start_ms": 206060,
+        "end_ms": 206220
+      },
+      {
+        "word": "is",
+        "start_ms": 206220,
+        "end_ms": 206360
+      },
+      {
+        "word": "Maurice",
+        "start_ms": 206360,
+        "end_ms": 206580
+      },
+      {
+        "word": "Mickelwhite,",
+        "start_ms": 206580,
+        "end_ms": 207100
+      },
+      {
+        "word": "it's",
+        "start_ms": 207260,
+        "end_ms": 207360
+      },
+      {
+        "word": "my",
+        "start_ms": 207360,
+        "end_ms": 207500
+      },
+      {
+        "word": "father's",
+        "start_ms": 207500,
+        "end_ms": 208000
+      },
+      {
+        "word": "name.",
+        "start_ms": 208000,
+        "end_ms": 208140
+      }
+    ]
+  },
+  {
+    "start_ms": 208400,
+    "end_ms": 211840,
+    "text": "That's why I kept it, and that's what was very special for me today,",
+    "words": [
+      {
+        "word": "That's",
+        "start_ms": 208400,
+        "end_ms": 208640
+      },
+      {
+        "word": "why",
+        "start_ms": 208640,
+        "end_ms": 208740
+      },
+      {
+        "word": "I",
+        "start_ms": 208740,
+        "end_ms": 208860
+      },
+      {
+        "word": "kept",
+        "start_ms": 208860,
+        "end_ms": 209060
+      },
+      {
+        "word": "it,",
+        "start_ms": 209060,
+        "end_ms": 209300
+      },
+      {
+        "word": "and",
+        "start_ms": 210020,
+        "end_ms": 210120
+      },
+      {
+        "word": "that's",
+        "start_ms": 210120,
+        "end_ms": 210300
+      },
+      {
+        "word": "what",
+        "start_ms": 210300,
+        "end_ms": 210400
+      },
+      {
+        "word": "was",
+        "start_ms": 210400,
+        "end_ms": 210760
+      },
+      {
+        "word": "very",
+        "start_ms": 210760,
+        "end_ms": 211000
+      },
+      {
+        "word": "special",
+        "start_ms": 211000,
+        "end_ms": 211340
+      },
+      {
+        "word": "for",
+        "start_ms": 211340,
+        "end_ms": 211540
+      },
+      {
+        "word": "me",
+        "start_ms": 211540,
+        "end_ms": 211680
+      },
+      {
+        "word": "today,",
+        "start_ms": 211680,
+        "end_ms": 211840
+      }
+    ]
+  },
+  {
+    "start_ms": 212600,
+    "end_ms": 214460,
+    "text": "because it was my father's name that was said.",
+    "words": [
+      {
+        "word": "because",
+        "start_ms": 212600,
+        "end_ms": 212840
+      },
+      {
+        "word": "it",
+        "start_ms": 212840,
+        "end_ms": 213020
+      },
+      {
+        "word": "was",
+        "start_ms": 213020,
+        "end_ms": 213120
+      },
+      {
+        "word": "my",
+        "start_ms": 213120,
+        "end_ms": 213280
+      },
+      {
+        "word": "father's",
+        "start_ms": 213280,
+        "end_ms": 213740
+      },
+      {
+        "word": "name",
+        "start_ms": 213740,
+        "end_ms": 213920
+      },
+      {
+        "word": "that",
+        "start_ms": 213920,
+        "end_ms": 214080
+      },
+      {
+        "word": "was",
+        "start_ms": 214080,
+        "end_ms": 214240
+      },
+      {
+        "word": "said.",
+        "start_ms": 214240,
+        "end_ms": 214460
+      }
+    ]
+  },
+  {
+    "start_ms": 215180,
+    "end_ms": 218780,
+    "text": "The actor wore his politics on his sleeve in favour of Brexit",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 215180,
+        "end_ms": 215460
+      },
+      {
+        "word": "actor",
+        "start_ms": 215460,
+        "end_ms": 215720
+      },
+      {
+        "word": "wore",
+        "start_ms": 215720,
+        "end_ms": 216000
+      },
+      {
+        "word": "his",
+        "start_ms": 216000,
+        "end_ms": 216220
+      },
+      {
+        "word": "politics",
+        "start_ms": 216220,
+        "end_ms": 216600
+      },
+      {
+        "word": "on",
+        "start_ms": 216600,
+        "end_ms": 217040
+      },
+      {
+        "word": "his",
+        "start_ms": 217040,
+        "end_ms": 217220
+      },
+      {
+        "word": "sleeve",
+        "start_ms": 217220,
+        "end_ms": 217520
+      },
+      {
+        "word": "in",
+        "start_ms": 217520,
+        "end_ms": 217960
+      },
+      {
+        "word": "favour",
+        "start_ms": 217960,
+        "end_ms": 218200
+      },
+      {
+        "word": "of",
+        "start_ms": 218200,
+        "end_ms": 218540
+      },
+      {
+        "word": "Brexit",
+        "start_ms": 218540,
+        "end_ms": 218780
+      }
+    ]
+  },
+  {
+    "start_ms": 218780,
+    "end_ms": 222780,
+    "text": "and a supporter of the Conservatives backing David Cameron's proposal",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 218780,
+        "end_ms": 219240
+      },
+      {
+        "word": "a",
+        "start_ms": 219240,
+        "end_ms": 219320
+      },
+      {
+        "word": "supporter",
+        "start_ms": 219320,
+        "end_ms": 219680
+      },
+      {
+        "word": "of",
+        "start_ms": 219680,
+        "end_ms": 220000
+      },
+      {
+        "word": "the",
+        "start_ms": 220000,
+        "end_ms": 220120
+      },
+      {
+        "word": "Conservatives",
+        "start_ms": 220120,
+        "end_ms": 220500
+      },
+      {
+        "word": "backing",
+        "start_ms": 220500,
+        "end_ms": 221380
+      },
+      {
+        "word": "David",
+        "start_ms": 221380,
+        "end_ms": 221800
+      },
+      {
+        "word": "Cameron's",
+        "start_ms": 221800,
+        "end_ms": 222480
+      },
+      {
+        "word": "proposal",
+        "start_ms": 222480,
+        "end_ms": 222780
+      }
+    ]
+  },
+  {
+    "start_ms": 222780,
+    "end_ms": 229560,
+    "text": "for a citizen scheme for 16-year-olds, who would later say he hoped his success would inspire others.",
+    "words": [
+      {
+        "word": "for",
+        "start_ms": 222780,
+        "end_ms": 223440
+      },
+      {
+        "word": "a",
+        "start_ms": 223440,
+        "end_ms": 223500
+      },
+      {
+        "word": "citizen",
+        "start_ms": 223500,
+        "end_ms": 223800
+      },
+      {
+        "word": "scheme",
+        "start_ms": 223800,
+        "end_ms": 224280
+      },
+      {
+        "word": "for",
+        "start_ms": 224280,
+        "end_ms": 224780
+      },
+      {
+        "word": "16",
+        "start_ms": 224780,
+        "end_ms": 225120
+      },
+      {
+        "word": "-year",
+        "start_ms": 225120,
+        "end_ms": 225480
+      },
+      {
+        "word": "-olds,",
+        "start_ms": 225480,
+        "end_ms": 225840
+      },
+      {
+        "word": "who",
+        "start_ms": 226140,
+        "end_ms": 226220
+      },
+      {
+        "word": "would",
+        "start_ms": 226220,
+        "end_ms": 226340
+      },
+      {
+        "word": "later",
+        "start_ms": 226340,
+        "end_ms": 226520
+      },
+      {
+        "word": "say",
+        "start_ms": 226520,
+        "end_ms": 226880
+      },
+      {
+        "word": "he",
+        "start_ms": 226880,
+        "end_ms": 227200
+      },
+      {
+        "word": "hoped",
+        "start_ms": 227200,
+        "end_ms": 227440
+      },
+      {
+        "word": "his",
+        "start_ms": 227440,
+        "end_ms": 227640
+      },
+      {
+        "word": "success",
+        "start_ms": 227640,
+        "end_ms": 228100
+      },
+      {
+        "word": "would",
+        "start_ms": 228100,
+        "end_ms": 228520
+      },
+      {
+        "word": "inspire",
+        "start_ms": 228520,
+        "end_ms": 228980
+      },
+      {
+        "word": "others.",
+        "start_ms": 228980,
+        "end_ms": 229560
+      }
+    ]
+  },
+  {
+    "start_ms": 229940,
+    "end_ms": 237540,
+    "text": "If I had a conceit, it would be that perhaps I might have helped working to not act as a movie star or anything,",
+    "words": [
+      {
+        "word": "If",
+        "start_ms": 229940,
+        "end_ms": 230140
+      },
+      {
+        "word": "I",
+        "start_ms": 230140,
+        "end_ms": 230280
+      },
+      {
+        "word": "had",
+        "start_ms": 230280,
+        "end_ms": 230560
+      },
+      {
+        "word": "a",
+        "start_ms": 230560,
+        "end_ms": 230660
+      },
+      {
+        "word": "conceit,",
+        "start_ms": 230660,
+        "end_ms": 231280
+      },
+      {
+        "word": "it",
+        "start_ms": 231420,
+        "end_ms": 231480
+      },
+      {
+        "word": "would",
+        "start_ms": 231480,
+        "end_ms": 231620
+      },
+      {
+        "word": "be",
+        "start_ms": 231620,
+        "end_ms": 231840
+      },
+      {
+        "word": "that",
+        "start_ms": 231840,
+        "end_ms": 232080
+      },
+      {
+        "word": "perhaps",
+        "start_ms": 232080,
+        "end_ms": 232560
+      },
+      {
+        "word": "I",
+        "start_ms": 232560,
+        "end_ms": 232880
+      },
+      {
+        "word": "might",
+        "start_ms": 232880,
+        "end_ms": 233120
+      },
+      {
+        "word": "have",
+        "start_ms": 233120,
+        "end_ms": 233240
+      },
+      {
+        "word": "helped",
+        "start_ms": 233240,
+        "end_ms": 234060
+      },
+      {
+        "word": "working",
+        "start_ms": 234060,
+        "end_ms": 235140
+      },
+      {
+        "word": "to",
+        "start_ms": 235140,
+        "end_ms": 235400
+      },
+      {
+        "word": "not",
+        "start_ms": 235400,
+        "end_ms": 235620
+      },
+      {
+        "word": "act",
+        "start_ms": 235620,
+        "end_ms": 236000
+      },
+      {
+        "word": "as",
+        "start_ms": 236000,
+        "end_ms": 236320
+      },
+      {
+        "word": "a",
+        "start_ms": 236320,
+        "end_ms": 236580
+      },
+      {
+        "word": "movie",
+        "start_ms": 236580,
+        "end_ms": 236880
+      },
+      {
+        "word": "star",
+        "start_ms": 236880,
+        "end_ms": 237160
+      },
+      {
+        "word": "or",
+        "start_ms": 237160,
+        "end_ms": 237300
+      },
+      {
+        "word": "anything,",
+        "start_ms": 237300,
+        "end_ms": 237540
+      }
+    ]
+  },
+  {
+    "start_ms": 238100,
+    "end_ms": 242440,
+    "text": "but working class people never to be told that you can't do it, because you can.",
+    "words": [
+      {
+        "word": "but",
+        "start_ms": 238100,
+        "end_ms": 238120
+      },
+      {
+        "word": "working",
+        "start_ms": 238120,
+        "end_ms": 238480
+      },
+      {
+        "word": "class",
+        "start_ms": 238480,
+        "end_ms": 238720
+      },
+      {
+        "word": "people",
+        "start_ms": 238720,
+        "end_ms": 239080
+      },
+      {
+        "word": "never",
+        "start_ms": 239080,
+        "end_ms": 239380
+      },
+      {
+        "word": "to",
+        "start_ms": 239380,
+        "end_ms": 239620
+      },
+      {
+        "word": "be",
+        "start_ms": 239620,
+        "end_ms": 239760
+      },
+      {
+        "word": "told",
+        "start_ms": 239760,
+        "end_ms": 240040
+      },
+      {
+        "word": "that",
+        "start_ms": 240040,
+        "end_ms": 240260
+      },
+      {
+        "word": "you",
+        "start_ms": 240260,
+        "end_ms": 240440
+      },
+      {
+        "word": "can't",
+        "start_ms": 240440,
+        "end_ms": 240840
+      },
+      {
+        "word": "do",
+        "start_ms": 240840,
+        "end_ms": 240980
+      },
+      {
+        "word": "it,",
+        "start_ms": 240980,
+        "end_ms": 241140
+      },
+      {
+        "word": "because",
+        "start_ms": 241580,
+        "end_ms": 241900
+      },
+      {
+        "word": "you",
+        "start_ms": 241900,
+        "end_ms": 242160
+      },
+      {
+        "word": "can.",
+        "start_ms": 242160,
+        "end_ms": 242440
+      }
+    ]
+  },
+  {
+    "start_ms": 243160,
+    "end_ms": 249920,
+    "text": "Still working into his 90s, Kane won rave reviews for playing the real-life war veteran Bernard Jordan,",
+    "words": [
+      {
+        "word": "Still",
+        "start_ms": 243160,
+        "end_ms": 243580
+      },
+      {
+        "word": "working",
+        "start_ms": 243580,
+        "end_ms": 243960
+      },
+      {
+        "word": "into",
+        "start_ms": 243960,
+        "end_ms": 244360
+      },
+      {
+        "word": "his",
+        "start_ms": 244360,
+        "end_ms": 244520
+      },
+      {
+        "word": "90s,",
+        "start_ms": 244520,
+        "end_ms": 245180
+      },
+      {
+        "word": "Kane",
+        "start_ms": 245400,
+        "end_ms": 245640
+      },
+      {
+        "word": "won",
+        "start_ms": 245640,
+        "end_ms": 245920
+      },
+      {
+        "word": "rave",
+        "start_ms": 245920,
+        "end_ms": 246240
+      },
+      {
+        "word": "reviews",
+        "start_ms": 246240,
+        "end_ms": 246700
+      },
+      {
+        "word": "for",
+        "start_ms": 246700,
+        "end_ms": 246940
+      },
+      {
+        "word": "playing",
+        "start_ms": 246940,
+        "end_ms": 247200
+      },
+      {
+        "word": "the",
+        "start_ms": 247200,
+        "end_ms": 247680
+      },
+      {
+        "word": "real",
+        "start_ms": 247680,
+        "end_ms": 247860
+      },
+      {
+        "word": "-life",
+        "start_ms": 247860,
+        "end_ms": 248280
+      },
+      {
+        "word": "war",
+        "start_ms": 248280,
+        "end_ms": 248540
+      },
+      {
+        "word": "veteran",
+        "start_ms": 248540,
+        "end_ms": 248960
+      },
+      {
+        "word": "Bernard",
+        "start_ms": 248960,
+        "end_ms": 249440
+      },
+      {
+        "word": "Jordan,",
+        "start_ms": 249440,
+        "end_ms": 249920
+      }
+    ]
+  },
+  {
+    "start_ms": 249920,
+    "end_ms": 254520,
+    "text": "who escaped from his care home to attend a D-Day anniversary in France.",
+    "words": [
+      {
+        "word": "who",
+        "start_ms": 249920,
+        "end_ms": 250560
+      },
+      {
+        "word": "escaped",
+        "start_ms": 250560,
+        "end_ms": 250740
+      },
+      {
+        "word": "from",
+        "start_ms": 250740,
+        "end_ms": 251120
+      },
+      {
+        "word": "his",
+        "start_ms": 251120,
+        "end_ms": 251280
+      },
+      {
+        "word": "care",
+        "start_ms": 251280,
+        "end_ms": 251540
+      },
+      {
+        "word": "home",
+        "start_ms": 251540,
+        "end_ms": 251880
+      },
+      {
+        "word": "to",
+        "start_ms": 251880,
+        "end_ms": 252280
+      },
+      {
+        "word": "attend",
+        "start_ms": 252280,
+        "end_ms": 252560
+      },
+      {
+        "word": "a",
+        "start_ms": 252560,
+        "end_ms": 252820
+      },
+      {
+        "word": "D",
+        "start_ms": 252820,
+        "end_ms": 253040
+      },
+      {
+        "word": "-Day",
+        "start_ms": 253040,
+        "end_ms": 253300
+      },
+      {
+        "word": "anniversary",
+        "start_ms": 253300,
+        "end_ms": 253540
+      },
+      {
+        "word": "in",
+        "start_ms": 253540,
+        "end_ms": 254180
+      },
+      {
+        "word": "France.",
+        "start_ms": 254180,
+        "end_ms": 254520
+      }
+    ]
+  },
+  {
+    "start_ms": 255680,
+    "end_ms": 258880,
+    "text": "There was simply no other actor like Sir Michael Kane,",
+    "words": [
+      {
+        "word": "There",
+        "start_ms": 255680,
+        "end_ms": 255840
+      },
+      {
+        "word": "was",
+        "start_ms": 255840,
+        "end_ms": 256020
+      },
+      {
+        "word": "simply",
+        "start_ms": 256020,
+        "end_ms": 256500
+      },
+      {
+        "word": "no",
+        "start_ms": 256500,
+        "end_ms": 257000
+      },
+      {
+        "word": "other",
+        "start_ms": 257000,
+        "end_ms": 257160
+      },
+      {
+        "word": "actor",
+        "start_ms": 257160,
+        "end_ms": 257440
+      },
+      {
+        "word": "like",
+        "start_ms": 257440,
+        "end_ms": 257860
+      },
+      {
+        "word": "Sir",
+        "start_ms": 257860,
+        "end_ms": 258180
+      },
+      {
+        "word": "Michael",
+        "start_ms": 258180,
+        "end_ms": 258500
+      },
+      {
+        "word": "Kane,",
+        "start_ms": 258500,
+        "end_ms": 258880
+      }
+    ]
+  },
+  {
+    "start_ms": 259560,
+    "end_ms": 265640,
+    "text": "embodying something intrinsically British on screen, endlessly copied, hugely inspirational.",
+    "words": [
+      {
+        "word": "embodying",
+        "start_ms": 259560,
+        "end_ms": 260240
+      },
+      {
+        "word": "something",
+        "start_ms": 260240,
+        "end_ms": 260560
+      },
+      {
+        "word": "intrinsically",
+        "start_ms": 260560,
+        "end_ms": 261140
+      },
+      {
+        "word": "British",
+        "start_ms": 261140,
+        "end_ms": 261820
+      },
+      {
+        "word": "on",
+        "start_ms": 261820,
+        "end_ms": 262160
+      },
+      {
+        "word": "screen,",
+        "start_ms": 262160,
+        "end_ms": 262500
+      },
+      {
+        "word": "endlessly",
+        "start_ms": 263300,
+        "end_ms": 263540
+      },
+      {
+        "word": "copied,",
+        "start_ms": 263540,
+        "end_ms": 263980
+      },
+      {
+        "word": "hugely",
+        "start_ms": 264760,
+        "end_ms": 264900
+      },
+      {
+        "word": "inspirational.",
+        "start_ms": 264900,
+        "end_ms": 265640
+      }
+    ]
+  },
+  {
+    "start_ms": 266660,
+    "end_ms": 269540,
+    "text": "His name will always be synonymous with cinema.",
+    "words": [
+      {
+        "word": "His",
+        "start_ms": 266660,
+        "end_ms": 266740
+      },
+      {
+        "word": "name",
+        "start_ms": 266740,
+        "end_ms": 266960
+      },
+      {
+        "word": "will",
+        "start_ms": 266960,
+        "end_ms": 267280
+      },
+      {
+        "word": "always",
+        "start_ms": 267280,
+        "end_ms": 267740
+      },
+      {
+        "word": "be",
+        "start_ms": 267740,
+        "end_ms": 268020
+      },
+      {
+        "word": "synonymous",
+        "start_ms": 268020,
+        "end_ms": 268400
+      },
+      {
+        "word": "with",
+        "start_ms": 268400,
+        "end_ms": 269280
+      },
+      {
+        "word": "cinema.",
+        "start_ms": 269280,
+        "end_ms": 269540
+      }
+    ]
+  },
+  {
+    "start_ms": 294960,
+    "end_ms": 299000,
+    "text": "Thank you very much.",
+    "words": [
+      {
+        "word": "Thank",
+        "start_ms": 294960,
+        "end_ms": 296360
+      },
+      {
+        "word": "you",
+        "start_ms": 296360,
+        "end_ms": 297760
+      },
+      {
+        "word": "very",
+        "start_ms": 297760,
+        "end_ms": 298980
+      },
+      {
+        "word": "much.",
+        "start_ms": 298980,
+        "end_ms": 299000
+      }
+    ]
+  }
+]

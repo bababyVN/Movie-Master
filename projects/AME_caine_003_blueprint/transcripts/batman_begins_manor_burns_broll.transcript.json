@@ -1,0 +1,1097 @@
+[
+  {
+    "start_ms": 1440,
+    "end_ms": 5300,
+    "text": "From forest grows to wild, purging fire is inevitable and natural.",
+    "words": [
+      {
+        "word": "From",
+        "start_ms": 1440,
+        "end_ms": 2000
+      },
+      {
+        "word": "forest",
+        "start_ms": 2000,
+        "end_ms": 2260
+      },
+      {
+        "word": "grows",
+        "start_ms": 2260,
+        "end_ms": 2540
+      },
+      {
+        "word": "to",
+        "start_ms": 2540,
+        "end_ms": 2780
+      },
+      {
+        "word": "wild,",
+        "start_ms": 2780,
+        "end_ms": 3100
+      },
+      {
+        "word": "purging",
+        "start_ms": 3280,
+        "end_ms": 3680
+      },
+      {
+        "word": "fire",
+        "start_ms": 3680,
+        "end_ms": 4020
+      },
+      {
+        "word": "is",
+        "start_ms": 4020,
+        "end_ms": 4380
+      },
+      {
+        "word": "inevitable",
+        "start_ms": 4380,
+        "end_ms": 4620
+      },
+      {
+        "word": "and",
+        "start_ms": 4620,
+        "end_ms": 4980
+      },
+      {
+        "word": "natural.",
+        "start_ms": 4980,
+        "end_ms": 5300
+      }
+    ]
+  },
+  {
+    "start_ms": 7440,
+    "end_ms": 11360,
+    "text": "Tomorrow the world will watch and horror as its greatest city destroys itself.",
+    "words": [
+      {
+        "word": "Tomorrow",
+        "start_ms": 7440,
+        "end_ms": 8000
+      },
+      {
+        "word": "the",
+        "start_ms": 8000,
+        "end_ms": 8260
+      },
+      {
+        "word": "world",
+        "start_ms": 8260,
+        "end_ms": 8400
+      },
+      {
+        "word": "will",
+        "start_ms": 8400,
+        "end_ms": 8580
+      },
+      {
+        "word": "watch",
+        "start_ms": 8580,
+        "end_ms": 8760
+      },
+      {
+        "word": "and",
+        "start_ms": 8760,
+        "end_ms": 8940
+      },
+      {
+        "word": "horror",
+        "start_ms": 8940,
+        "end_ms": 9220
+      },
+      {
+        "word": "as",
+        "start_ms": 9220,
+        "end_ms": 9720
+      },
+      {
+        "word": "its",
+        "start_ms": 9720,
+        "end_ms": 9860
+      },
+      {
+        "word": "greatest",
+        "start_ms": 9860,
+        "end_ms": 10060
+      },
+      {
+        "word": "city",
+        "start_ms": 10060,
+        "end_ms": 10500
+      },
+      {
+        "word": "destroys",
+        "start_ms": 10500,
+        "end_ms": 10960
+      },
+      {
+        "word": "itself.",
+        "start_ms": 10960,
+        "end_ms": 11360
+      }
+    ]
+  },
+  {
+    "start_ms": 12920,
+    "end_ms": 15540,
+    "text": "The movement back to harmony will be unstoppable this time.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 12920,
+        "end_ms": 13100
+      },
+      {
+        "word": "movement",
+        "start_ms": 13100,
+        "end_ms": 13340
+      },
+      {
+        "word": "back",
+        "start_ms": 13340,
+        "end_ms": 13660
+      },
+      {
+        "word": "to",
+        "start_ms": 13660,
+        "end_ms": 13840
+      },
+      {
+        "word": "harmony",
+        "start_ms": 13840,
+        "end_ms": 14020
+      },
+      {
+        "word": "will",
+        "start_ms": 14020,
+        "end_ms": 14380
+      },
+      {
+        "word": "be",
+        "start_ms": 14380,
+        "end_ms": 14540
+      },
+      {
+        "word": "unstoppable",
+        "start_ms": 14540,
+        "end_ms": 14820
+      },
+      {
+        "word": "this",
+        "start_ms": 14820,
+        "end_ms": 15320
+      },
+      {
+        "word": "time.",
+        "start_ms": 15320,
+        "end_ms": 15540
+      }
+    ]
+  },
+  {
+    "start_ms": 16200,
+    "end_ms": 17620,
+    "text": "You would say Gotham before?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 16200,
+        "end_ms": 16700
+      },
+      {
+        "word": "would",
+        "start_ms": 16700,
+        "end_ms": 16800
+      },
+      {
+        "word": "say",
+        "start_ms": 16800,
+        "end_ms": 16960
+      },
+      {
+        "word": "Gotham",
+        "start_ms": 16960,
+        "end_ms": 17180
+      },
+      {
+        "word": "before?",
+        "start_ms": 17180,
+        "end_ms": 17620
+      }
+    ]
+  },
+  {
+    "start_ms": 18040,
+    "end_ms": 21100,
+    "text": "Of course. Over the ages our weapons have grown more sophisticated.",
+    "words": [
+      {
+        "word": "Of",
+        "start_ms": 18040,
+        "end_ms": 18140
+      },
+      {
+        "word": "course.",
+        "start_ms": 18140,
+        "end_ms": 18300
+      },
+      {
+        "word": "Over",
+        "start_ms": 19140,
+        "end_ms": 19160
+      },
+      {
+        "word": "the",
+        "start_ms": 19160,
+        "end_ms": 19320
+      },
+      {
+        "word": "ages",
+        "start_ms": 19320,
+        "end_ms": 19540
+      },
+      {
+        "word": "our",
+        "start_ms": 19540,
+        "end_ms": 19840
+      },
+      {
+        "word": "weapons",
+        "start_ms": 19840,
+        "end_ms": 20120
+      },
+      {
+        "word": "have",
+        "start_ms": 20120,
+        "end_ms": 20340
+      },
+      {
+        "word": "grown",
+        "start_ms": 20340,
+        "end_ms": 20500
+      },
+      {
+        "word": "more",
+        "start_ms": 20500,
+        "end_ms": 20760
+      },
+      {
+        "word": "sophisticated.",
+        "start_ms": 20760,
+        "end_ms": 21100
+      }
+    ]
+  },
+  {
+    "start_ms": 21880,
+    "end_ms": 23620,
+    "text": "With Gotham we tried a new one, economics.",
+    "words": [
+      {
+        "word": "With",
+        "start_ms": 21880,
+        "end_ms": 21940
+      },
+      {
+        "word": "Gotham",
+        "start_ms": 21940,
+        "end_ms": 22140
+      },
+      {
+        "word": "we",
+        "start_ms": 22140,
+        "end_ms": 22460
+      },
+      {
+        "word": "tried",
+        "start_ms": 22460,
+        "end_ms": 22600
+      },
+      {
+        "word": "a",
+        "start_ms": 22600,
+        "end_ms": 22780
+      },
+      {
+        "word": "new",
+        "start_ms": 22780,
+        "end_ms": 22940
+      },
+      {
+        "word": "one,",
+        "start_ms": 22940,
+        "end_ms": 23120
+      },
+      {
+        "word": "economics.",
+        "start_ms": 23620,
+        "end_ms": 23620
+      }
+    ]
+  },
+  {
+    "start_ms": 25060,
+    "end_ms": 28420,
+    "text": "But we underestimated certain of Gotham's citizens.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 25060,
+        "end_ms": 25320
+      },
+      {
+        "word": "we",
+        "start_ms": 25320,
+        "end_ms": 25740
+      },
+      {
+        "word": "underestimated",
+        "start_ms": 25740,
+        "end_ms": 26560
+      },
+      {
+        "word": "certain",
+        "start_ms": 26560,
+        "end_ms": 27260
+      },
+      {
+        "word": "of",
+        "start_ms": 27260,
+        "end_ms": 27640
+      },
+      {
+        "word": "Gotham's",
+        "start_ms": 27640,
+        "end_ms": 28120
+      },
+      {
+        "word": "citizens.",
+        "start_ms": 28120,
+        "end_ms": 28420
+      }
+    ]
+  },
+  {
+    "start_ms": 28420,
+    "end_ms": 31340,
+    "text": "Such is your parents.",
+    "words": [
+      {
+        "word": "Such",
+        "start_ms": 28420,
+        "end_ms": 28500
+      },
+      {
+        "word": "is",
+        "start_ms": 28500,
+        "end_ms": 30720
+      },
+      {
+        "word": "your",
+        "start_ms": 30720,
+        "end_ms": 30900
+      },
+      {
+        "word": "parents.",
+        "start_ms": 30900,
+        "end_ms": 31340
+      }
+    ]
+  },
+  {
+    "start_ms": 36240,
+    "end_ms": 39040,
+    "text": "Guns down by one of the very people they were trying to help.",
+    "words": [
+      {
+        "word": "Guns",
+        "start_ms": 36240,
+        "end_ms": 36720
+      },
+      {
+        "word": "down",
+        "start_ms": 36720,
+        "end_ms": 37060
+      },
+      {
+        "word": "by",
+        "start_ms": 37060,
+        "end_ms": 37320
+      },
+      {
+        "word": "one",
+        "start_ms": 37320,
+        "end_ms": 37460
+      },
+      {
+        "word": "of",
+        "start_ms": 37460,
+        "end_ms": 37580
+      },
+      {
+        "word": "the",
+        "start_ms": 37580,
+        "end_ms": 37660
+      },
+      {
+        "word": "very",
+        "start_ms": 37660,
+        "end_ms": 37860
+      },
+      {
+        "word": "people",
+        "start_ms": 37860,
+        "end_ms": 38200
+      },
+      {
+        "word": "they",
+        "start_ms": 38200,
+        "end_ms": 38320
+      },
+      {
+        "word": "were",
+        "start_ms": 38320,
+        "end_ms": 38400
+      },
+      {
+        "word": "trying",
+        "start_ms": 38400,
+        "end_ms": 38660
+      },
+      {
+        "word": "to",
+        "start_ms": 38660,
+        "end_ms": 38800
+      },
+      {
+        "word": "help.",
+        "start_ms": 38800,
+        "end_ms": 39040
+      }
+    ]
+  },
+  {
+    "start_ms": 40060,
+    "end_ms": 42540,
+    "text": "Create enough hunger and everyone becomes a criminal.",
+    "words": [
+      {
+        "word": "Create",
+        "start_ms": 40060,
+        "end_ms": 40540
+      },
+      {
+        "word": "enough",
+        "start_ms": 40540,
+        "end_ms": 40820
+      },
+      {
+        "word": "hunger",
+        "start_ms": 40820,
+        "end_ms": 41060
+      },
+      {
+        "word": "and",
+        "start_ms": 41060,
+        "end_ms": 41460
+      },
+      {
+        "word": "everyone",
+        "start_ms": 41460,
+        "end_ms": 41700
+      },
+      {
+        "word": "becomes",
+        "start_ms": 41700,
+        "end_ms": 42120
+      },
+      {
+        "word": "a",
+        "start_ms": 42120,
+        "end_ms": 42340
+      },
+      {
+        "word": "criminal.",
+        "start_ms": 42340,
+        "end_ms": 42540
+      }
+    ]
+  },
+  {
+    "start_ms": 43280,
+    "end_ms": 47560,
+    "text": "Their death galvanized the city unto saving itself and Gotham has limped on ever since.",
+    "words": [
+      {
+        "word": "Their",
+        "start_ms": 43280,
+        "end_ms": 43320
+      },
+      {
+        "word": "death",
+        "start_ms": 43320,
+        "end_ms": 43540
+      },
+      {
+        "word": "galvanized",
+        "start_ms": 43540,
+        "end_ms": 44340
+      },
+      {
+        "word": "the",
+        "start_ms": 44340,
+        "end_ms": 44500
+      },
+      {
+        "word": "city",
+        "start_ms": 44500,
+        "end_ms": 44720
+      },
+      {
+        "word": "unto",
+        "start_ms": 44720,
+        "end_ms": 44920
+      },
+      {
+        "word": "saving",
+        "start_ms": 44920,
+        "end_ms": 45260
+      },
+      {
+        "word": "itself",
+        "start_ms": 45260,
+        "end_ms": 45560
+      },
+      {
+        "word": "and",
+        "start_ms": 45560,
+        "end_ms": 45900
+      },
+      {
+        "word": "Gotham",
+        "start_ms": 45900,
+        "end_ms": 46100
+      },
+      {
+        "word": "has",
+        "start_ms": 46100,
+        "end_ms": 46400
+      },
+      {
+        "word": "limped",
+        "start_ms": 46400,
+        "end_ms": 46800
+      },
+      {
+        "word": "on",
+        "start_ms": 46800,
+        "end_ms": 47020
+      },
+      {
+        "word": "ever",
+        "start_ms": 47020,
+        "end_ms": 47240
+      },
+      {
+        "word": "since.",
+        "start_ms": 47240,
+        "end_ms": 47560
+      }
+    ]
+  },
+  {
+    "start_ms": 48700,
+    "end_ms": 50060,
+    "text": "We are back to finish the job.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 48700,
+        "end_ms": 48880
+      },
+      {
+        "word": "are",
+        "start_ms": 48880,
+        "end_ms": 48980
+      },
+      {
+        "word": "back",
+        "start_ms": 48980,
+        "end_ms": 49160
+      },
+      {
+        "word": "to",
+        "start_ms": 49160,
+        "end_ms": 49420
+      },
+      {
+        "word": "finish",
+        "start_ms": 49420,
+        "end_ms": 49620
+      },
+      {
+        "word": "the",
+        "start_ms": 49620,
+        "end_ms": 49820
+      },
+      {
+        "word": "job.",
+        "start_ms": 49820,
+        "end_ms": 50060
+      }
+    ]
+  },
+  {
+    "start_ms": 51220,
+    "end_ms": 53880,
+    "text": "This time no misguided idealists will get in the way.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 51220,
+        "end_ms": 51400
+      },
+      {
+        "word": "time",
+        "start_ms": 51400,
+        "end_ms": 51680
+      },
+      {
+        "word": "no",
+        "start_ms": 51680,
+        "end_ms": 51860
+      },
+      {
+        "word": "misguided",
+        "start_ms": 51860,
+        "end_ms": 52320
+      },
+      {
+        "word": "idealists",
+        "start_ms": 52320,
+        "end_ms": 53020
+      },
+      {
+        "word": "will",
+        "start_ms": 53020,
+        "end_ms": 53280
+      },
+      {
+        "word": "get",
+        "start_ms": 53280,
+        "end_ms": 53460
+      },
+      {
+        "word": "in",
+        "start_ms": 53460,
+        "end_ms": 53600
+      },
+      {
+        "word": "the",
+        "start_ms": 53600,
+        "end_ms": 53700
+      },
+      {
+        "word": "way.",
+        "start_ms": 53700,
+        "end_ms": 53880
+      }
+    ]
+  },
+  {
+    "start_ms": 54740,
+    "end_ms": 57560,
+    "text": "Like your father you lack the courage to do all that is necessary.",
+    "words": [
+      {
+        "word": "Like",
+        "start_ms": 54740,
+        "end_ms": 54760
+      },
+      {
+        "word": "your",
+        "start_ms": 54760,
+        "end_ms": 54920
+      },
+      {
+        "word": "father",
+        "start_ms": 54920,
+        "end_ms": 55200
+      },
+      {
+        "word": "you",
+        "start_ms": 55200,
+        "end_ms": 55460
+      },
+      {
+        "word": "lack",
+        "start_ms": 55460,
+        "end_ms": 55620
+      },
+      {
+        "word": "the",
+        "start_ms": 55620,
+        "end_ms": 55840
+      },
+      {
+        "word": "courage",
+        "start_ms": 55840,
+        "end_ms": 56100
+      },
+      {
+        "word": "to",
+        "start_ms": 56100,
+        "end_ms": 56480
+      },
+      {
+        "word": "do",
+        "start_ms": 56480,
+        "end_ms": 56560
+      },
+      {
+        "word": "all",
+        "start_ms": 56560,
+        "end_ms": 56820
+      },
+      {
+        "word": "that",
+        "start_ms": 56820,
+        "end_ms": 56980
+      },
+      {
+        "word": "is",
+        "start_ms": 56980,
+        "end_ms": 57120
+      },
+      {
+        "word": "necessary.",
+        "start_ms": 57120,
+        "end_ms": 57560
+      }
+    ]
+  },
+  {
+    "start_ms": 58120,
+    "end_ms": 64960,
+    "text": "If someone stands in the way of true justice, you simply walk up behind them and stab them in the heart.",
+    "words": [
+      {
+        "word": "If",
+        "start_ms": 58120,
+        "end_ms": 58640
+      },
+      {
+        "word": "someone",
+        "start_ms": 58640,
+        "end_ms": 58860
+      },
+      {
+        "word": "stands",
+        "start_ms": 58860,
+        "end_ms": 59260
+      },
+      {
+        "word": "in",
+        "start_ms": 59260,
+        "end_ms": 59620
+      },
+      {
+        "word": "the",
+        "start_ms": 59620,
+        "end_ms": 59700
+      },
+      {
+        "word": "way",
+        "start_ms": 59700,
+        "end_ms": 59900
+      },
+      {
+        "word": "of",
+        "start_ms": 59900,
+        "end_ms": 60020
+      },
+      {
+        "word": "true",
+        "start_ms": 60020,
+        "end_ms": 60180
+      },
+      {
+        "word": "justice,",
+        "start_ms": 60180,
+        "end_ms": 60540
+      },
+      {
+        "word": "you",
+        "start_ms": 61480,
+        "end_ms": 61620
+      },
+      {
+        "word": "simply",
+        "start_ms": 61620,
+        "end_ms": 61820
+      },
+      {
+        "word": "walk",
+        "start_ms": 61820,
+        "end_ms": 62240
+      },
+      {
+        "word": "up",
+        "start_ms": 62240,
+        "end_ms": 62420
+      },
+      {
+        "word": "behind",
+        "start_ms": 62420,
+        "end_ms": 62680
+      },
+      {
+        "word": "them",
+        "start_ms": 62680,
+        "end_ms": 62960
+      },
+      {
+        "word": "and",
+        "start_ms": 62960,
+        "end_ms": 63960
+      },
+      {
+        "word": "stab",
+        "start_ms": 63960,
+        "end_ms": 64220
+      },
+      {
+        "word": "them",
+        "start_ms": 64220,
+        "end_ms": 64480
+      },
+      {
+        "word": "in",
+        "start_ms": 64480,
+        "end_ms": 64580
+      },
+      {
+        "word": "the",
+        "start_ms": 64580,
+        "end_ms": 64700
+      },
+      {
+        "word": "heart.",
+        "start_ms": 64700,
+        "end_ms": 64960
+      }
+    ]
+  },
+  {
+    "start_ms": 67540,
+    "end_ms": 71520,
+    "text": "I am going to stop you.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 67540,
+        "end_ms": 68060
+      },
+      {
+        "word": "am",
+        "start_ms": 68060,
+        "end_ms": 68580
+      },
+      {
+        "word": "going",
+        "start_ms": 68580,
+        "end_ms": 68640
+      },
+      {
+        "word": "to",
+        "start_ms": 68640,
+        "end_ms": 71020
+      },
+      {
+        "word": "stop",
+        "start_ms": 71020,
+        "end_ms": 71260
+      },
+      {
+        "word": "you.",
+        "start_ms": 71260,
+        "end_ms": 71520
+      }
+    ]
+  },
+  {
+    "start_ms": 71820,
+    "end_ms": 73780,
+    "text": "I never did learn to mind your surroundings.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 71820,
+        "end_ms": 71880
+      },
+      {
+        "word": "never",
+        "start_ms": 71880,
+        "end_ms": 72040
+      },
+      {
+        "word": "did",
+        "start_ms": 72040,
+        "end_ms": 72260
+      },
+      {
+        "word": "learn",
+        "start_ms": 72260,
+        "end_ms": 72480
+      },
+      {
+        "word": "to",
+        "start_ms": 72480,
+        "end_ms": 72740
+      },
+      {
+        "word": "mind",
+        "start_ms": 72740,
+        "end_ms": 72980
+      },
+      {
+        "word": "your",
+        "start_ms": 72980,
+        "end_ms": 73160
+      },
+      {
+        "word": "surroundings.",
+        "start_ms": 73160,
+        "end_ms": 73780
+      }
+    ]
+  },
+  {
+    "start_ms": 77140,
+    "end_ms": 81140,
+    "text": "Justice is balanced. You burned my house and left me for dead.",
+    "words": [
+      {
+        "word": "Justice",
+        "start_ms": 77140,
+        "end_ms": 77660
+      },
+      {
+        "word": "is",
+        "start_ms": 77660,
+        "end_ms": 77920
+      },
+      {
+        "word": "balanced.",
+        "start_ms": 77920,
+        "end_ms": 78140
+      },
+      {
+        "word": "You",
+        "start_ms": 79400,
+        "end_ms": 79560
+      },
+      {
+        "word": "burned",
+        "start_ms": 79560,
+        "end_ms": 79760
+      },
+      {
+        "word": "my",
+        "start_ms": 79760,
+        "end_ms": 80020
+      },
+      {
+        "word": "house",
+        "start_ms": 80020,
+        "end_ms": 80300
+      },
+      {
+        "word": "and",
+        "start_ms": 80300,
+        "end_ms": 80500
+      },
+      {
+        "word": "left",
+        "start_ms": 80500,
+        "end_ms": 80640
+      },
+      {
+        "word": "me",
+        "start_ms": 80640,
+        "end_ms": 80820
+      },
+      {
+        "word": "for",
+        "start_ms": 80820,
+        "end_ms": 80940
+      },
+      {
+        "word": "dead.",
+        "start_ms": 80940,
+        "end_ms": 81140
+      }
+    ]
+  },
+  {
+    "start_ms": 84040,
+    "end_ms": 85040,
+    "text": "Consider us even.",
+    "words": [
+      {
+        "word": "Consider",
+        "start_ms": 84040,
+        "end_ms": 84560
+      },
+      {
+        "word": "us",
+        "start_ms": 84560,
+        "end_ms": 84900
+      },
+      {
+        "word": "even.",
+        "start_ms": 84900,
+        "end_ms": 85040
+      }
+    ]
+  },
+  {
+    "start_ms": 102480,
+    "end_ms": 104180,
+    "text": "No one comes out. Make sure.",
+    "words": [
+      {
+        "word": "No",
+        "start_ms": 102480,
+        "end_ms": 102920
+      },
+      {
+        "word": "one",
+        "start_ms": 102920,
+        "end_ms": 103020
+      },
+      {
+        "word": "comes",
+        "start_ms": 103020,
+        "end_ms": 103160
+      },
+      {
+        "word": "out.",
+        "start_ms": 103160,
+        "end_ms": 103380
+      },
+      {
+        "word": "Make",
+        "start_ms": 103900,
+        "end_ms": 103960
+      },
+      {
+        "word": "sure.",
+        "start_ms": 103960,
+        "end_ms": 104180
+      }
+    ]
+  }
+]

@@ -1,0 +1,1433 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 6880,
+    "text": "The movie we're going to see tonight for the inception is an extraordinary movie and it's made by an extraordinary man called",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 0,
+        "end_ms": 440
+      },
+      {
+        "word": "movie",
+        "start_ms": 440,
+        "end_ms": 600
+      },
+      {
+        "word": "we're",
+        "start_ms": 600,
+        "end_ms": 600
+      },
+      {
+        "word": "going",
+        "start_ms": 600,
+        "end_ms": 880
+      },
+      {
+        "word": "to",
+        "start_ms": 880,
+        "end_ms": 980
+      },
+      {
+        "word": "see",
+        "start_ms": 980,
+        "end_ms": 1140
+      },
+      {
+        "word": "tonight",
+        "start_ms": 1140,
+        "end_ms": 1420
+      },
+      {
+        "word": "for",
+        "start_ms": 1420,
+        "end_ms": 1700
+      },
+      {
+        "word": "the",
+        "start_ms": 1700,
+        "end_ms": 1880
+      },
+      {
+        "word": "inception",
+        "start_ms": 1880,
+        "end_ms": 2160
+      },
+      {
+        "word": "is",
+        "start_ms": 2160,
+        "end_ms": 3100
+      },
+      {
+        "word": "an",
+        "start_ms": 3100,
+        "end_ms": 3240
+      },
+      {
+        "word": "extraordinary",
+        "start_ms": 3240,
+        "end_ms": 3680
+      },
+      {
+        "word": "movie",
+        "start_ms": 3680,
+        "end_ms": 4260
+      },
+      {
+        "word": "and",
+        "start_ms": 4260,
+        "end_ms": 4480
+      },
+      {
+        "word": "it's",
+        "start_ms": 4480,
+        "end_ms": 4840
+      },
+      {
+        "word": "made",
+        "start_ms": 4840,
+        "end_ms": 4980
+      },
+      {
+        "word": "by",
+        "start_ms": 4980,
+        "end_ms": 5240
+      },
+      {
+        "word": "an",
+        "start_ms": 5240,
+        "end_ms": 5380
+      },
+      {
+        "word": "extraordinary",
+        "start_ms": 5380,
+        "end_ms": 5760
+      },
+      {
+        "word": "man",
+        "start_ms": 5760,
+        "end_ms": 6280
+      },
+      {
+        "word": "called",
+        "start_ms": 6280,
+        "end_ms": 6880
+      }
+    ]
+  },
+  {
+    "start_ms": 6880,
+    "end_ms": 13240,
+    "text": "Christopher Nolan, who I regard as a new David Lee. I think he's one of the greatest directors in the world.",
+    "words": [
+      {
+        "word": "Christopher",
+        "start_ms": 6880,
+        "end_ms": 7340
+      },
+      {
+        "word": "Nolan,",
+        "start_ms": 7340,
+        "end_ms": 7640
+      },
+      {
+        "word": "who",
+        "start_ms": 8100,
+        "end_ms": 8760
+      },
+      {
+        "word": "I",
+        "start_ms": 8760,
+        "end_ms": 8980
+      },
+      {
+        "word": "regard",
+        "start_ms": 8980,
+        "end_ms": 9280
+      },
+      {
+        "word": "as",
+        "start_ms": 9280,
+        "end_ms": 9760
+      },
+      {
+        "word": "a",
+        "start_ms": 9760,
+        "end_ms": 10000
+      },
+      {
+        "word": "new",
+        "start_ms": 10000,
+        "end_ms": 10180
+      },
+      {
+        "word": "David",
+        "start_ms": 10180,
+        "end_ms": 10580
+      },
+      {
+        "word": "Lee.",
+        "start_ms": 10580,
+        "end_ms": 10840
+      },
+      {
+        "word": "I",
+        "start_ms": 11220,
+        "end_ms": 11280
+      },
+      {
+        "word": "think",
+        "start_ms": 11280,
+        "end_ms": 11440
+      },
+      {
+        "word": "he's",
+        "start_ms": 11440,
+        "end_ms": 11600
+      },
+      {
+        "word": "one",
+        "start_ms": 11600,
+        "end_ms": 11740
+      },
+      {
+        "word": "of",
+        "start_ms": 11740,
+        "end_ms": 11860
+      },
+      {
+        "word": "the",
+        "start_ms": 11860,
+        "end_ms": 11940
+      },
+      {
+        "word": "greatest",
+        "start_ms": 11940,
+        "end_ms": 12200
+      },
+      {
+        "word": "directors",
+        "start_ms": 12200,
+        "end_ms": 12500
+      },
+      {
+        "word": "in",
+        "start_ms": 12500,
+        "end_ms": 12900
+      },
+      {
+        "word": "the",
+        "start_ms": 12900,
+        "end_ms": 13000
+      },
+      {
+        "word": "world.",
+        "start_ms": 13000,
+        "end_ms": 13240
+      }
+    ]
+  },
+  {
+    "start_ms": 13780,
+    "end_ms": 20820,
+    "text": "He's not only a great director, he's a great writer and also a great friend to me.",
+    "words": [
+      {
+        "word": "He's",
+        "start_ms": 13780,
+        "end_ms": 13920
+      },
+      {
+        "word": "not",
+        "start_ms": 13920,
+        "end_ms": 14040
+      },
+      {
+        "word": "only",
+        "start_ms": 14040,
+        "end_ms": 14320
+      },
+      {
+        "word": "a",
+        "start_ms": 14320,
+        "end_ms": 14400
+      },
+      {
+        "word": "great",
+        "start_ms": 14400,
+        "end_ms": 14580
+      },
+      {
+        "word": "director,",
+        "start_ms": 14580,
+        "end_ms": 14860
+      },
+      {
+        "word": "he's",
+        "start_ms": 15820,
+        "end_ms": 16320
+      },
+      {
+        "word": "a",
+        "start_ms": 16320,
+        "end_ms": 16400
+      },
+      {
+        "word": "great",
+        "start_ms": 16400,
+        "end_ms": 16580
+      },
+      {
+        "word": "writer",
+        "start_ms": 16580,
+        "end_ms": 17100
+      },
+      {
+        "word": "and",
+        "start_ms": 17100,
+        "end_ms": 18220
+      },
+      {
+        "word": "also",
+        "start_ms": 18220,
+        "end_ms": 18440
+      },
+      {
+        "word": "a",
+        "start_ms": 18440,
+        "end_ms": 19400
+      },
+      {
+        "word": "great",
+        "start_ms": 19400,
+        "end_ms": 20080
+      },
+      {
+        "word": "friend",
+        "start_ms": 20080,
+        "end_ms": 20380
+      },
+      {
+        "word": "to",
+        "start_ms": 20380,
+        "end_ms": 20620
+      },
+      {
+        "word": "me.",
+        "start_ms": 20620,
+        "end_ms": 20820
+      }
+    ]
+  },
+  {
+    "start_ms": 21780,
+    "end_ms": 28560,
+    "text": "He regards me as his lucky child because he's made so of seven films with me in it",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 21780,
+        "end_ms": 22340
+      },
+      {
+        "word": "regards",
+        "start_ms": 22340,
+        "end_ms": 22720
+      },
+      {
+        "word": "me",
+        "start_ms": 22720,
+        "end_ms": 23300
+      },
+      {
+        "word": "as",
+        "start_ms": 23300,
+        "end_ms": 23760
+      },
+      {
+        "word": "his",
+        "start_ms": 23760,
+        "end_ms": 23980
+      },
+      {
+        "word": "lucky",
+        "start_ms": 23980,
+        "end_ms": 24240
+      },
+      {
+        "word": "child",
+        "start_ms": 24240,
+        "end_ms": 24680
+      },
+      {
+        "word": "because",
+        "start_ms": 24680,
+        "end_ms": 25240
+      },
+      {
+        "word": "he's",
+        "start_ms": 25240,
+        "end_ms": 25500
+      },
+      {
+        "word": "made",
+        "start_ms": 25500,
+        "end_ms": 25680
+      },
+      {
+        "word": "so",
+        "start_ms": 25680,
+        "end_ms": 25980
+      },
+      {
+        "word": "of",
+        "start_ms": 25980,
+        "end_ms": 26160
+      },
+      {
+        "word": "seven",
+        "start_ms": 26160,
+        "end_ms": 26540
+      },
+      {
+        "word": "films",
+        "start_ms": 26540,
+        "end_ms": 27000
+      },
+      {
+        "word": "with",
+        "start_ms": 27000,
+        "end_ms": 27140
+      },
+      {
+        "word": "me",
+        "start_ms": 27140,
+        "end_ms": 27380
+      },
+      {
+        "word": "in",
+        "start_ms": 27380,
+        "end_ms": 28400
+      },
+      {
+        "word": "it",
+        "start_ms": 28400,
+        "end_ms": 28560
+      }
+    ]
+  },
+  {
+    "start_ms": 28560,
+    "end_ms": 30000,
+    "text": "and they've all been very successful.",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 28560,
+        "end_ms": 28920
+      },
+      {
+        "word": "they've",
+        "start_ms": 28920,
+        "end_ms": 29140
+      },
+      {
+        "word": "all",
+        "start_ms": 29140,
+        "end_ms": 29220
+      },
+      {
+        "word": "been",
+        "start_ms": 29220,
+        "end_ms": 29400
+      },
+      {
+        "word": "very",
+        "start_ms": 29400,
+        "end_ms": 29620
+      },
+      {
+        "word": "successful.",
+        "start_ms": 29620,
+        "end_ms": 30000
+      }
+    ]
+  },
+  {
+    "start_ms": 31140,
+    "end_ms": 38160,
+    "text": "But I regard him as my lucky child because when I got to an age of about 70 and the world was starting closing in on me,",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 31140,
+        "end_ms": 31400
+      },
+      {
+        "word": "I",
+        "start_ms": 31400,
+        "end_ms": 31600
+      },
+      {
+        "word": "regard",
+        "start_ms": 31600,
+        "end_ms": 31840
+      },
+      {
+        "word": "him",
+        "start_ms": 31840,
+        "end_ms": 32300
+      },
+      {
+        "word": "as",
+        "start_ms": 32300,
+        "end_ms": 32740
+      },
+      {
+        "word": "my",
+        "start_ms": 32740,
+        "end_ms": 32980
+      },
+      {
+        "word": "lucky",
+        "start_ms": 32980,
+        "end_ms": 33220
+      },
+      {
+        "word": "child",
+        "start_ms": 33220,
+        "end_ms": 33620
+      },
+      {
+        "word": "because",
+        "start_ms": 33620,
+        "end_ms": 34060
+      },
+      {
+        "word": "when",
+        "start_ms": 34060,
+        "end_ms": 34260
+      },
+      {
+        "word": "I",
+        "start_ms": 34260,
+        "end_ms": 34380
+      },
+      {
+        "word": "got",
+        "start_ms": 34380,
+        "end_ms": 34540
+      },
+      {
+        "word": "to",
+        "start_ms": 34540,
+        "end_ms": 34700
+      },
+      {
+        "word": "an",
+        "start_ms": 34700,
+        "end_ms": 34820
+      },
+      {
+        "word": "age",
+        "start_ms": 34820,
+        "end_ms": 34940
+      },
+      {
+        "word": "of",
+        "start_ms": 34940,
+        "end_ms": 35140
+      },
+      {
+        "word": "about",
+        "start_ms": 35140,
+        "end_ms": 35380
+      },
+      {
+        "word": "70",
+        "start_ms": 35380,
+        "end_ms": 35700
+      },
+      {
+        "word": "and",
+        "start_ms": 35700,
+        "end_ms": 36300
+      },
+      {
+        "word": "the",
+        "start_ms": 36300,
+        "end_ms": 36380
+      },
+      {
+        "word": "world",
+        "start_ms": 36380,
+        "end_ms": 36620
+      },
+      {
+        "word": "was",
+        "start_ms": 36620,
+        "end_ms": 36800
+      },
+      {
+        "word": "starting",
+        "start_ms": 36800,
+        "end_ms": 37040
+      },
+      {
+        "word": "closing",
+        "start_ms": 37040,
+        "end_ms": 37600
+      },
+      {
+        "word": "in",
+        "start_ms": 37600,
+        "end_ms": 37820
+      },
+      {
+        "word": "on",
+        "start_ms": 37820,
+        "end_ms": 37960
+      },
+      {
+        "word": "me,",
+        "start_ms": 37960,
+        "end_ms": 38160
+      }
+    ]
+  },
+  {
+    "start_ms": 38860,
+    "end_ms": 45360,
+    "text": "he came to me with one Batman Begins and he restarted my acting life.",
+    "words": [
+      {
+        "word": "he",
+        "start_ms": 38860,
+        "end_ms": 39220
+      },
+      {
+        "word": "came",
+        "start_ms": 39220,
+        "end_ms": 39460
+      },
+      {
+        "word": "to",
+        "start_ms": 39460,
+        "end_ms": 39720
+      },
+      {
+        "word": "me",
+        "start_ms": 39720,
+        "end_ms": 39920
+      },
+      {
+        "word": "with",
+        "start_ms": 39920,
+        "end_ms": 40260
+      },
+      {
+        "word": "one",
+        "start_ms": 40260,
+        "end_ms": 40720
+      },
+      {
+        "word": "Batman",
+        "start_ms": 40720,
+        "end_ms": 41220
+      },
+      {
+        "word": "Begins",
+        "start_ms": 41220,
+        "end_ms": 41700
+      },
+      {
+        "word": "and",
+        "start_ms": 41700,
+        "end_ms": 43320
+      },
+      {
+        "word": "he",
+        "start_ms": 43320,
+        "end_ms": 43520
+      },
+      {
+        "word": "restarted",
+        "start_ms": 43520,
+        "end_ms": 44360
+      },
+      {
+        "word": "my",
+        "start_ms": 44360,
+        "end_ms": 44600
+      },
+      {
+        "word": "acting",
+        "start_ms": 44600,
+        "end_ms": 44920
+      },
+      {
+        "word": "life.",
+        "start_ms": 44920,
+        "end_ms": 45360
+      }
+    ]
+  },
+  {
+    "start_ms": 46520,
+    "end_ms": 51760,
+    "text": "Because from then on when I thought, you know, we get to 70, 75, you think it's all over.",
+    "words": [
+      {
+        "word": "Because",
+        "start_ms": 46520,
+        "end_ms": 46760
+      },
+      {
+        "word": "from",
+        "start_ms": 46760,
+        "end_ms": 47360
+      },
+      {
+        "word": "then",
+        "start_ms": 47360,
+        "end_ms": 47520
+      },
+      {
+        "word": "on",
+        "start_ms": 47520,
+        "end_ms": 47820
+      },
+      {
+        "word": "when",
+        "start_ms": 47820,
+        "end_ms": 48380
+      },
+      {
+        "word": "I",
+        "start_ms": 48380,
+        "end_ms": 48580
+      },
+      {
+        "word": "thought,",
+        "start_ms": 48580,
+        "end_ms": 48840
+      },
+      {
+        "word": "you",
+        "start_ms": 49060,
+        "end_ms": 49100
+      },
+      {
+        "word": "know,",
+        "start_ms": 49100,
+        "end_ms": 49200
+      },
+      {
+        "word": "we",
+        "start_ms": 49360,
+        "end_ms": 49680
+      },
+      {
+        "word": "get",
+        "start_ms": 49680,
+        "end_ms": 49800
+      },
+      {
+        "word": "to",
+        "start_ms": 49800,
+        "end_ms": 49900
+      },
+      {
+        "word": "70,",
+        "start_ms": 49900,
+        "end_ms": 50160
+      },
+      {
+        "word": "75,",
+        "start_ms": 50800,
+        "end_ms": 50800
+      },
+      {
+        "word": "you",
+        "start_ms": 51060,
+        "end_ms": 51080
+      },
+      {
+        "word": "think",
+        "start_ms": 51080,
+        "end_ms": 51180
+      },
+      {
+        "word": "it's",
+        "start_ms": 51180,
+        "end_ms": 51400
+      },
+      {
+        "word": "all",
+        "start_ms": 51400,
+        "end_ms": 51540
+      },
+      {
+        "word": "over.",
+        "start_ms": 51540,
+        "end_ms": 51760
+      }
+    ]
+  },
+  {
+    "start_ms": 53000,
+    "end_ms": 56020,
+    "text": "I then made seven of the best movies I was ever in.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 53000,
+        "end_ms": 53200
+      },
+      {
+        "word": "then",
+        "start_ms": 53200,
+        "end_ms": 53320
+      },
+      {
+        "word": "made",
+        "start_ms": 53320,
+        "end_ms": 53620
+      },
+      {
+        "word": "seven",
+        "start_ms": 53620,
+        "end_ms": 54040
+      },
+      {
+        "word": "of",
+        "start_ms": 54040,
+        "end_ms": 54240
+      },
+      {
+        "word": "the",
+        "start_ms": 54240,
+        "end_ms": 54360
+      },
+      {
+        "word": "best",
+        "start_ms": 54360,
+        "end_ms": 54540
+      },
+      {
+        "word": "movies",
+        "start_ms": 54540,
+        "end_ms": 55000
+      },
+      {
+        "word": "I",
+        "start_ms": 55000,
+        "end_ms": 55340
+      },
+      {
+        "word": "was",
+        "start_ms": 55340,
+        "end_ms": 55480
+      },
+      {
+        "word": "ever",
+        "start_ms": 55480,
+        "end_ms": 55720
+      },
+      {
+        "word": "in.",
+        "start_ms": 55720,
+        "end_ms": 56020
+      }
+    ]
+  },
+  {
+    "start_ms": 62900,
+    "end_ms": 70600,
+    "text": "So, I dearly love this man and when I got the script of inception, I was a bit puzzled by it.",
+    "words": [
+      {
+        "word": "So,",
+        "start_ms": 62900,
+        "end_ms": 63300
+      },
+      {
+        "word": "I",
+        "start_ms": 64040,
+        "end_ms": 64180
+      },
+      {
+        "word": "dearly",
+        "start_ms": 64180,
+        "end_ms": 64940
+      },
+      {
+        "word": "love",
+        "start_ms": 64940,
+        "end_ms": 65300
+      },
+      {
+        "word": "this",
+        "start_ms": 65300,
+        "end_ms": 65520
+      },
+      {
+        "word": "man",
+        "start_ms": 65520,
+        "end_ms": 65840
+      },
+      {
+        "word": "and",
+        "start_ms": 65840,
+        "end_ms": 66900
+      },
+      {
+        "word": "when",
+        "start_ms": 66900,
+        "end_ms": 67660
+      },
+      {
+        "word": "I",
+        "start_ms": 67660,
+        "end_ms": 67820
+      },
+      {
+        "word": "got",
+        "start_ms": 67820,
+        "end_ms": 67960
+      },
+      {
+        "word": "the",
+        "start_ms": 67960,
+        "end_ms": 68080
+      },
+      {
+        "word": "script",
+        "start_ms": 68080,
+        "end_ms": 68420
+      },
+      {
+        "word": "of",
+        "start_ms": 68420,
+        "end_ms": 68560
+      },
+      {
+        "word": "inception,",
+        "start_ms": 68560,
+        "end_ms": 68820
+      },
+      {
+        "word": "I",
+        "start_ms": 69440,
+        "end_ms": 69560
+      },
+      {
+        "word": "was",
+        "start_ms": 69560,
+        "end_ms": 69640
+      },
+      {
+        "word": "a",
+        "start_ms": 69640,
+        "end_ms": 69740
+      },
+      {
+        "word": "bit",
+        "start_ms": 69740,
+        "end_ms": 69820
+      },
+      {
+        "word": "puzzled",
+        "start_ms": 69820,
+        "end_ms": 70080
+      },
+      {
+        "word": "by",
+        "start_ms": 70080,
+        "end_ms": 70440
+      },
+      {
+        "word": "it.",
+        "start_ms": 70440,
+        "end_ms": 70600
+      }
+    ]
+  },
+  {
+    "start_ms": 71320,
+    "end_ms": 74520,
+    "text": "And I said to him, I said, I don't understand where the dream is.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 71320,
+        "end_ms": 71380
+      },
+      {
+        "word": "I",
+        "start_ms": 71380,
+        "end_ms": 71500
+      },
+      {
+        "word": "said",
+        "start_ms": 71500,
+        "end_ms": 71660
+      },
+      {
+        "word": "to",
+        "start_ms": 71660,
+        "end_ms": 71800
+      },
+      {
+        "word": "him,",
+        "start_ms": 71800,
+        "end_ms": 71900
+      },
+      {
+        "word": "I",
+        "start_ms": 71980,
+        "end_ms": 71980
+      },
+      {
+        "word": "said,",
+        "start_ms": 71980,
+        "end_ms": 72100
+      },
+      {
+        "word": "I",
+        "start_ms": 72140,
+        "end_ms": 72360
+      },
+      {
+        "word": "don't",
+        "start_ms": 72360,
+        "end_ms": 72640
+      },
+      {
+        "word": "understand",
+        "start_ms": 72640,
+        "end_ms": 73080
+      },
+      {
+        "word": "where",
+        "start_ms": 73080,
+        "end_ms": 73720
+      },
+      {
+        "word": "the",
+        "start_ms": 73720,
+        "end_ms": 73900
+      },
+      {
+        "word": "dream",
+        "start_ms": 73900,
+        "end_ms": 74160
+      },
+      {
+        "word": "is.",
+        "start_ms": 74160,
+        "end_ms": 74520
+      }
+    ]
+  },
+  {
+    "start_ms": 74660,
+    "end_ms": 76680,
+    "text": "He said, you've got this attitude, you can see it for a minute.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 74660,
+        "end_ms": 74700
+      },
+      {
+        "word": "said,",
+        "start_ms": 74700,
+        "end_ms": 74700
+      },
+      {
+        "word": "you've",
+        "start_ms": 75040,
+        "end_ms": 75040
+      },
+      {
+        "word": "got",
+        "start_ms": 75040,
+        "end_ms": 75040
+      },
+      {
+        "word": "this",
+        "start_ms": 75040,
+        "end_ms": 75240
+      },
+      {
+        "word": "attitude,",
+        "start_ms": 75240,
+        "end_ms": 75460
+      },
+      {
+        "word": "you",
+        "start_ms": 75640,
+        "end_ms": 75880
+      },
+      {
+        "word": "can",
+        "start_ms": 75880,
+        "end_ms": 75960
+      },
+      {
+        "word": "see",
+        "start_ms": 75960,
+        "end_ms": 76220
+      },
+      {
+        "word": "it",
+        "start_ms": 76220,
+        "end_ms": 76360
+      },
+      {
+        "word": "for",
+        "start_ms": 76360,
+        "end_ms": 76500
+      },
+      {
+        "word": "a",
+        "start_ms": 76500,
+        "end_ms": 76540
+      },
+      {
+        "word": "minute.",
+        "start_ms": 76540,
+        "end_ms": 76680
+      }
+    ]
+  },
+  {
+    "start_ms": 77540,
+    "end_ms": 79620,
+    "text": "I said, I don't understand where the dream is.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 77540,
+        "end_ms": 77840
+      },
+      {
+        "word": "said,",
+        "start_ms": 77840,
+        "end_ms": 77980
+      },
+      {
+        "word": "I",
+        "start_ms": 78080,
+        "end_ms": 78120
+      },
+      {
+        "word": "don't",
+        "start_ms": 78120,
+        "end_ms": 78320
+      },
+      {
+        "word": "understand",
+        "start_ms": 78320,
+        "end_ms": 78640
+      },
+      {
+        "word": "where",
+        "start_ms": 78640,
+        "end_ms": 78980
+      },
+      {
+        "word": "the",
+        "start_ms": 78980,
+        "end_ms": 79140
+      },
+      {
+        "word": "dream",
+        "start_ms": 79140,
+        "end_ms": 79380
+      },
+      {
+        "word": "is.",
+        "start_ms": 79380,
+        "end_ms": 79620
+      }
+    ]
+  },
+  {
+    "start_ms": 80080,
+    "end_ms": 82000,
+    "text": "When is it the dream and when is it reality?",
+    "words": [
+      {
+        "word": "When",
+        "start_ms": 80080,
+        "end_ms": 80280
+      },
+      {
+        "word": "is",
+        "start_ms": 80280,
+        "end_ms": 80460
+      },
+      {
+        "word": "it",
+        "start_ms": 80460,
+        "end_ms": 80640
+      },
+      {
+        "word": "the",
+        "start_ms": 80640,
+        "end_ms": 80780
+      },
+      {
+        "word": "dream",
+        "start_ms": 80780,
+        "end_ms": 81060
+      },
+      {
+        "word": "and",
+        "start_ms": 81060,
+        "end_ms": 81280
+      },
+      {
+        "word": "when",
+        "start_ms": 81280,
+        "end_ms": 81460
+      },
+      {
+        "word": "is",
+        "start_ms": 81460,
+        "end_ms": 81620
+      },
+      {
+        "word": "it",
+        "start_ms": 81620,
+        "end_ms": 81760
+      },
+      {
+        "word": "reality?",
+        "start_ms": 81760,
+        "end_ms": 82000
+      }
+    ]
+  },
+  {
+    "start_ms": 83100,
+    "end_ms": 86540,
+    "text": "He said, well, when you're in the street, it's reality.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 83100,
+        "end_ms": 83500
+      },
+      {
+        "word": "said,",
+        "start_ms": 83500,
+        "end_ms": 83700
+      },
+      {
+        "word": "well,",
+        "start_ms": 83860,
+        "end_ms": 83960
+      },
+      {
+        "word": "when",
+        "start_ms": 84220,
+        "end_ms": 84520
+      },
+      {
+        "word": "you're",
+        "start_ms": 84520,
+        "end_ms": 84860
+      },
+      {
+        "word": "in",
+        "start_ms": 84860,
+        "end_ms": 85020
+      },
+      {
+        "word": "the",
+        "start_ms": 85020,
+        "end_ms": 85100
+      },
+      {
+        "word": "street,",
+        "start_ms": 85100,
+        "end_ms": 85340
+      },
+      {
+        "word": "it's",
+        "start_ms": 86140,
+        "end_ms": 86380
+      },
+      {
+        "word": "reality.",
+        "start_ms": 86380,
+        "end_ms": 86540
+      }
+    ]
+  },
+  {
+    "start_ms": 88020,
+    "end_ms": 93360,
+    "text": "So get that. If I'm in it, it's reality. If I'm not in it, it's a dream.",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 88020,
+        "end_ms": 88100
+      },
+      {
+        "word": "get",
+        "start_ms": 88100,
+        "end_ms": 88340
+      },
+      {
+        "word": "that.",
+        "start_ms": 88340,
+        "end_ms": 88540
+      },
+      {
+        "word": "If",
+        "start_ms": 88660,
+        "end_ms": 88760
+      },
+      {
+        "word": "I'm",
+        "start_ms": 88760,
+        "end_ms": 89020
+      },
+      {
+        "word": "in",
+        "start_ms": 89020,
+        "end_ms": 89080
+      },
+      {
+        "word": "it,",
+        "start_ms": 89080,
+        "end_ms": 89240
+      },
+      {
+        "word": "it's",
+        "start_ms": 89380,
+        "end_ms": 89480
+      },
+      {
+        "word": "reality.",
+        "start_ms": 89480,
+        "end_ms": 89640
+      },
+      {
+        "word": "If",
+        "start_ms": 91060,
+        "end_ms": 91460
+      },
+      {
+        "word": "I'm",
+        "start_ms": 91460,
+        "end_ms": 91720
+      },
+      {
+        "word": "not",
+        "start_ms": 91720,
+        "end_ms": 91860
+      },
+      {
+        "word": "in",
+        "start_ms": 91860,
+        "end_ms": 92040
+      },
+      {
+        "word": "it,",
+        "start_ms": 92040,
+        "end_ms": 92220
+      },
+      {
+        "word": "it's",
+        "start_ms": 92720,
+        "end_ms": 93040
+      },
+      {
+        "word": "a",
+        "start_ms": 93040,
+        "end_ms": 93100
+      },
+      {
+        "word": "dream.",
+        "start_ms": 93100,
+        "end_ms": 93360
+      }
+    ]
+  },
+  {
+    "start_ms": 94200,
+    "end_ms": 96240,
+    "text": "And it's been a dream for me. Thank you.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 94200,
+        "end_ms": 94600
+      },
+      {
+        "word": "it's",
+        "start_ms": 94600,
+        "end_ms": 94740
+      },
+      {
+        "word": "been",
+        "start_ms": 94740,
+        "end_ms": 94920
+      },
+      {
+        "word": "a",
+        "start_ms": 94920,
+        "end_ms": 95040
+      },
+      {
+        "word": "dream",
+        "start_ms": 95040,
+        "end_ms": 95260
+      },
+      {
+        "word": "for",
+        "start_ms": 95260,
+        "end_ms": 95540
+      },
+      {
+        "word": "me.",
+        "start_ms": 95540,
+        "end_ms": 95700
+      },
+      {
+        "word": "Thank",
+        "start_ms": 95920,
+        "end_ms": 95980
+      },
+      {
+        "word": "you.",
+        "start_ms": 95980,
+        "end_ms": 96240
+      }
+    ]
+  },
+  {
+    "start_ms": 112840,
+    "end_ms": 115000,
+    "text": "Thank you.",
+    "words": [
+      {
+        "word": "Thank",
+        "start_ms": 112840,
+        "end_ms": 114240
+      },
+      {
+        "word": "you.",
+        "start_ms": 114240,
+        "end_ms": 115000
+      }
+    ]
+  }
+]

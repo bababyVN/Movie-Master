@@ -420,7 +420,7 @@ def parse_rerank_answer(text: str) -> dict[str, tuple[int, str]]:
     return out
 
 
-def _save_batch_meta(rows: list[RerankRow], path: Path) -> None:
+def _save_batch_meta(rows: list[RerankRow], path: Path, assigner: Assigner | None = None) -> None:
     payload = [
         {
             "row_id": r.row_id,
@@ -429,6 +429,8 @@ def _save_batch_meta(rows: list[RerankRow], path: Path) -> None:
                 {
                     "option_num": o.option_num,
                     "shot_index": o.shot_index,
+                    "shot_id": o.shot_id,
+                    "source_path": assigner.pool.shots[o.shot_index].source_path if assigner else "",
                     "start_ms": o.window.start_ms,
                     "consumed": list(o.window.consumed),
                     "spans_cut": o.window.spans_cut,
@@ -442,19 +444,57 @@ def _save_batch_meta(rows: list[RerankRow], path: Path) -> None:
     path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
 
 
+def _norm_source_path(p: str) -> str:
+    return os.path.normcase(os.path.normpath(p)) if p else ""
+
+
+def _resolve_meta_option(o: dict, assigner: Assigner, by_path_shot: dict, by_path_start: dict) -> int | None:
+    src_path = _norm_source_path(str(o.get("source_path") or ""))
+    if src_path:
+        sid = o.get("shot_id")
+        if sid is not None and (src_path, int(sid)) in by_path_shot:
+            return by_path_shot[(src_path, int(sid))]
+        start_ms = int(o["start_ms"])
+        if (src_path, start_ms) in by_path_start:
+            return by_path_start[(src_path, start_ms)]
+        # Fallback: find the shot in the same source file containing start_ms (handles re-indexed shot_ids).
+        for idx, s in enumerate(assigner.pool.shots):
+            if _norm_source_path(s.source_path) == src_path and s.start_ms <= start_ms <= s.end_ms:
+                return idx
+        return None
+    idx = int(o["shot_index"])
+    return idx if 0 <= idx < len(assigner.pool.shots) else None
+
+
 def _load_batch_meta(path: Path, assigner: Assigner) -> list[RerankRow]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
+    by_path_shot: dict[tuple[str, int], int] = {}
+    by_path_start: dict[tuple[str, int], int] = {}
+    for idx, s in enumerate(assigner.pool.shots):
+        np_path = _norm_source_path(s.source_path)
+        by_path_shot[(np_path, s.shot_id)] = idx
+        by_path_start[(np_path, s.start_ms)] = idx
+
     rows: list[RerankRow] = []
     for entry in data:
         pos = int(entry["clip_pos"])
+        if pos < 0 or pos >= len(assigner.tl.clips):
+            continue
         clip = assigner.tl.clips[pos]
+        duration_ms = assigner._clip_duration_ms(clip)
         opts: list[RerankCandidate] = []
         for o in entry["options"]:
-            idx = int(o["shot_index"])
-            if idx < 0 or idx >= len(assigner.pool.shots):
+            idx = _resolve_meta_option(o, assigner, by_path_shot, by_path_start)
+            if idx is None:
                 continue
             shot = assigner.pool.shots[idx]
-            win = Window(idx, int(o["start_ms"]), tuple(int(c) for c in o["consumed"]), bool(o["spans_cut"]))
+            start_ms = int(o["start_ms"])
+            if o.get("source_path"):
+                win = assigner._window(idx, duration_ms, start_ms + duration_ms // 2)
+                if win is None:
+                    win = Window(idx, start_ms, (idx,), bool(o["spans_cut"]))
+            else:
+                win = Window(idx, start_ms, tuple(int(c) for c in o["consumed"]), bool(o["spans_cut"]))
             opts.append(
                 RerankCandidate(
                     option_num=int(o["option_num"]),
@@ -525,7 +565,7 @@ def rerank_timeline(
             prompt_text = build_rerank_prompt(rows)
             if mode == "manual":
                 prompt_path.write_text(VLM_SYSTEM_PROMPT + "\n\n" + prompt_text + "\n", encoding="utf-8")
-                _save_batch_meta(rows, meta_path)
+                _save_batch_meta(rows, meta_path, assigner=assigner)
                 if not answer_path.exists() or not answer_path.read_text(encoding="utf-8-sig").strip():
                     answer_path.touch()
                     stats.pending_sheets.append(sheet_path)

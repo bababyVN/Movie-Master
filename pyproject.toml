@@ -14,7 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6"]
-ai = ["transformers>=4.49", "sentencepiece", "protobuf", "playwright>=1.50", "yt-dlp"]
+ai = ["transformers>=4.49", "sentencepiece", "protobuf", "playwright>=1.50", "yt-dlp", "faster-whisper>=1.1"]
 
 [project.scripts]
 movie-editor = "movie_editor.cli:main"

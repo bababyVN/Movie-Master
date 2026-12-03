@@ -222,3 +222,65 @@ def test_parse_rerank_answer_handles_fences():
     raw = "```json\n{\"picks\": [{\"row\": \"r1\", \"choice\": 4, \"reason\": \"clear action\"}]}\n```"
     parsed = parse_rerank_answer(raw)
     assert parsed == {"R1": (4, "clear action")}
+
+
+def test_manual_meta_survives_pool_reindexing(tmp_path):
+    """Adding new sources between manual sheet generation and applying answers must still resolve the right clip."""
+    import numpy as np
+    from movie_editor.match.assign import Assigner, FootagePool, MatchConfig, PoolShot
+    from movie_editor.match.vlm_rerank import RerankConfig, rerank_timeline
+    from movie_editor.script.visual_plan import Beat
+    from movie_editor.timebase import Fraction
+    from movie_editor.timeline import Timeline, TimelineClip
+
+    def embed_texts(texts):
+        return np.array([[1.0, 0.0, 0.0]] * len(texts), dtype=np.float32)
+
+    s_a = PoolShot(1, 1, str(tmp_path / "A.mp4"), "Film A", 0, 4000, scene_group=1,
+                   kf_rows=[0], kf_times=[1000], phashes=[0b1010101010101010], shot_size="medium")
+    s_b = PoolShot(2, 2, str(tmp_path / "B.mp4"), "Film B", 0, 4000, scene_group=2,
+                   kf_rows=[1], kf_times=[1000], phashes=[0b0101010101010101], shot_size="wide")
+    s_c = PoolShot(3, 3, str(tmp_path / "C.mp4"), "Film C", 0, 4000, scene_group=3,
+                   kf_rows=[2], kf_times=[1000], phashes=[0b1111000011110000], shot_size="close-up")
+    embs = np.array([[1.0, 0.0, 0.0], [0.85, 0.52, 0.0], [0.1, 0.99, 0.0]], dtype=np.float32)
+    pool1 = FootagePool([s_a, s_b, s_c], embs)
+    beats = [Beat(1, "ch01", 0, 2000, 1, 1, "Hero enters room.", queries=["hero enters"], visual_focus="scene")]
+    tl = Timeline(fps=Fraction(24, 1), width=1920, height=1080, total_frames=48, clips=[
+        TimelineClip(1, "0001_ch01.mp4", "ch01", 0, 48, 1, 1, "Hero enters room.", beat_id=1)
+    ])
+    cfg = MatchConfig(w_rel=1.0, w_person=0.0, w_film=0.0, w_quality=0.0, margin_ms=100)
+    a1 = Assigner(tl, beats, pool1, embed_texts, config=cfg)
+    a1.run()
+    tl.save(tmp_path)
+
+    thumb = _make_thumb(tmp_path / "t.jpg", (50, 160, 80))
+    vlm_dir = tmp_path / "vlm"
+    rerank_timeline(a1, lambda *_: thumb, "manual", vlm_dir,
+                    config=RerankConfig(scope="all", batch_size=5, num_candidates=4))
+    meta = json.loads((vlm_dir / "meta_001.json").read_text(encoding="utf-8"))
+    target_opt = next(o for o in meta[0]["options"] if o["source_path"].endswith("B.mp4"))
+    (vlm_dir / "answer_001.json").write_text(
+        json.dumps({"picks": [{"row": "R1", "choice": target_opt["option_num"], "reason": "pick Film B"}]}),
+        encoding="utf-8",
+    )
+
+    # Shift pool indices by inserting a new Film X at the front and changing shot_ids!
+    s_x = PoolShot(99, 0, str(tmp_path / "X.mp4"), "Film X", 0, 4000, scene_group=9,
+                   kf_rows=[0], kf_times=[1000], phashes=[0b1100110011001100], shot_size="close-up")
+    s_a2 = PoolShot(10, 1, str(tmp_path / "A.mp4"), "Film A", 0, 4000, scene_group=1,
+                    kf_rows=[1], kf_times=[1000], phashes=[0b1010101010101010], shot_size="medium")
+    s_b2 = PoolShot(20, 2, str(tmp_path / "B.mp4"), "Film B", 0, 4000, scene_group=2,
+                    kf_rows=[2], kf_times=[1000], phashes=[0b0101010101010101], shot_size="wide")
+    s_c2 = PoolShot(30, 3, str(tmp_path / "C.mp4"), "Film C", 0, 4000, scene_group=3,
+                    kf_rows=[3], kf_times=[1000], phashes=[0b1111000011110000], shot_size="close-up")
+    embs2 = np.array([[0.2, 0.9, 0.0], [1.0, 0.0, 0.0], [0.85, 0.52, 0.0], [0.1, 0.99, 0.0]], dtype=np.float32)
+    pool2 = FootagePool([s_x, s_a2, s_b2, s_c2], embs2)
+
+    tl2 = Timeline.load(tmp_path)
+    a2 = Assigner(tl2, beats, pool2, embed_texts, config=cfg)
+    a2.hydrate_from_timeline()
+    stats2 = rerank_timeline(a2, lambda *_: thumb, "manual", vlm_dir,
+                             config=RerankConfig(scope="all", batch_size=5, num_candidates=4))
+    assert stats2.swapped == 1
+    assert tl2.clips[0].source_path.endswith("B.mp4")
+    assert tl2.clips[0].shot_id == 20

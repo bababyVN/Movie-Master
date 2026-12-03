@@ -1,0 +1,1007 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 3500,
+    "text": "Every magic trick consists of three parts or acts.",
+    "words": [
+      {
+        "word": "Every",
+        "start_ms": 0,
+        "end_ms": 420
+      },
+      {
+        "word": "magic",
+        "start_ms": 420,
+        "end_ms": 720
+      },
+      {
+        "word": "trick",
+        "start_ms": 720,
+        "end_ms": 1060
+      },
+      {
+        "word": "consists",
+        "start_ms": 1060,
+        "end_ms": 1540
+      },
+      {
+        "word": "of",
+        "start_ms": 1540,
+        "end_ms": 1900
+      },
+      {
+        "word": "three",
+        "start_ms": 1900,
+        "end_ms": 2260
+      },
+      {
+        "word": "parts",
+        "start_ms": 2260,
+        "end_ms": 2580
+      },
+      {
+        "word": "or",
+        "start_ms": 2580,
+        "end_ms": 3260
+      },
+      {
+        "word": "acts.",
+        "start_ms": 3260,
+        "end_ms": 3500
+      }
+    ]
+  },
+  {
+    "start_ms": 4720,
+    "end_ms": 7100,
+    "text": "The first part is called the pledge.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 4720,
+        "end_ms": 5320
+      },
+      {
+        "word": "first",
+        "start_ms": 5320,
+        "end_ms": 5500
+      },
+      {
+        "word": "part",
+        "start_ms": 5500,
+        "end_ms": 5780
+      },
+      {
+        "word": "is",
+        "start_ms": 5780,
+        "end_ms": 6100
+      },
+      {
+        "word": "called",
+        "start_ms": 6100,
+        "end_ms": 6360
+      },
+      {
+        "word": "the",
+        "start_ms": 6360,
+        "end_ms": 6820
+      },
+      {
+        "word": "pledge.",
+        "start_ms": 6820,
+        "end_ms": 7100
+      }
+    ]
+  },
+  {
+    "start_ms": 8220,
+    "end_ms": 10080,
+    "text": "The magician shows you something ordinary,",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 8220,
+        "end_ms": 8240
+      },
+      {
+        "word": "magician",
+        "start_ms": 8240,
+        "end_ms": 8460
+      },
+      {
+        "word": "shows",
+        "start_ms": 8460,
+        "end_ms": 9220
+      },
+      {
+        "word": "you",
+        "start_ms": 9220,
+        "end_ms": 9380
+      },
+      {
+        "word": "something",
+        "start_ms": 9380,
+        "end_ms": 9560
+      },
+      {
+        "word": "ordinary,",
+        "start_ms": 9560,
+        "end_ms": 10080
+      }
+    ]
+  },
+  {
+    "start_ms": 11080,
+    "end_ms": 13580,
+    "text": "a deck of cards, a bird or a man.",
+    "words": [
+      {
+        "word": "a",
+        "start_ms": 11080,
+        "end_ms": 11080
+      },
+      {
+        "word": "deck",
+        "start_ms": 11080,
+        "end_ms": 11380
+      },
+      {
+        "word": "of",
+        "start_ms": 11380,
+        "end_ms": 11520
+      },
+      {
+        "word": "cards,",
+        "start_ms": 11520,
+        "end_ms": 11820
+      },
+      {
+        "word": "a",
+        "start_ms": 12240,
+        "end_ms": 12240
+      },
+      {
+        "word": "bird",
+        "start_ms": 12240,
+        "end_ms": 12420
+      },
+      {
+        "word": "or",
+        "start_ms": 12420,
+        "end_ms": 13280
+      },
+      {
+        "word": "a",
+        "start_ms": 13280,
+        "end_ms": 13380
+      },
+      {
+        "word": "man.",
+        "start_ms": 13380,
+        "end_ms": 13580
+      }
+    ]
+  },
+  {
+    "start_ms": 21140,
+    "end_ms": 22680,
+    "text": "He shows you this object.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 21140,
+        "end_ms": 21740
+      },
+      {
+        "word": "shows",
+        "start_ms": 21740,
+        "end_ms": 22020
+      },
+      {
+        "word": "you",
+        "start_ms": 22020,
+        "end_ms": 22240
+      },
+      {
+        "word": "this",
+        "start_ms": 22240,
+        "end_ms": 22400
+      },
+      {
+        "word": "object.",
+        "start_ms": 22400,
+        "end_ms": 22680
+      }
+    ]
+  },
+  {
+    "start_ms": 24000,
+    "end_ms": 25980,
+    "text": "Perhaps he asks you to inspect him.",
+    "words": [
+      {
+        "word": "Perhaps",
+        "start_ms": 24000,
+        "end_ms": 24540
+      },
+      {
+        "word": "he",
+        "start_ms": 24540,
+        "end_ms": 24720
+      },
+      {
+        "word": "asks",
+        "start_ms": 24720,
+        "end_ms": 24920
+      },
+      {
+        "word": "you",
+        "start_ms": 24920,
+        "end_ms": 25140
+      },
+      {
+        "word": "to",
+        "start_ms": 25140,
+        "end_ms": 25360
+      },
+      {
+        "word": "inspect",
+        "start_ms": 25360,
+        "end_ms": 25720
+      },
+      {
+        "word": "him.",
+        "start_ms": 25720,
+        "end_ms": 25980
+      }
+    ]
+  },
+  {
+    "start_ms": 27040,
+    "end_ms": 29060,
+    "text": "What you say is that he's going to do it real.",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 27040,
+        "end_ms": 27400
+      },
+      {
+        "word": "you",
+        "start_ms": 27400,
+        "end_ms": 27460
+      },
+      {
+        "word": "say",
+        "start_ms": 27460,
+        "end_ms": 27620
+      },
+      {
+        "word": "is",
+        "start_ms": 27620,
+        "end_ms": 27780
+      },
+      {
+        "word": "that",
+        "start_ms": 27780,
+        "end_ms": 27840
+      },
+      {
+        "word": "he's",
+        "start_ms": 27840,
+        "end_ms": 28440
+      },
+      {
+        "word": "going",
+        "start_ms": 28440,
+        "end_ms": 28520
+      },
+      {
+        "word": "to",
+        "start_ms": 28520,
+        "end_ms": 28640
+      },
+      {
+        "word": "do",
+        "start_ms": 28640,
+        "end_ms": 28780
+      },
+      {
+        "word": "it",
+        "start_ms": 28780,
+        "end_ms": 28800
+      },
+      {
+        "word": "real.",
+        "start_ms": 28800,
+        "end_ms": 29060
+      }
+    ]
+  },
+  {
+    "start_ms": 29880,
+    "end_ms": 31020,
+    "text": "Yeah, not all of them.",
+    "words": [
+      {
+        "word": "Yeah,",
+        "start_ms": 29880,
+        "end_ms": 30240
+      },
+      {
+        "word": "not",
+        "start_ms": 30420,
+        "end_ms": 30580
+      },
+      {
+        "word": "all",
+        "start_ms": 30580,
+        "end_ms": 30740
+      },
+      {
+        "word": "of",
+        "start_ms": 30740,
+        "end_ms": 30900
+      },
+      {
+        "word": "them.",
+        "start_ms": 30900,
+        "end_ms": 31020
+      }
+    ]
+  },
+  {
+    "start_ms": 31340,
+    "end_ms": 31700,
+    "text": "No.",
+    "words": [
+      {
+        "word": "No.",
+        "start_ms": 31340,
+        "end_ms": 31700
+      }
+    ]
+  },
+  {
+    "start_ms": 36280,
+    "end_ms": 39100,
+    "text": "But of course, it properly isn't.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 36280,
+        "end_ms": 36640
+      },
+      {
+        "word": "of",
+        "start_ms": 36640,
+        "end_ms": 36800
+      },
+      {
+        "word": "course,",
+        "start_ms": 36800,
+        "end_ms": 36940
+      },
+      {
+        "word": "it",
+        "start_ms": 37480,
+        "end_ms": 37660
+      },
+      {
+        "word": "properly",
+        "start_ms": 37660,
+        "end_ms": 38620
+      },
+      {
+        "word": "isn't.",
+        "start_ms": 38620,
+        "end_ms": 39100
+      }
+    ]
+  },
+  {
+    "start_ms": 39400,
+    "end_ms": 40940,
+    "text": "What did you think you were going to do?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 39400,
+        "end_ms": 39720
+      },
+      {
+        "word": "did",
+        "start_ms": 39720,
+        "end_ms": 40120
+      },
+      {
+        "word": "you",
+        "start_ms": 40120,
+        "end_ms": 40260
+      },
+      {
+        "word": "think",
+        "start_ms": 40260,
+        "end_ms": 40480
+      },
+      {
+        "word": "you",
+        "start_ms": 40480,
+        "end_ms": 40680
+      },
+      {
+        "word": "were",
+        "start_ms": 40680,
+        "end_ms": 40820
+      },
+      {
+        "word": "going",
+        "start_ms": 40820,
+        "end_ms": 40940
+      },
+      {
+        "word": "to",
+        "start_ms": 40940,
+        "end_ms": 40940
+      },
+      {
+        "word": "do?",
+        "start_ms": 40940,
+        "end_ms": 40940
+      }
+    ]
+  },
+  {
+    "start_ms": 40940,
+    "end_ms": 42640,
+    "text": "Now where are the bloody acts of school?",
+    "words": [
+      {
+        "word": "Now",
+        "start_ms": 40940,
+        "end_ms": 41060
+      },
+      {
+        "word": "where",
+        "start_ms": 41060,
+        "end_ms": 41200
+      },
+      {
+        "word": "are",
+        "start_ms": 41200,
+        "end_ms": 41400
+      },
+      {
+        "word": "the",
+        "start_ms": 41400,
+        "end_ms": 41500
+      },
+      {
+        "word": "bloody",
+        "start_ms": 41500,
+        "end_ms": 41740
+      },
+      {
+        "word": "acts",
+        "start_ms": 41740,
+        "end_ms": 42100
+      },
+      {
+        "word": "of",
+        "start_ms": 42100,
+        "end_ms": 42360
+      },
+      {
+        "word": "school?",
+        "start_ms": 42360,
+        "end_ms": 42640
+      }
+    ]
+  },
+  {
+    "start_ms": 55980,
+    "end_ms": 59060,
+    "text": "The second act is called the term.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 55980,
+        "end_ms": 56840
+      },
+      {
+        "word": "second",
+        "start_ms": 56840,
+        "end_ms": 57160
+      },
+      {
+        "word": "act",
+        "start_ms": 57160,
+        "end_ms": 57360
+      },
+      {
+        "word": "is",
+        "start_ms": 57360,
+        "end_ms": 57700
+      },
+      {
+        "word": "called",
+        "start_ms": 57700,
+        "end_ms": 57960
+      },
+      {
+        "word": "the",
+        "start_ms": 57960,
+        "end_ms": 58800
+      },
+      {
+        "word": "term.",
+        "start_ms": 58800,
+        "end_ms": 59060
+      }
+    ]
+  },
+  {
+    "start_ms": 73360,
+    "end_ms": 75860,
+    "text": "The magician takes the ordinary something,",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 73360,
+        "end_ms": 73760
+      },
+      {
+        "word": "magician",
+        "start_ms": 73760,
+        "end_ms": 73940
+      },
+      {
+        "word": "takes",
+        "start_ms": 73940,
+        "end_ms": 74420
+      },
+      {
+        "word": "the",
+        "start_ms": 74420,
+        "end_ms": 75000
+      },
+      {
+        "word": "ordinary",
+        "start_ms": 75000,
+        "end_ms": 75300
+      },
+      {
+        "word": "something,",
+        "start_ms": 75300,
+        "end_ms": 75860
+      }
+    ]
+  },
+  {
+    "start_ms": 76320,
+    "end_ms": 80560,
+    "text": "and makes it do something extraordinary.",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 76320,
+        "end_ms": 77060
+      },
+      {
+        "word": "makes",
+        "start_ms": 77060,
+        "end_ms": 78800
+      },
+      {
+        "word": "it",
+        "start_ms": 78800,
+        "end_ms": 78980
+      },
+      {
+        "word": "do",
+        "start_ms": 78980,
+        "end_ms": 79140
+      },
+      {
+        "word": "something",
+        "start_ms": 79140,
+        "end_ms": 79380
+      },
+      {
+        "word": "extraordinary.",
+        "start_ms": 79380,
+        "end_ms": 80560
+      }
+    ]
+  },
+  {
+    "start_ms": 85980,
+    "end_ms": 89160,
+    "text": "Now, you're looking for the secret, but you won't find it.",
+    "words": [
+      {
+        "word": "Now,",
+        "start_ms": 85980,
+        "end_ms": 86340
+      },
+      {
+        "word": "you're",
+        "start_ms": 86600,
+        "end_ms": 86860
+      },
+      {
+        "word": "looking",
+        "start_ms": 86860,
+        "end_ms": 87060
+      },
+      {
+        "word": "for",
+        "start_ms": 87060,
+        "end_ms": 87220
+      },
+      {
+        "word": "the",
+        "start_ms": 87220,
+        "end_ms": 87300
+      },
+      {
+        "word": "secret,",
+        "start_ms": 87300,
+        "end_ms": 87520
+      },
+      {
+        "word": "but",
+        "start_ms": 87960,
+        "end_ms": 88420
+      },
+      {
+        "word": "you",
+        "start_ms": 88420,
+        "end_ms": 88580
+      },
+      {
+        "word": "won't",
+        "start_ms": 88580,
+        "end_ms": 88780
+      },
+      {
+        "word": "find",
+        "start_ms": 88780,
+        "end_ms": 88980
+      },
+      {
+        "word": "it.",
+        "start_ms": 88980,
+        "end_ms": 89160
+      }
+    ]
+  },
+  {
+    "start_ms": 89900,
+    "end_ms": 92740,
+    "text": "Because of course, you're not really looking.",
+    "words": [
+      {
+        "word": "Because",
+        "start_ms": 89900,
+        "end_ms": 90200
+      },
+      {
+        "word": "of",
+        "start_ms": 90200,
+        "end_ms": 90400
+      },
+      {
+        "word": "course,",
+        "start_ms": 90400,
+        "end_ms": 90560
+      },
+      {
+        "word": "you're",
+        "start_ms": 91100,
+        "end_ms": 91580
+      },
+      {
+        "word": "not",
+        "start_ms": 91580,
+        "end_ms": 91740
+      },
+      {
+        "word": "really",
+        "start_ms": 91740,
+        "end_ms": 92280
+      },
+      {
+        "word": "looking.",
+        "start_ms": 92280,
+        "end_ms": 92740
+      }
+    ]
+  },
+  {
+    "start_ms": 93520,
+    "end_ms": 95060,
+    "text": "You don't really want to know.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 93520,
+        "end_ms": 94080
+      },
+      {
+        "word": "don't",
+        "start_ms": 94080,
+        "end_ms": 94280
+      },
+      {
+        "word": "really",
+        "start_ms": 94280,
+        "end_ms": 94520
+      },
+      {
+        "word": "want",
+        "start_ms": 94520,
+        "end_ms": 94780
+      },
+      {
+        "word": "to",
+        "start_ms": 94780,
+        "end_ms": 94900
+      },
+      {
+        "word": "know.",
+        "start_ms": 94900,
+        "end_ms": 95060
+      }
+    ]
+  },
+  {
+    "start_ms": 97660,
+    "end_ms": 100200,
+    "text": "You want to be fooled.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 97660,
+        "end_ms": 98280
+      },
+      {
+        "word": "want",
+        "start_ms": 98280,
+        "end_ms": 98720
+      },
+      {
+        "word": "to",
+        "start_ms": 98720,
+        "end_ms": 98960
+      },
+      {
+        "word": "be",
+        "start_ms": 98960,
+        "end_ms": 99160
+      },
+      {
+        "word": "fooled.",
+        "start_ms": 99160,
+        "end_ms": 100200
+      }
+    ]
+  },
+  {
+    "start_ms": 102500,
+    "end_ms": 104020,
+    "text": "But you wouldn't clap yet,",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 102500,
+        "end_ms": 103120
+      },
+      {
+        "word": "you",
+        "start_ms": 103120,
+        "end_ms": 103280
+      },
+      {
+        "word": "wouldn't",
+        "start_ms": 103280,
+        "end_ms": 103520
+      },
+      {
+        "word": "clap",
+        "start_ms": 103520,
+        "end_ms": 103840
+      },
+      {
+        "word": "yet,",
+        "start_ms": 103840,
+        "end_ms": 104020
+      }
+    ]
+  },
+  {
+    "start_ms": 105060,
+    "end_ms": 108220,
+    "text": "because making something disappear isn't enough.",
+    "words": [
+      {
+        "word": "because",
+        "start_ms": 105060,
+        "end_ms": 105680
+      },
+      {
+        "word": "making",
+        "start_ms": 105680,
+        "end_ms": 106020
+      },
+      {
+        "word": "something",
+        "start_ms": 106020,
+        "end_ms": 106540
+      },
+      {
+        "word": "disappear",
+        "start_ms": 106540,
+        "end_ms": 107080
+      },
+      {
+        "word": "isn't",
+        "start_ms": 107080,
+        "end_ms": 107900
+      },
+      {
+        "word": "enough.",
+        "start_ms": 107900,
+        "end_ms": 108220
+      }
+    ]
+  },
+  {
+    "start_ms": 109520,
+    "end_ms": 112100,
+    "text": "You have to bring it back.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 109520,
+        "end_ms": 110140
+      },
+      {
+        "word": "have",
+        "start_ms": 110140,
+        "end_ms": 110340
+      },
+      {
+        "word": "to",
+        "start_ms": 110340,
+        "end_ms": 110640
+      },
+      {
+        "word": "bring",
+        "start_ms": 110640,
+        "end_ms": 110840
+      },
+      {
+        "word": "it",
+        "start_ms": 110840,
+        "end_ms": 111020
+      },
+      {
+        "word": "back.",
+        "start_ms": 111020,
+        "end_ms": 112100
+      }
+    ]
+  },
+  {
+    "start_ms": 114020,
+    "end_ms": 117600,
+    "text": "That's why every magic trick has a third act.",
+    "words": [
+      {
+        "word": "That's",
+        "start_ms": 114020,
+        "end_ms": 114780
+      },
+      {
+        "word": "why",
+        "start_ms": 114780,
+        "end_ms": 115000
+      },
+      {
+        "word": "every",
+        "start_ms": 115000,
+        "end_ms": 115440
+      },
+      {
+        "word": "magic",
+        "start_ms": 115440,
+        "end_ms": 115900
+      },
+      {
+        "word": "trick",
+        "start_ms": 115900,
+        "end_ms": 116240
+      },
+      {
+        "word": "has",
+        "start_ms": 116240,
+        "end_ms": 116940
+      },
+      {
+        "word": "a",
+        "start_ms": 116940,
+        "end_ms": 117100
+      },
+      {
+        "word": "third",
+        "start_ms": 117100,
+        "end_ms": 117340
+      },
+      {
+        "word": "act.",
+        "start_ms": 117340,
+        "end_ms": 117600
+      }
+    ]
+  },
+  {
+    "start_ms": 118360,
+    "end_ms": 119460,
+    "text": "The hardest part.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 118360,
+        "end_ms": 118760
+      },
+      {
+        "word": "hardest",
+        "start_ms": 118760,
+        "end_ms": 119080
+      },
+      {
+        "word": "part.",
+        "start_ms": 119080,
+        "end_ms": 119460
+      }
+    ]
+  },
+  {
+    "start_ms": 120240,
+    "end_ms": 123340,
+    "text": "The part we call the prestige.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 120240,
+        "end_ms": 120920
+      },
+      {
+        "word": "part",
+        "start_ms": 120920,
+        "end_ms": 121120
+      },
+      {
+        "word": "we",
+        "start_ms": 121120,
+        "end_ms": 121400
+      },
+      {
+        "word": "call",
+        "start_ms": 121400,
+        "end_ms": 121680
+      },
+      {
+        "word": "the",
+        "start_ms": 121680,
+        "end_ms": 123080
+      },
+      {
+        "word": "prestige.",
+        "start_ms": 123080,
+        "end_ms": 123340
+      }
+    ]
+  }
+]

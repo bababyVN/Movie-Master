@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 import os
 from collections import Counter
 from pathlib import Path
@@ -85,8 +86,9 @@ def write_missing(timeline: Timeline, beats: list[Beat], out_dir: Path) -> Path:
         writer = csv.writer(fh)
         writer.writerow(["kind", "clip", "timeline_start", "chapter", "persons", "suggested_search", "narration"])
         for clip in timeline.clips:
-            if clip.confidence in ("missing", "low"):
-                writer.writerow([clip.confidence, clip.filename, format_timestamp(frame_to_ms(clip.start_frame, timeline.fps)),
+            if clip.confidence in ("missing", "low") or clip.vlm_status == "rejected":
+                kind = "vlm_rejected" if clip.vlm_status == "rejected" else clip.confidence
+                writer.writerow([kind, clip.filename, format_timestamp(frame_to_ms(clip.start_frame, timeline.fps)),
                                  clip.chapter, "; ".join(clip.persons), " | ".join(clip.queries), clip.narration])
         for beat in beats:
             if beat.archival:
@@ -96,3 +98,55 @@ def write_missing(timeline: Timeline, beats: list[Beat], out_dir: Path) -> Path:
         for film, count in missing_films.most_common():
             writer.writerow(["film_not_in_library", "", "", "", "", film, f"mentioned in {count} beat(s)"])
     return path
+
+
+def collect_edit_notices(timeline: Timeline, beats: list[Beat],
+                         subtitle_shots: set[int] | None = None,
+                         pool_shots: list | None = None) -> list[dict]:
+    """Identify timeline clips that likely still need user inspection or manual replacement."""
+    targeted_beats: set[int] = set()
+    shot_targets: dict[int, frozenset[int]] = {}
+    if pool_shots:
+        for s in pool_shots:
+            if getattr(s, "target_beats", None):
+                targeted_beats.update(s.target_beats)
+                shot_targets[s.shot_id] = s.target_beats
+    beat_by_id = {b.beat_id: b for b in beats}
+    notices: list[dict] = []
+    sub_ids = subtitle_shots or set()
+    for clip in timeline.clips:
+        reasons: list[str] = []
+        if clip.status != "assigned" or clip.confidence == "missing":
+            reasons.append("missing_footage")
+        if clip.vlm_status == "rejected":
+            reasons.append("vlm_rejected")
+        if clip.confidence == "low":
+            reasons.append("low_score")
+        if clip.shot_id is not None and clip.shot_id in sub_ids:
+            reasons.append("burned_in_subtitles")
+        if targeted_beats and clip.beat_id is not None and clip.beat_id not in targeted_beats:
+            if clip.beat_id in beat_by_id and beat_by_id[clip.beat_id].queries:
+                reasons.append("no_dedicated_source_for_beat")
+        elif targeted_beats and clip.beat_id in targeted_beats and clip.shot_id in shot_targets:
+            if clip.beat_id not in shot_targets[clip.shot_id]:
+                reasons.append("cross_beat_fallback")
+        if reasons:
+            t_ms = frame_to_ms(clip.start_frame, timeline.fps)
+            notices.append({
+                "clip": clip.filename,
+                "start": format_timestamp(t_ms),
+                "reasons": reasons,
+                "film": clip.film or "",
+                "query": clip.queries[0] if clip.queries else "",
+                "narration": clip.narration,
+            })
+    return notices
+
+
+def write_edit_notices(timeline: Timeline, beats: list[Beat], out_dir: Path,
+                       subtitle_shots: set[int] | None = None,
+                       pool_shots: list | None = None) -> tuple[Path, list[dict]]:
+    notices = collect_edit_notices(timeline, beats, subtitle_shots=subtitle_shots, pool_shots=pool_shots)
+    path = out_dir / "edit_notices.json"
+    path.write_text(json.dumps(notices, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path, notices

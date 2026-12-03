@@ -1,0 +1,384 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 1980,
+    "text": "What have I done out there?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 0,
+        "end_ms": 1040
+      },
+      {
+        "word": "have",
+        "start_ms": 1040,
+        "end_ms": 1180
+      },
+      {
+        "word": "I",
+        "start_ms": 1180,
+        "end_ms": 1320
+      },
+      {
+        "word": "done",
+        "start_ms": 1320,
+        "end_ms": 1480
+      },
+      {
+        "word": "out",
+        "start_ms": 1480,
+        "end_ms": 1720
+      },
+      {
+        "word": "there?",
+        "start_ms": 1720,
+        "end_ms": 1980
+      }
+    ]
+  },
+  {
+    "start_ms": 3600,
+    "end_ms": 6860,
+    "text": "Everything my family, my father built.",
+    "words": [
+      {
+        "word": "Everything",
+        "start_ms": 3600,
+        "end_ms": 4200
+      },
+      {
+        "word": "my",
+        "start_ms": 4200,
+        "end_ms": 4560
+      },
+      {
+        "word": "family,",
+        "start_ms": 4560,
+        "end_ms": 4940
+      },
+      {
+        "word": "my",
+        "start_ms": 5280,
+        "end_ms": 6220
+      },
+      {
+        "word": "father",
+        "start_ms": 6220,
+        "end_ms": 6520
+      },
+      {
+        "word": "built.",
+        "start_ms": 6520,
+        "end_ms": 6860
+      }
+    ]
+  },
+  {
+    "start_ms": 9600,
+    "end_ms": 13560,
+    "text": "The white legacy is more than bricks and mortars.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 9600,
+        "end_ms": 10200
+      },
+      {
+        "word": "white",
+        "start_ms": 10200,
+        "end_ms": 10800
+      },
+      {
+        "word": "legacy",
+        "start_ms": 10800,
+        "end_ms": 11220
+      },
+      {
+        "word": "is",
+        "start_ms": 11220,
+        "end_ms": 12420
+      },
+      {
+        "word": "more",
+        "start_ms": 12420,
+        "end_ms": 12580
+      },
+      {
+        "word": "than",
+        "start_ms": 12580,
+        "end_ms": 12740
+      },
+      {
+        "word": "bricks",
+        "start_ms": 12740,
+        "end_ms": 12960
+      },
+      {
+        "word": "and",
+        "start_ms": 12960,
+        "end_ms": 13160
+      },
+      {
+        "word": "mortars.",
+        "start_ms": 13160,
+        "end_ms": 13560
+      }
+    ]
+  },
+  {
+    "start_ms": 14000,
+    "end_ms": 15520,
+    "text": "I wanted to save Gotham.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 14000,
+        "end_ms": 14600
+      },
+      {
+        "word": "wanted",
+        "start_ms": 14600,
+        "end_ms": 14820
+      },
+      {
+        "word": "to",
+        "start_ms": 14820,
+        "end_ms": 14980
+      },
+      {
+        "word": "save",
+        "start_ms": 14980,
+        "end_ms": 15240
+      },
+      {
+        "word": "Gotham.",
+        "start_ms": 15240,
+        "end_ms": 15520
+      }
+    ]
+  },
+  {
+    "start_ms": 17460,
+    "end_ms": 17880,
+    "text": "My father.",
+    "words": [
+      {
+        "word": "My",
+        "start_ms": 17460,
+        "end_ms": 17700
+      },
+      {
+        "word": "father.",
+        "start_ms": 17700,
+        "end_ms": 17880
+      }
+    ]
+  },
+  {
+    "start_ms": 20220,
+    "end_ms": 21680,
+    "text": "Why do we force her?",
+    "words": [
+      {
+        "word": "Why",
+        "start_ms": 20220,
+        "end_ms": 20820
+      },
+      {
+        "word": "do",
+        "start_ms": 20820,
+        "end_ms": 20960
+      },
+      {
+        "word": "we",
+        "start_ms": 20960,
+        "end_ms": 21060
+      },
+      {
+        "word": "force",
+        "start_ms": 21060,
+        "end_ms": 21260
+      },
+      {
+        "word": "her?",
+        "start_ms": 21260,
+        "end_ms": 21680
+      }
+    ]
+  },
+  {
+    "start_ms": 24760,
+    "end_ms": 27500,
+    "text": "So that we can learn to pick ourselves up.",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 24760,
+        "end_ms": 25360
+      },
+      {
+        "word": "that",
+        "start_ms": 25360,
+        "end_ms": 25480
+      },
+      {
+        "word": "we",
+        "start_ms": 25480,
+        "end_ms": 25660
+      },
+      {
+        "word": "can",
+        "start_ms": 25660,
+        "end_ms": 25800
+      },
+      {
+        "word": "learn",
+        "start_ms": 25800,
+        "end_ms": 26020
+      },
+      {
+        "word": "to",
+        "start_ms": 26020,
+        "end_ms": 26640
+      },
+      {
+        "word": "pick",
+        "start_ms": 26640,
+        "end_ms": 26800
+      },
+      {
+        "word": "ourselves",
+        "start_ms": 26800,
+        "end_ms": 27100
+      },
+      {
+        "word": "up.",
+        "start_ms": 27100,
+        "end_ms": 27500
+      }
+    ]
+  },
+  {
+    "start_ms": 30680,
+    "end_ms": 32280,
+    "text": "I'll just give it up on me.",
+    "words": [
+      {
+        "word": "I'll",
+        "start_ms": 30680,
+        "end_ms": 31100
+      },
+      {
+        "word": "just",
+        "start_ms": 31100,
+        "end_ms": 31240
+      },
+      {
+        "word": "give",
+        "start_ms": 31240,
+        "end_ms": 31700
+      },
+      {
+        "word": "it",
+        "start_ms": 31700,
+        "end_ms": 31840
+      },
+      {
+        "word": "up",
+        "start_ms": 31840,
+        "end_ms": 31980
+      },
+      {
+        "word": "on",
+        "start_ms": 31980,
+        "end_ms": 32120
+      },
+      {
+        "word": "me.",
+        "start_ms": 32120,
+        "end_ms": 32280
+      }
+    ]
+  },
+  {
+    "start_ms": 34960,
+    "end_ms": 35380,
+    "text": "Never.",
+    "words": [
+      {
+        "word": "Never.",
+        "start_ms": 34960,
+        "end_ms": 35380
+      }
+    ]
+  },
+  {
+    "start_ms": 37780,
+    "end_ms": 40880,
+    "text": "Harassment! I see harassment!",
+    "words": [
+      {
+        "word": "Harassment!",
+        "start_ms": 37780,
+        "end_ms": 38200
+      },
+      {
+        "word": "I",
+        "start_ms": 40120,
+        "end_ms": 40160
+      },
+      {
+        "word": "see",
+        "start_ms": 40160,
+        "end_ms": 40420
+      },
+      {
+        "word": "harassment!",
+        "start_ms": 40420,
+        "end_ms": 40880
+      }
+    ]
+  },
+  {
+    "start_ms": 42000,
+    "end_ms": 43280,
+    "text": "Maybe you'd like to see some-",
+    "words": [
+      {
+        "word": "Maybe",
+        "start_ms": 42000,
+        "end_ms": 42240
+      },
+      {
+        "word": "you'd",
+        "start_ms": 42240,
+        "end_ms": 42580
+      },
+      {
+        "word": "like",
+        "start_ms": 42580,
+        "end_ms": 42700
+      },
+      {
+        "word": "to",
+        "start_ms": 42700,
+        "end_ms": 42880
+      },
+      {
+        "word": "see",
+        "start_ms": 42880,
+        "end_ms": 43060
+      },
+      {
+        "word": "some",
+        "start_ms": 43060,
+        "end_ms": 43200
+      },
+      {
+        "word": "-",
+        "start_ms": 43200,
+        "end_ms": 43280
+      }
+    ]
+  }
+]

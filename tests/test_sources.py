@@ -4,7 +4,7 @@ import json
 from movie_editor.chapters import detect_chapters
 from movie_editor.sources.fetch import (FetchSettings, FolderStock, Found, archive_licence, assign_folders,
                                         collect_sources_for, commons_licence, film_location, people_in, search_film,
-                                        search_photos, take_stock)
+                                        search_photos, search_wiki_photos, take_stock)
 from movie_editor.sources.report import write_report
 from movie_editor.sources.research import FilmNeed, load_needs, research_chapters, save_needs
 from movie_editor.synthetic import text_to_cues
@@ -193,3 +193,75 @@ def test_unverified_items_need_permission(tmp_path):
     collect_sources_for(needs[:1], root, {}, FetchSettings(download=True, allow_unverified=True), http,
                         progress=lambda m: None)
     assert len(http.downloads) == 1
+
+
+def test_scene_photo_query_requires_meaningful_overlap_and_wiki_fallback():
+    pages = [
+        _page("Ukrainian Catholic Church.jpg", desc="1960s American church"),
+        _page("American family watching television 1965.jpg", desc="family in living room"),
+    ]
+    found = search_photos(StubHttp(commons_pages=pages), "1960s American family watching television archival photo", [])
+    assert [f.title for f in found] == ["American family watching television 1965.jpg"]
+
+    class WikiStub(StubHttp):
+        def json(self, url, params=None):
+            if "en.wikipedia.org" in url:
+                return {"query": {"pages": {
+                    "1": {"title": "Larry Hagman", "index": 0, "fullurl": "https://en.wikipedia.org/wiki/Larry_Hagman",
+                          "thumbnail": {"source": "https://upload/hagman.jpg", "width": 800, "height": 1000}},
+                    "2": {"title": "Dallas logo", "index": 1, "fullurl": "https://en.wikipedia.org/wiki/Dallas",
+                          "thumbnail": {"source": "https://upload/logo.svg", "width": 800, "height": 800}},
+                }}}
+            return super().json(url, params)
+
+    wiki_found = search_wiki_photos(WikiStub(), "Larry Hagman Dallas", ["Larry Hagman"])
+    assert len(wiki_found) == 1
+    assert wiki_found[0].persons == ["Larry Hagman"]
+    assert wiki_found[0].download_url == "https://upload/hagman.jpg"
+
+
+def test_wiki_and_youtube_reject_watermarks_and_wrong_people(monkeypatch):
+    from movie_editor.sources.fetch import Http, RateLimited, _BAD_YT_STOCK, _yt_entry_haystack
+    import urllib.error
+
+    # Wrong Wikipedia match ("Robert De Niro" returned for Michael J. Fox) must be filtered out
+    class WrongWiki(StubHttp):
+        def json(self, url, params=None):
+            return {"query": {"pages": {
+                "1": {"title": "Robert De Niro", "index": 0, "fullurl": "https://en.wikipedia.org/wiki/Robert_De_Niro",
+                      "extract": "American actor born in 1943.",
+                      "thumbnail": {"source": "https://upload/deniro.jpg", "width": 800, "height": 1000}},
+                "2": {"title": "Michael J. Fox", "index": 1, "fullurl": "https://en.wikipedia.org/wiki/Michael_J._Fox",
+                      "extract": "Canadian-American actor known for Family Ties.",
+                      "thumbnail": {"source": "https://upload/fox.jpg", "width": 800, "height": 1000}},
+            }}}
+
+    wiki = search_wiki_photos(WrongWiki(), "Michael J. Fox Family Ties", ["Michael J. Fox"])
+    assert [w.title for w in wiki] == ["Michael J. Fox (Wikipedia)"]
+
+    # Watermark/studio uploader in channel/description must fail _BAD_YT_STOCK even when title looks clean
+    watermarked = {"title": "Carroll O'Connor Archie Bunker interview 1978", "uploader": "Walter J. Brown Media Archives", "description": ""}
+    modern_talk = {"title": "Alan Alda MASH interview clip", "channel": "Studio 10", "description": "Morning show segment"}
+    clean_clip = {"title": "Carroll O'Connor Television Academy 1999", "channel": "Foundation Interviews", "description": "Full archive interview"}
+    assert _BAD_YT_STOCK.search(_yt_entry_haystack(watermarked))
+    assert _BAD_YT_STOCK.search(_yt_entry_haystack(modern_talk))
+    assert not _BAD_YT_STOCK.search(_yt_entry_haystack(clean_clip))
+
+    # Http per-host throttling waits only on repeated same-host requests and raises RateLimited if Retry-After > 120
+    slept = []
+    monkeypatch.setattr("time.sleep", lambda s: slept.append(s))
+    h = Http(pause_s=1.0, jitter_s=0.0)
+    h._wait("https://commons.wikimedia.org/w/api.php")
+    h._wait("https://archive.org/advancedsearch.php")  # different host: no pause needed
+    assert slept == []
+    h._wait("https://commons.wikimedia.org/w/api.php")  # same host immediately: sleeps ~1.0s
+    assert len(slept) == 1 and slept[0] > 0.5
+
+    class Blocking429:
+        def __call__(self, req, timeout=60):
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "300"}, None)
+
+    monkeypatch.setattr("urllib.request.urlopen", Blocking429())
+    import pytest
+    with pytest.raises(RateLimited):
+        h.json("https://commons.wikimedia.org/w/api.php")

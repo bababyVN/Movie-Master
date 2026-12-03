@@ -4,6 +4,7 @@ SRT narration + source movies -> numbered, frame-exact MP4 clips (plus `master_v
 Local AI (SigLIP 2 search, YuNet/SFace faces), multi-mode pacing (`top15`, `review`, `cinematic`, `classic`), AI Director contact-sheet reranking (`manual` / Antigravity / `gemini` / `ollama` / `cli`), and a LAN-ready Local Web UI.
 
 User guide (Vietnamese): [docs/HUONG_DAN.md](docs/HUONG_DAN.md). Plan and architecture: [docs/PLAN.md](docs/PLAN.md). Agent skill: [SKILL.md](SKILL.md).
+Cinema Tribute & Memorial Documentary Engine: [docs/CINEMA_TRIBUTE_ENGINE.md](docs/CINEMA_TRIBUTE_ENGINE.md) | Cross-Machine Handoff Blueprint: [projects/AME_caine_003_blueprint/HANDOFF_NEXT_MACHINE.md](projects/AME_caine_003_blueprint/HANDOFF_NEXT_MACHINE.md).
 
 ## Setup (Windows)
 Python 3.11+, FFmpeg on PATH, NVIDIA GPU recommended. Run `install.bat`.

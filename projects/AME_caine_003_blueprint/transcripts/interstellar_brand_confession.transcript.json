@@ -1,0 +1,1338 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 2040,
+    "text": "Came too. We were trying to reach you.",
+    "words": [
+      {
+        "word": "Came",
+        "start_ms": 0,
+        "end_ms": 200
+      },
+      {
+        "word": "too.",
+        "start_ms": 200,
+        "end_ms": 400
+      },
+      {
+        "word": "We",
+        "start_ms": 960,
+        "end_ms": 1300
+      },
+      {
+        "word": "were",
+        "start_ms": 1300,
+        "end_ms": 1340
+      },
+      {
+        "word": "trying",
+        "start_ms": 1340,
+        "end_ms": 1540
+      },
+      {
+        "word": "to",
+        "start_ms": 1540,
+        "end_ms": 1660
+      },
+      {
+        "word": "reach",
+        "start_ms": 1660,
+        "end_ms": 1840
+      },
+      {
+        "word": "you.",
+        "start_ms": 1840,
+        "end_ms": 2040
+      }
+    ]
+  },
+  {
+    "start_ms": 10140,
+    "end_ms": 11140,
+    "text": "I'm here, Professor.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 10140,
+        "end_ms": 10660
+      },
+      {
+        "word": "here,",
+        "start_ms": 10660,
+        "end_ms": 10760
+      },
+      {
+        "word": "Professor.",
+        "start_ms": 10880,
+        "end_ms": 11140
+      }
+    ]
+  },
+  {
+    "start_ms": 12340,
+    "end_ms": 14080,
+    "text": "What the... what the...",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 12340,
+        "end_ms": 12860
+      },
+      {
+        "word": "the...",
+        "start_ms": 12860,
+        "end_ms": 13380
+      },
+      {
+        "word": "what",
+        "start_ms": 13380,
+        "end_ms": 13380
+      },
+      {
+        "word": "the...",
+        "start_ms": 13380,
+        "end_ms": 14080
+      }
+    ]
+  },
+  {
+    "start_ms": 14080,
+    "end_ms": 15120,
+    "text": "What the...",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 14080,
+        "end_ms": 14080
+      },
+      {
+        "word": "the...",
+        "start_ms": 14080,
+        "end_ms": 15120
+      }
+    ]
+  },
+  {
+    "start_ms": 15120,
+    "end_ms": 16560,
+    "text": "No, you got us so far.",
+    "words": [
+      {
+        "word": "No,",
+        "start_ms": 15120,
+        "end_ms": 15440
+      },
+      {
+        "word": "you",
+        "start_ms": 15640,
+        "end_ms": 15740
+      },
+      {
+        "word": "got",
+        "start_ms": 15740,
+        "end_ms": 15940
+      },
+      {
+        "word": "us",
+        "start_ms": 15940,
+        "end_ms": 16120
+      },
+      {
+        "word": "so",
+        "start_ms": 16120,
+        "end_ms": 16240
+      },
+      {
+        "word": "far.",
+        "start_ms": 16240,
+        "end_ms": 16560
+      }
+    ]
+  },
+  {
+    "start_ms": 17220,
+    "end_ms": 17720,
+    "text": "Real close.",
+    "words": [
+      {
+        "word": "Real",
+        "start_ms": 17220,
+        "end_ms": 17520
+      },
+      {
+        "word": "close.",
+        "start_ms": 17520,
+        "end_ms": 17720
+      }
+    ]
+  },
+  {
+    "start_ms": 20140,
+    "end_ms": 21560,
+    "text": "I'll finish what you started.",
+    "words": [
+      {
+        "word": "I'll",
+        "start_ms": 20140,
+        "end_ms": 20660
+      },
+      {
+        "word": "finish",
+        "start_ms": 20660,
+        "end_ms": 20880
+      },
+      {
+        "word": "what",
+        "start_ms": 20880,
+        "end_ms": 21140
+      },
+      {
+        "word": "you",
+        "start_ms": 21140,
+        "end_ms": 21260
+      },
+      {
+        "word": "started.",
+        "start_ms": 21260,
+        "end_ms": 21560
+      }
+    ]
+  },
+  {
+    "start_ms": 22520,
+    "end_ms": 23200,
+    "text": "Good, good.",
+    "words": [
+      {
+        "word": "Good,",
+        "start_ms": 22520,
+        "end_ms": 22640
+      },
+      {
+        "word": "good.",
+        "start_ms": 23180,
+        "end_ms": 23200
+      }
+    ]
+  },
+  {
+    "start_ms": 26680,
+    "end_ms": 27700,
+    "text": "You had it.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 26680,
+        "end_ms": 27200
+      },
+      {
+        "word": "had",
+        "start_ms": 27200,
+        "end_ms": 27540
+      },
+      {
+        "word": "it.",
+        "start_ms": 27540,
+        "end_ms": 27700
+      }
+    ]
+  },
+  {
+    "start_ms": 27700,
+    "end_ms": 28440,
+    "text": "Please, please stay.",
+    "words": [
+      {
+        "word": "Please,",
+        "start_ms": 27700,
+        "end_ms": 27740
+      },
+      {
+        "word": "please",
+        "start_ms": 27960,
+        "end_ms": 28440
+      },
+      {
+        "word": "stay.",
+        "start_ms": 28440,
+        "end_ms": 28440
+      }
+    ]
+  },
+  {
+    "start_ms": 29980,
+    "end_ms": 31160,
+    "text": "What will I say?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 29980,
+        "end_ms": 30700
+      },
+      {
+        "word": "will",
+        "start_ms": 30700,
+        "end_ms": 30800
+      },
+      {
+        "word": "I",
+        "start_ms": 30800,
+        "end_ms": 30920
+      },
+      {
+        "word": "say?",
+        "start_ms": 30920,
+        "end_ms": 31160
+      }
+    ]
+  },
+  {
+    "start_ms": 32340,
+    "end_ms": 33520,
+    "text": "What will I say?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 32340,
+        "end_ms": 32980
+      },
+      {
+        "word": "will",
+        "start_ms": 32980,
+        "end_ms": 33140
+      },
+      {
+        "word": "I",
+        "start_ms": 33140,
+        "end_ms": 33240
+      },
+      {
+        "word": "say?",
+        "start_ms": 33240,
+        "end_ms": 33520
+      }
+    ]
+  },
+  {
+    "start_ms": 35960,
+    "end_ms": 36680,
+    "text": "I...",
+    "words": [
+      {
+        "word": "I...",
+        "start_ms": 35960,
+        "end_ms": 36680
+      }
+    ]
+  },
+  {
+    "start_ms": 37700,
+    "end_ms": 39820,
+    "text": "I don't see you, Dr. McLean.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 37500,
+        "end_ms": 37860
+      },
+      {
+        "word": "don't",
+        "start_ms": 37860,
+        "end_ms": 38120
+      },
+      {
+        "word": "see",
+        "start_ms": 38120,
+        "end_ms": 38380
+      },
+      {
+        "word": "you,",
+        "start_ms": 38380,
+        "end_ms": 38560
+      },
+      {
+        "word": "Dr.",
+        "start_ms": 38580,
+        "end_ms": 38680
+      },
+      {
+        "word": "McLean.",
+        "start_ms": 39460,
+        "end_ms": 39820
+      }
+    ]
+  },
+  {
+    "start_ms": 41320,
+    "end_ms": 43680,
+    "text": "I want you to be.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 41320,
+        "end_ms": 42040
+      },
+      {
+        "word": "want",
+        "start_ms": 42040,
+        "end_ms": 42600
+      },
+      {
+        "word": "you",
+        "start_ms": 42600,
+        "end_ms": 42880
+      },
+      {
+        "word": "to",
+        "start_ms": 42880,
+        "end_ms": 43300
+      },
+      {
+        "word": "be.",
+        "start_ms": 43300,
+        "end_ms": 43680
+      }
+    ]
+  },
+  {
+    "start_ms": 45700,
+    "end_ms": 47700,
+    "text": "Let your brother...",
+    "words": [
+      {
+        "word": "Let",
+        "start_ms": 45700,
+        "end_ms": 46420
+      },
+      {
+        "word": "your",
+        "start_ms": 46420,
+        "end_ms": 46680
+      },
+      {
+        "word": "brother...",
+        "start_ms": 46680,
+        "end_ms": 47700
+      }
+    ]
+  },
+  {
+    "start_ms": 50660,
+    "end_ms": 51840,
+    "text": "We'll come back.",
+    "words": [
+      {
+        "word": "We'll",
+        "start_ms": 50660,
+        "end_ms": 51380
+      },
+      {
+        "word": "come",
+        "start_ms": 51380,
+        "end_ms": 51540
+      },
+      {
+        "word": "back.",
+        "start_ms": 51540,
+        "end_ms": 51840
+      }
+    ]
+  },
+  {
+    "start_ms": 52660,
+    "end_ms": 53900,
+    "text": "I do, Professor.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 52660,
+        "end_ms": 53380
+      },
+      {
+        "word": "do,",
+        "start_ms": 53380,
+        "end_ms": 53600
+      },
+      {
+        "word": "Professor.",
+        "start_ms": 53820,
+        "end_ms": 53900
+      }
+    ]
+  },
+  {
+    "start_ms": 55380,
+    "end_ms": 57040,
+    "text": "If me, perc?",
+    "words": [
+      {
+        "word": "If",
+        "start_ms": 55380,
+        "end_ms": 56100
+      },
+      {
+        "word": "me,",
+        "start_ms": 56100,
+        "end_ms": 56600
+      },
+      {
+        "word": "perc?",
+        "start_ms": 56720,
+        "end_ms": 57040
+      }
+    ]
+  },
+  {
+    "start_ms": 57700,
+    "end_ms": 59520,
+    "text": "There's nothing to forgive.",
+    "words": [
+      {
+        "word": "There's",
+        "start_ms": 57700,
+        "end_ms": 58540
+      },
+      {
+        "word": "nothing",
+        "start_ms": 58540,
+        "end_ms": 58760
+      },
+      {
+        "word": "to",
+        "start_ms": 58760,
+        "end_ms": 59200
+      },
+      {
+        "word": "forgive.",
+        "start_ms": 59200,
+        "end_ms": 59520
+      }
+    ]
+  },
+  {
+    "start_ms": 62660,
+    "end_ms": 69480,
+    "text": "I don't like that. I don't like that.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 62660,
+        "end_ms": 63520
+      },
+      {
+        "word": "don't",
+        "start_ms": 63520,
+        "end_ms": 63580
+      },
+      {
+        "word": "like",
+        "start_ms": 63580,
+        "end_ms": 63920
+      },
+      {
+        "word": "that.",
+        "start_ms": 63920,
+        "end_ms": 63920
+      },
+      {
+        "word": "I",
+        "start_ms": 64360,
+        "end_ms": 64620
+      },
+      {
+        "word": "don't",
+        "start_ms": 64620,
+        "end_ms": 64780
+      },
+      {
+        "word": "like",
+        "start_ms": 64780,
+        "end_ms": 69480
+      },
+      {
+        "word": "that.",
+        "start_ms": 69480,
+        "end_ms": 69480
+      }
+    ]
+  },
+  {
+    "start_ms": 74740,
+    "end_ms": 76460,
+    "text": "I don't like that.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 74740,
+        "end_ms": 75600
+      },
+      {
+        "word": "don't",
+        "start_ms": 75600,
+        "end_ms": 76460
+      },
+      {
+        "word": "like",
+        "start_ms": 76460,
+        "end_ms": 76460
+      },
+      {
+        "word": "that.",
+        "start_ms": 76460,
+        "end_ms": 76460
+      }
+    ]
+  },
+  {
+    "start_ms": 76460,
+    "end_ms": 79300,
+    "text": "There was no need for you.",
+    "words": [
+      {
+        "word": "There",
+        "start_ms": 76460,
+        "end_ms": 76980
+      },
+      {
+        "word": "was",
+        "start_ms": 76980,
+        "end_ms": 77460
+      },
+      {
+        "word": "no",
+        "start_ms": 77460,
+        "end_ms": 78340
+      },
+      {
+        "word": "need",
+        "start_ms": 78340,
+        "end_ms": 78620
+      },
+      {
+        "word": "for",
+        "start_ms": 78620,
+        "end_ms": 79040
+      },
+      {
+        "word": "you.",
+        "start_ms": 79040,
+        "end_ms": 79300
+      }
+    ]
+  },
+  {
+    "start_ms": 80560,
+    "end_ms": 82080,
+    "text": "I don't like to come back.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 80560,
+        "end_ms": 80800
+      },
+      {
+        "word": "don't",
+        "start_ms": 80800,
+        "end_ms": 81300
+      },
+      {
+        "word": "like",
+        "start_ms": 81300,
+        "end_ms": 81400
+      },
+      {
+        "word": "to",
+        "start_ms": 81400,
+        "end_ms": 81500
+      },
+      {
+        "word": "come",
+        "start_ms": 81500,
+        "end_ms": 81760
+      },
+      {
+        "word": "back.",
+        "start_ms": 81760,
+        "end_ms": 82080
+      }
+    ]
+  },
+  {
+    "start_ms": 82080,
+    "end_ms": 82460,
+    "text": "I don't like to.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 82080,
+        "end_ms": 82080
+      },
+      {
+        "word": "don't",
+        "start_ms": 82080,
+        "end_ms": 82340
+      },
+      {
+        "word": "like",
+        "start_ms": 82340,
+        "end_ms": 82340
+      },
+      {
+        "word": "to.",
+        "start_ms": 82340,
+        "end_ms": 82460
+      }
+    ]
+  },
+  {
+    "start_ms": 85660,
+    "end_ms": 88640,
+    "text": "There's no way to help us.",
+    "words": [
+      {
+        "word": "There's",
+        "start_ms": 85660,
+        "end_ms": 86560
+      },
+      {
+        "word": "no",
+        "start_ms": 86560,
+        "end_ms": 87460
+      },
+      {
+        "word": "way",
+        "start_ms": 87460,
+        "end_ms": 87760
+      },
+      {
+        "word": "to",
+        "start_ms": 87760,
+        "end_ms": 88000
+      },
+      {
+        "word": "help",
+        "start_ms": 88000,
+        "end_ms": 88280
+      },
+      {
+        "word": "us.",
+        "start_ms": 88280,
+        "end_ms": 88640
+      }
+    ]
+  },
+  {
+    "start_ms": 89620,
+    "end_ms": 92360,
+    "text": "The money. All this.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 89620,
+        "end_ms": 90440
+      },
+      {
+        "word": "money.",
+        "start_ms": 90440,
+        "end_ms": 90800
+      },
+      {
+        "word": "All",
+        "start_ms": 91880,
+        "end_ms": 92120
+      },
+      {
+        "word": "this.",
+        "start_ms": 92120,
+        "end_ms": 92360
+      }
+    ]
+  },
+  {
+    "start_ms": 93640,
+    "end_ms": 94820,
+    "text": "All these people.",
+    "words": [
+      {
+        "word": "All",
+        "start_ms": 93640,
+        "end_ms": 94100
+      },
+      {
+        "word": "these",
+        "start_ms": 94100,
+        "end_ms": 94380
+      },
+      {
+        "word": "people.",
+        "start_ms": 94380,
+        "end_ms": 94820
+      }
+    ]
+  },
+  {
+    "start_ms": 96360,
+    "end_ms": 97460,
+    "text": "You equation.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 96360,
+        "end_ms": 96360
+      },
+      {
+        "word": "equation.",
+        "start_ms": 96360,
+        "end_ms": 97460
+      }
+    ]
+  },
+  {
+    "start_ms": 102080,
+    "end_ms": 103060,
+    "text": "Did my father know?",
+    "words": [
+      {
+        "word": "Did",
+        "start_ms": 101770,
+        "end_ms": 102220
+      },
+      {
+        "word": "my",
+        "start_ms": 102220,
+        "end_ms": 102400
+      },
+      {
+        "word": "father",
+        "start_ms": 102400,
+        "end_ms": 102740
+      },
+      {
+        "word": "know?",
+        "start_ms": 102740,
+        "end_ms": 103060
+      }
+    ]
+  },
+  {
+    "start_ms": 106120,
+    "end_ms": 108460,
+    "text": "Did he leave me?",
+    "words": [
+      {
+        "word": "Did",
+        "start_ms": 106120,
+        "end_ms": 107020
+      },
+      {
+        "word": "he",
+        "start_ms": 107020,
+        "end_ms": 107900
+      },
+      {
+        "word": "leave",
+        "start_ms": 107900,
+        "end_ms": 108180
+      },
+      {
+        "word": "me?",
+        "start_ms": 108180,
+        "end_ms": 108460
+      }
+    ]
+  },
+  {
+    "start_ms": 112980,
+    "end_ms": 113660,
+    "text": "True.",
+    "words": [
+      {
+        "word": "True.",
+        "start_ms": 112980,
+        "end_ms": 113660
+      }
+    ]
+  },
+  {
+    "start_ms": 116680,
+    "end_ms": 118040,
+    "text": "Not good.",
+    "words": [
+      {
+        "word": "Not",
+        "start_ms": 116680,
+        "end_ms": 117360
+      },
+      {
+        "word": "good.",
+        "start_ms": 117360,
+        "end_ms": 118040
+      }
+    ]
+  },
+  {
+    "start_ms": 120220,
+    "end_ms": 121160,
+    "text": "Not true.",
+    "words": [
+      {
+        "word": "Not",
+        "start_ms": 120220,
+        "end_ms": 120580
+      },
+      {
+        "word": "true.",
+        "start_ms": 120580,
+        "end_ms": 121160
+      }
+    ]
+  },
+  {
+    "start_ms": 126120,
+    "end_ms": 126800,
+    "text": "No.",
+    "words": [
+      {
+        "word": "No.",
+        "start_ms": 126120,
+        "end_ms": 126800
+      }
+    ]
+  },
+  {
+    "start_ms": 128120,
+    "end_ms": 129880,
+    "text": "You can't leave.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 128120,
+        "end_ms": 128800
+      },
+      {
+        "word": "can't",
+        "start_ms": 128800,
+        "end_ms": 129480
+      },
+      {
+        "word": "leave.",
+        "start_ms": 129480,
+        "end_ms": 129880
+      }
+    ]
+  },
+  {
+    "start_ms": 133700,
+    "end_ms": 135940,
+    "text": "Dr. Brand, I'm sorry to tell you that your father died today.",
+    "words": [
+      {
+        "word": "Dr.",
+        "start_ms": 133700,
+        "end_ms": 133700
+      },
+      {
+        "word": "Brand,",
+        "start_ms": 133840,
+        "end_ms": 133840
+      },
+      {
+        "word": "I'm",
+        "start_ms": 134060,
+        "end_ms": 134080
+      },
+      {
+        "word": "sorry",
+        "start_ms": 134080,
+        "end_ms": 134320
+      },
+      {
+        "word": "to",
+        "start_ms": 134320,
+        "end_ms": 134480
+      },
+      {
+        "word": "tell",
+        "start_ms": 134480,
+        "end_ms": 134700
+      },
+      {
+        "word": "you",
+        "start_ms": 134700,
+        "end_ms": 134880
+      },
+      {
+        "word": "that",
+        "start_ms": 134880,
+        "end_ms": 134940
+      },
+      {
+        "word": "your",
+        "start_ms": 134940,
+        "end_ms": 135020
+      },
+      {
+        "word": "father",
+        "start_ms": 135020,
+        "end_ms": 135340
+      },
+      {
+        "word": "died",
+        "start_ms": 135340,
+        "end_ms": 135600
+      },
+      {
+        "word": "today.",
+        "start_ms": 135600,
+        "end_ms": 135940
+      }
+    ]
+  },
+  {
+    "start_ms": 136820,
+    "end_ms": 137620,
+    "text": "He had no pain.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 136820,
+        "end_ms": 137020
+      },
+      {
+        "word": "had",
+        "start_ms": 137020,
+        "end_ms": 137160
+      },
+      {
+        "word": "no",
+        "start_ms": 137160,
+        "end_ms": 137340
+      },
+      {
+        "word": "pain.",
+        "start_ms": 137340,
+        "end_ms": 137620
+      }
+    ]
+  },
+  {
+    "start_ms": 138600,
+    "end_ms": 139220,
+    "text": "He wasn't peace.",
+    "words": [
+      {
+        "word": "He",
+        "start_ms": 138600,
+        "end_ms": 138680
+      },
+      {
+        "word": "wasn't",
+        "start_ms": 138680,
+        "end_ms": 139020
+      },
+      {
+        "word": "peace.",
+        "start_ms": 139020,
+        "end_ms": 139220
+      }
+    ]
+  },
+  {
+    "start_ms": 140460,
+    "end_ms": 142100,
+    "text": "I'm very sorry for your loss.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 140460,
+        "end_ms": 140980
+      },
+      {
+        "word": "very",
+        "start_ms": 140980,
+        "end_ms": 141180
+      },
+      {
+        "word": "sorry",
+        "start_ms": 141180,
+        "end_ms": 141500
+      },
+      {
+        "word": "for",
+        "start_ms": 141500,
+        "end_ms": 141740
+      },
+      {
+        "word": "your",
+        "start_ms": 141740,
+        "end_ms": 141840
+      },
+      {
+        "word": "loss.",
+        "start_ms": 141840,
+        "end_ms": 142100
+      }
+    ]
+  },
+  {
+    "start_ms": 149460,
+    "end_ms": 156600,
+    "text": "Brand, did you know?",
+    "words": [
+      {
+        "word": "Brand,",
+        "start_ms": 149460,
+        "end_ms": 149980
+      },
+      {
+        "word": "did",
+        "start_ms": 156160,
+        "end_ms": 156220
+      },
+      {
+        "word": "you",
+        "start_ms": 156220,
+        "end_ms": 156380
+      },
+      {
+        "word": "know?",
+        "start_ms": 156380,
+        "end_ms": 156600
+      }
+    ]
+  },
+  {
+    "start_ms": 159240,
+    "end_ms": 160420,
+    "text": "They told you, right?",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 159240,
+        "end_ms": 159760
+      },
+      {
+        "word": "told",
+        "start_ms": 159760,
+        "end_ms": 160020
+      },
+      {
+        "word": "you,",
+        "start_ms": 160020,
+        "end_ms": 160220
+      },
+      {
+        "word": "right?",
+        "start_ms": 160400,
+        "end_ms": 160420
+      }
+    ]
+  },
+  {
+    "start_ms": 163960,
+    "end_ms": 164720,
+    "text": "You knew.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 163960,
+        "end_ms": 164480
+      },
+      {
+        "word": "knew.",
+        "start_ms": 164480,
+        "end_ms": 164720
+      }
+    ]
+  },
+  {
+    "start_ms": 164720,
+    "end_ms": 164900,
+    "text": "You.",
+    "words": [
+      {
+        "word": "You.",
+        "start_ms": 164720,
+        "end_ms": 164900
+      }
+    ]
+  },
+  {
+    "start_ms": 167720,
+    "end_ms": 168380,
+    "text": "This was all a sham.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 167470,
+        "end_ms": 167780
+      },
+      {
+        "word": "was",
+        "start_ms": 167780,
+        "end_ms": 167940
+      },
+      {
+        "word": "all",
+        "start_ms": 167940,
+        "end_ms": 168040
+      },
+      {
+        "word": "a",
+        "start_ms": 168040,
+        "end_ms": 168160
+      },
+      {
+        "word": "sham.",
+        "start_ms": 168160,
+        "end_ms": 168380
+      }
+    ]
+  },
+  {
+    "start_ms": 173300,
+    "end_ms": 174660,
+    "text": "They left us here.",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 173300,
+        "end_ms": 173920
+      },
+      {
+        "word": "left",
+        "start_ms": 173920,
+        "end_ms": 174080
+      },
+      {
+        "word": "us",
+        "start_ms": 174080,
+        "end_ms": 174380
+      },
+      {
+        "word": "here.",
+        "start_ms": 174380,
+        "end_ms": 174660
+      }
+    ]
+  },
+  {
+    "start_ms": 177040,
+    "end_ms": 178080,
+    "text": "This half eight.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 177040,
+        "end_ms": 177660
+      },
+      {
+        "word": "half",
+        "start_ms": 177660,
+        "end_ms": 177800
+      },
+      {
+        "word": "eight.",
+        "start_ms": 177800,
+        "end_ms": 178080
+      }
+    ]
+  },
+  {
+    "start_ms": 180640,
+    "end_ms": 181580,
+    "text": "This star.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 180640,
+        "end_ms": 181260
+      },
+      {
+        "word": "star.",
+        "start_ms": 181260,
+        "end_ms": 181580
+      }
+    ]
+  },
+  {
+    "start_ms": 206040,
+    "end_ms": 207440,
+    "text": "This.",
+    "words": [
+      {
+        "word": "This.",
+        "start_ms": 206040,
+        "end_ms": 207440
+      }
+    ]
+  },
+  {
+    "start_ms": 209720,
+    "end_ms": 210580,
+    "text": "Frozen cloud.",
+    "words": [
+      {
+        "word": "Frozen",
+        "start_ms": 209640,
+        "end_ms": 210340
+      },
+      {
+        "word": "cloud.",
+        "start_ms": 210340,
+        "end_ms": 210580
+      }
+    ]
+  },
+  {
+    "start_ms": 253300,
+    "end_ms": 254700,
+    "text": "Frozen cloud.",
+    "words": [
+      {
+        "word": "Frozen",
+        "start_ms": 253300,
+        "end_ms": 254700
+      },
+      {
+        "word": "cloud.",
+        "start_ms": 254700,
+        "end_ms": 254700
+      }
+    ]
+  },
+  {
+    "start_ms": 283300,
+    "end_ms": 284700,
+    "text": "Frozen cloud.",
+    "words": [
+      {
+        "word": "Frozen",
+        "start_ms": 283300,
+        "end_ms": 284700
+      },
+      {
+        "word": "cloud.",
+        "start_ms": 284700,
+        "end_ms": 284700
+      }
+    ]
+  },
+  {
+    "start_ms": 292000,
+    "end_ms": 293400,
+    "text": "Frozen cloud.",
+    "words": [
+      {
+        "word": "Frozen",
+        "start_ms": 292000,
+        "end_ms": 293400
+      },
+      {
+        "word": "cloud.",
+        "start_ms": 293400,
+        "end_ms": 293400
+      }
+    ]
+  }
+]

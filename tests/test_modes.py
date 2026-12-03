@@ -27,7 +27,7 @@ FPS = Fraction(24)
 
 
 def test_all_modes_load_cleanly():
-    assert set(MODE_NAMES) == {"top15", "review", "cinematic", "classic"}
+    assert set(MODE_NAMES) == {"top15", "review", "cinematic", "classic", "doc_external", "memorial"}
     for name in MODE_NAMES:
         profile = get_mode(name)
         assert profile.name == name

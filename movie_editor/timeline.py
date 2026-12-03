@@ -42,6 +42,15 @@ class TimelineClip:
     micro_zoom: bool = False
     vlm_status: str = ""  # "" | kept | swapped | rejected
     vlm_reason: str = ""
+    overlay_path: str | None = None
+    overlay_start_ms: int = 0
+    overlay_end_ms: int | None = None
+    overlay_pos: str = "right"  # right | left | center
+    overlays: list[dict] = field(default_factory=list)
+    audio_mode: str = "narrator"  # narrator | source | pause_ambient
+    audio_gain_db: float = 0.0
+    audio_source_path: str | None = None  # optional override for L-cut / J-cut cross-scene audio
+    audio_source_start_ms: int | None = None
 
     @property
     def frames(self) -> int:
@@ -91,7 +100,7 @@ class Timeline:
     def save_csv(self, path: Path) -> None:
         columns = ["clip_id", "filename", "chapter", "timeline_start_ms", "timeline_end_ms", "start_frame",
                    "end_frame", "frames", "duration_s", "film", "source_path", "source_start_ms", "shot_id",
-                   "scene_group", "match_score", "confidence", "status", "render_status", "narration"]
+                   "scene_group", "match_score", "confidence", "audio_mode", "status", "render_status", "narration"]
         tmp = path.with_suffix(".tmp")
         with tmp.open("w", newline="", encoding="utf-8-sig") as fh:
             writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")

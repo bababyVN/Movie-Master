@@ -1,0 +1,614 @@
+[
+  {
+    "start_ms": 0,
+    "end_ms": 16080,
+    "text": "But this world is not real, to convince me to honor our arrangement, to take a leap of faith, yes?",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 0,
+        "end_ms": 1580
+      },
+      {
+        "word": "this",
+        "start_ms": 1580,
+        "end_ms": 1760
+      },
+      {
+        "word": "world",
+        "start_ms": 1760,
+        "end_ms": 2040
+      },
+      {
+        "word": "is",
+        "start_ms": 2040,
+        "end_ms": 2220
+      },
+      {
+        "word": "not",
+        "start_ms": 2220,
+        "end_ms": 2440
+      },
+      {
+        "word": "real,",
+        "start_ms": 2440,
+        "end_ms": 2800
+      },
+      {
+        "word": "to",
+        "start_ms": 2800,
+        "end_ms": 8740
+      },
+      {
+        "word": "convince",
+        "start_ms": 8740,
+        "end_ms": 9380
+      },
+      {
+        "word": "me",
+        "start_ms": 9380,
+        "end_ms": 9780
+      },
+      {
+        "word": "to",
+        "start_ms": 9780,
+        "end_ms": 10080
+      },
+      {
+        "word": "honor",
+        "start_ms": 10080,
+        "end_ms": 10540
+      },
+      {
+        "word": "our",
+        "start_ms": 10540,
+        "end_ms": 11200
+      },
+      {
+        "word": "arrangement,",
+        "start_ms": 11200,
+        "end_ms": 11860
+      },
+      {
+        "word": "to",
+        "start_ms": 13280,
+        "end_ms": 14200
+      },
+      {
+        "word": "take",
+        "start_ms": 14200,
+        "end_ms": 14520
+      },
+      {
+        "word": "a",
+        "start_ms": 14520,
+        "end_ms": 14700
+      },
+      {
+        "word": "leap",
+        "start_ms": 14700,
+        "end_ms": 14920
+      },
+      {
+        "word": "of",
+        "start_ms": 14920,
+        "end_ms": 15140
+      },
+      {
+        "word": "faith,",
+        "start_ms": 15140,
+        "end_ms": 15580
+      },
+      {
+        "word": "yes?",
+        "start_ms": 15600,
+        "end_ms": 16080
+      }
+    ]
+  },
+  {
+    "start_ms": 22100,
+    "end_ms": 28880,
+    "text": "Come back, so we can be young man together again.",
+    "words": [
+      {
+        "word": "Come",
+        "start_ms": 22100,
+        "end_ms": 23060
+      },
+      {
+        "word": "back,",
+        "start_ms": 23060,
+        "end_ms": 23280
+      },
+      {
+        "word": "so",
+        "start_ms": 23840,
+        "end_ms": 26780
+      },
+      {
+        "word": "we",
+        "start_ms": 26780,
+        "end_ms": 26980
+      },
+      {
+        "word": "can",
+        "start_ms": 26980,
+        "end_ms": 27180
+      },
+      {
+        "word": "be",
+        "start_ms": 27180,
+        "end_ms": 27400
+      },
+      {
+        "word": "young",
+        "start_ms": 27400,
+        "end_ms": 27600
+      },
+      {
+        "word": "man",
+        "start_ms": 27600,
+        "end_ms": 27920
+      },
+      {
+        "word": "together",
+        "start_ms": 27920,
+        "end_ms": 28380
+      },
+      {
+        "word": "again.",
+        "start_ms": 28380,
+        "end_ms": 28880
+      }
+    ]
+  },
+  {
+    "start_ms": 33080,
+    "end_ms": 34740,
+    "text": "Come back with me.",
+    "words": [
+      {
+        "word": "Come",
+        "start_ms": 32740,
+        "end_ms": 33220
+      },
+      {
+        "word": "back",
+        "start_ms": 33220,
+        "end_ms": 34180
+      },
+      {
+        "word": "with",
+        "start_ms": 34180,
+        "end_ms": 34420
+      },
+      {
+        "word": "me.",
+        "start_ms": 34420,
+        "end_ms": 34740
+      }
+    ]
+  },
+  {
+    "start_ms": 38060,
+    "end_ms": 39380,
+    "text": "Come back.",
+    "words": [
+      {
+        "word": "Come",
+        "start_ms": 38060,
+        "end_ms": 39020
+      },
+      {
+        "word": "back.",
+        "start_ms": 39020,
+        "end_ms": 39380
+      }
+    ]
+  },
+  {
+    "start_ms": 49780,
+    "end_ms": 56500,
+    "text": "What else, sir? We'll be landing in Los Angeles in about 20 minutes. Do you need immigration forms?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 49780,
+        "end_ms": 50260
+      },
+      {
+        "word": "else,",
+        "start_ms": 50260,
+        "end_ms": 50440
+      },
+      {
+        "word": "sir?",
+        "start_ms": 50680,
+        "end_ms": 50720
+      },
+      {
+        "word": "We'll",
+        "start_ms": 52160,
+        "end_ms": 52640
+      },
+      {
+        "word": "be",
+        "start_ms": 52640,
+        "end_ms": 52740
+      },
+      {
+        "word": "landing",
+        "start_ms": 52740,
+        "end_ms": 52980
+      },
+      {
+        "word": "in",
+        "start_ms": 52980,
+        "end_ms": 53180
+      },
+      {
+        "word": "Los",
+        "start_ms": 53180,
+        "end_ms": 53280
+      },
+      {
+        "word": "Angeles",
+        "start_ms": 53280,
+        "end_ms": 53480
+      },
+      {
+        "word": "in",
+        "start_ms": 53480,
+        "end_ms": 53920
+      },
+      {
+        "word": "about",
+        "start_ms": 53920,
+        "end_ms": 54100
+      },
+      {
+        "word": "20",
+        "start_ms": 54100,
+        "end_ms": 54480
+      },
+      {
+        "word": "minutes.",
+        "start_ms": 54480,
+        "end_ms": 54760
+      },
+      {
+        "word": "Do",
+        "start_ms": 55540,
+        "end_ms": 55640
+      },
+      {
+        "word": "you",
+        "start_ms": 55640,
+        "end_ms": 55680
+      },
+      {
+        "word": "need",
+        "start_ms": 55680,
+        "end_ms": 55780
+      },
+      {
+        "word": "immigration",
+        "start_ms": 55780,
+        "end_ms": 56000
+      },
+      {
+        "word": "forms?",
+        "start_ms": 56000,
+        "end_ms": 56500
+      }
+    ]
+  },
+  {
+    "start_ms": 59480,
+    "end_ms": 60160,
+    "text": "Thank you.",
+    "words": [
+      {
+        "word": "Thank",
+        "start_ms": 59480,
+        "end_ms": 59960
+      },
+      {
+        "word": "you.",
+        "start_ms": 59960,
+        "end_ms": 60160
+      }
+    ]
+  },
+  {
+    "start_ms": 61420,
+    "end_ms": 62240,
+    "text": "What else, sir?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 61420,
+        "end_ms": 61760
+      },
+      {
+        "word": "else,",
+        "start_ms": 61760,
+        "end_ms": 61980
+      },
+      {
+        "word": "sir?",
+        "start_ms": 62200,
+        "end_ms": 62240
+      }
+    ]
+  },
+  {
+    "start_ms": 63780,
+    "end_ms": 64480,
+    "text": "Oh, no.",
+    "words": [
+      {
+        "word": "Oh,",
+        "start_ms": 63780,
+        "end_ms": 64260
+      },
+      {
+        "word": "no.",
+        "start_ms": 64480,
+        "end_ms": 64480
+      }
+    ]
+  },
+  {
+    "start_ms": 64900,
+    "end_ms": 65940,
+    "text": "Do you need immigration forms?",
+    "words": [
+      {
+        "word": "Do",
+        "start_ms": 64900,
+        "end_ms": 65080
+      },
+      {
+        "word": "you",
+        "start_ms": 65080,
+        "end_ms": 65100
+      },
+      {
+        "word": "need",
+        "start_ms": 65100,
+        "end_ms": 65220
+      },
+      {
+        "word": "immigration",
+        "start_ms": 65220,
+        "end_ms": 65500
+      },
+      {
+        "word": "forms?",
+        "start_ms": 65500,
+        "end_ms": 65940
+      }
+    ]
+  },
+  {
+    "start_ms": 103260,
+    "end_ms": 106060,
+    "text": "What else, sir?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 103260,
+        "end_ms": 104660
+      },
+      {
+        "word": "else,",
+        "start_ms": 104660,
+        "end_ms": 106060
+      },
+      {
+        "word": "sir?",
+        "start_ms": 106060,
+        "end_ms": 106060
+      }
+    ]
+  },
+  {
+    "start_ms": 133260,
+    "end_ms": 136060,
+    "text": "What else, sir?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 133260,
+        "end_ms": 134660
+      },
+      {
+        "word": "else,",
+        "start_ms": 134660,
+        "end_ms": 136060
+      },
+      {
+        "word": "sir?",
+        "start_ms": 136060,
+        "end_ms": 136060
+      }
+    ]
+  },
+  {
+    "start_ms": 138760,
+    "end_ms": 139580,
+    "text": "Welcome home, Mr. Cub.",
+    "words": [
+      {
+        "word": "Welcome",
+        "start_ms": 138760,
+        "end_ms": 139020
+      },
+      {
+        "word": "home,",
+        "start_ms": 139020,
+        "end_ms": 139160
+      },
+      {
+        "word": "Mr.",
+        "start_ms": 139280,
+        "end_ms": 139380
+      },
+      {
+        "word": "Cub.",
+        "start_ms": 139480,
+        "end_ms": 139580
+      }
+    ]
+  },
+  {
+    "start_ms": 140920,
+    "end_ms": 141460,
+    "text": "Thank you, sir.",
+    "words": [
+      {
+        "word": "Thank",
+        "start_ms": 140920,
+        "end_ms": 141180
+      },
+      {
+        "word": "you,",
+        "start_ms": 141180,
+        "end_ms": 141320
+      },
+      {
+        "word": "sir.",
+        "start_ms": 141400,
+        "end_ms": 141460
+      }
+    ]
+  },
+  {
+    "start_ms": 185460,
+    "end_ms": 188960,
+    "text": "Welcome home, Mr. Cub.",
+    "words": [
+      {
+        "word": "Welcome",
+        "start_ms": 185460,
+        "end_ms": 186860
+      },
+      {
+        "word": "home,",
+        "start_ms": 186860,
+        "end_ms": 187660
+      },
+      {
+        "word": "Mr.",
+        "start_ms": 188360,
+        "end_ms": 188580
+      },
+      {
+        "word": "Cub.",
+        "start_ms": 188960,
+        "end_ms": 188960
+      }
+    ]
+  },
+  {
+    "start_ms": 209860,
+    "end_ms": 211260,
+    "text": "Okay.",
+    "words": [
+      {
+        "word": "Okay.",
+        "start_ms": 209860,
+        "end_ms": 211260
+      }
+    ]
+  },
+  {
+    "start_ms": 212020,
+    "end_ms": 218740,
+    "text": "Look who's here.",
+    "words": [
+      {
+        "word": "Look",
+        "start_ms": 212020,
+        "end_ms": 213020
+      },
+      {
+        "word": "who's",
+        "start_ms": 213020,
+        "end_ms": 218560
+      },
+      {
+        "word": "here.",
+        "start_ms": 218560,
+        "end_ms": 218740
+      }
+    ]
+  },
+  {
+    "start_ms": 227080,
+    "end_ms": 227760,
+    "text": "And us.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 226920,
+        "end_ms": 227520
+      },
+      {
+        "word": "us.",
+        "start_ms": 227520,
+        "end_ms": 227760
+      }
+    ]
+  },
+  {
+    "start_ms": 228360,
+    "end_ms": 228740,
+    "text": "No!",
+    "words": [
+      {
+        "word": "No!",
+        "start_ms": 228360,
+        "end_ms": 228740
+      }
+    ]
+  },
+  {
+    "start_ms": 231800,
+    "end_ms": 232140,
+    "text": "No!",
+    "words": [
+      {
+        "word": "No!",
+        "start_ms": 231800,
+        "end_ms": 232140
+      }
+    ]
+  },
+  {
+    "start_ms": 233220,
+    "end_ms": 233580,
+    "text": "No!",
+    "words": [
+      {
+        "word": "No!",
+        "start_ms": 233220,
+        "end_ms": 233580
+      }
+    ]
+  },
+  {
+    "start_ms": 258480,
+    "end_ms": 259080,
+    "text": "No!",
+    "words": [
+      {
+        "word": "No!",
+        "start_ms": 258480,
+        "end_ms": 259180
+      }
+    ]
+  }
+]

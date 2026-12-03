@@ -101,3 +101,65 @@ def test_no_source_overlap(sources):
         for s, e in used.get(c.source_path, []):
             assert end <= s or c.source_start_ms >= e
         used.setdefault(c.source_path, []).append((c.source_start_ms, end))
+
+
+def test_render_video_with_image_overlay_and_vietnamese_subtitles(tmp_path, sources):
+    from PIL import Image
+    from movie_editor.render import burn_subtitles
+
+    ov_path = tmp_path / "portrait.png"
+    Image.new("RGB", (240, 320), (210, 170, 90)).save(ov_path)
+
+    tl = _timeline(0.6, seed=12)
+    spread_allocate(tl, [probe_source(sources[0])])
+    assigned = next(c for c in tl.clips if c.status == "assigned")
+    assigned.overlay_path = str(ov_path)
+    assigned.overlay_start_ms = 200
+    assigned.overlay_end_ms = 2200
+    assigned.overlay_pos = "right"
+    assigned2 = [c for c in tl.clips if c.status == "assigned"][1]
+    assigned2.overlays = [
+        {"path": str(ov_path), "start_ms": 100, "end_ms": 900, "pos": "left", "scale": 0.28},
+        {"path": str(ov_path), "start_ms": 900, "end_ms": 1800, "pos": "center", "scale": 0.28},
+    ]
+
+    settings = RenderSettings(FPS, 320, 180, crf=30, preset="ultrafast", threads_per_job=2)
+    rep = render_timeline(tl, tmp_path, settings, workers=2, progress=lambda _: None)
+    assert rep["failed"] == 0
+    master = concat_master(tl, tmp_path, settings)
+    assert master["ok"]
+
+    vi_srt = tmp_path / "vi.srt"
+    vi_srt.write_text("1\n00:00:00,000 --> 00:00:02,000\nThử nghiệm phụ đề tiếng Việt.\n", encoding="utf-8")
+    out_subs = tmp_path / "master_subtitled.mp4"
+    burn_subtitles(tmp_path / "master_video.mp4", vi_srt, out_subs, width=320, height=180, crf=30, preset="ultrafast")
+    assert out_subs.is_file() and verify_clip(out_subs, tl.total_frames, settings, decode=False).ok
+
+    out_master_ov = tmp_path / "master_ov_subtitled.mp4"
+    burn_subtitles(
+        tmp_path / "master_video.mp4", vi_srt, out_master_ov,
+        width=320, height=180, crf=30, preset="ultrafast",
+        master_overlays=[{"path": str(ov_path), "start_ms": 150, "end_ms": 2800, "pos": "left", "scale": 0.25}],
+        fps=FPS,
+    )
+    assert out_master_ov.is_file() and verify_clip(out_master_ov, tl.total_frames, settings, decode=False).ok
+
+    from movie_editor.render import attach_master_overlays
+    tl_split = _timeline(0.6, seed=13)
+    boundary_ms = int(round(tl_split.clips[0].end_frame * 1000 / float(FPS)))
+    attached = attach_master_overlays(tl_split, [{"path": str(ov_path), "start_ms": boundary_ms - 500, "end_ms": boundary_ms + 700, "pos": "right", "scale": 0.25}])
+    assert attached == 2
+    assert tl_split.clips[0].overlays[0]["fade_in"] is True and tl_split.clips[0].overlays[0]["fade_out"] is False
+    assert tl_split.clips[1].overlays[0]["fade_in"] is False and tl_split.clips[1].overlays[0]["fade_out"] is True
+
+    # Photo clip with overlays renders exact frames and applies filter_complex overlay
+    photo_tl = _timeline(0.2, seed=19)
+    photo_tl.clips = [photo_tl.clips[0]]
+    photo_tl.total_frames = photo_tl.clips[0].frames
+    photo_tl.clips[0].end_frame = photo_tl.total_frames
+    photo_tl.clips[0].status = "assigned"
+    photo_tl.clips[0].source_path = str(ov_path)
+    photo_tl.clips[0].overlays = [{"path": str(ov_path), "start_ms": 100, "end_ms": 900, "pos": "left", "scale": 0.25}]
+    pdir = tmp_path / "photo_ov"
+    prep = render_timeline(photo_tl, pdir, settings, workers=1, progress=lambda _: None)
+    assert prep["failed"] == 0 and verify_clip(pdir / "clips" / photo_tl.clips[0].filename, photo_tl.total_frames, settings).ok

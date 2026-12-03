@@ -1,0 +1,3592 @@
+[
+  {
+    "start_ms": 1680,
+    "end_ms": 2200,
+    "text": "Jack!",
+    "words": [
+      {
+        "word": "Jack!",
+        "start_ms": 1680,
+        "end_ms": 2200
+      }
+    ]
+  },
+  {
+    "start_ms": 5580,
+    "end_ms": 6400,
+    "text": "Hello, Cooper.",
+    "words": [
+      {
+        "word": "Hello,",
+        "start_ms": 5580,
+        "end_ms": 6100
+      },
+      {
+        "word": "Cooper.",
+        "start_ms": 6180,
+        "end_ms": 6400
+      }
+    ]
+  },
+  {
+    "start_ms": 8120,
+    "end_ms": 8920,
+    "text": "Professor Brian.",
+    "words": [
+      {
+        "word": "Professor",
+        "start_ms": 8120,
+        "end_ms": 8640
+      },
+      {
+        "word": "Brian.",
+        "start_ms": 8640,
+        "end_ms": 8920
+      }
+    ]
+  },
+  {
+    "start_ms": 10500,
+    "end_ms": 12760,
+    "text": "Explain to me how you found this facility.",
+    "words": [
+      {
+        "word": "Explain",
+        "start_ms": 10500,
+        "end_ms": 11020
+      },
+      {
+        "word": "to",
+        "start_ms": 11020,
+        "end_ms": 11340
+      },
+      {
+        "word": "me",
+        "start_ms": 11340,
+        "end_ms": 11440
+      },
+      {
+        "word": "how",
+        "start_ms": 11440,
+        "end_ms": 11600
+      },
+      {
+        "word": "you",
+        "start_ms": 11600,
+        "end_ms": 11720
+      },
+      {
+        "word": "found",
+        "start_ms": 11720,
+        "end_ms": 11940
+      },
+      {
+        "word": "this",
+        "start_ms": 11940,
+        "end_ms": 12220
+      },
+      {
+        "word": "facility.",
+        "start_ms": 12220,
+        "end_ms": 12760
+      }
+    ]
+  },
+  {
+    "start_ms": 13740,
+    "end_ms": 14180,
+    "text": "I'm an accident.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 13740,
+        "end_ms": 13900
+      },
+      {
+        "word": "an",
+        "start_ms": 13900,
+        "end_ms": 13900
+      },
+      {
+        "word": "accident.",
+        "start_ms": 13900,
+        "end_ms": 14180
+      }
+    ]
+  },
+  {
+    "start_ms": 14540,
+    "end_ms": 15500,
+    "text": "We sort of stumbled upon it.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 14540,
+        "end_ms": 14660
+      },
+      {
+        "word": "sort",
+        "start_ms": 14660,
+        "end_ms": 14700
+      },
+      {
+        "word": "of",
+        "start_ms": 14700,
+        "end_ms": 14800
+      },
+      {
+        "word": "stumbled",
+        "start_ms": 14800,
+        "end_ms": 14960
+      },
+      {
+        "word": "upon",
+        "start_ms": 14960,
+        "end_ms": 15320
+      },
+      {
+        "word": "it.",
+        "start_ms": 15320,
+        "end_ms": 15500
+      }
+    ]
+  },
+  {
+    "start_ms": 15720,
+    "end_ms": 16280,
+    "text": "We were on the salad.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 15720,
+        "end_ms": 15760
+      },
+      {
+        "word": "were",
+        "start_ms": 15760,
+        "end_ms": 15820
+      },
+      {
+        "word": "on",
+        "start_ms": 15820,
+        "end_ms": 15920
+      },
+      {
+        "word": "the",
+        "start_ms": 15920,
+        "end_ms": 16020
+      },
+      {
+        "word": "salad.",
+        "start_ms": 16020,
+        "end_ms": 16280
+      }
+    ]
+  },
+  {
+    "start_ms": 16460,
+    "end_ms": 17040,
+    "text": "We came about this.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 16460,
+        "end_ms": 16480
+      },
+      {
+        "word": "came",
+        "start_ms": 16480,
+        "end_ms": 16940
+      },
+      {
+        "word": "about",
+        "start_ms": 16940,
+        "end_ms": 17040
+      },
+      {
+        "word": "this.",
+        "start_ms": 17040,
+        "end_ms": 17040
+      }
+    ]
+  },
+  {
+    "start_ms": 17040,
+    "end_ms": 19140,
+    "text": "You're sitting in the best-kept secret in the world.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 17040,
+        "end_ms": 17160
+      },
+      {
+        "word": "sitting",
+        "start_ms": 17160,
+        "end_ms": 17400
+      },
+      {
+        "word": "in",
+        "start_ms": 17400,
+        "end_ms": 17640
+      },
+      {
+        "word": "the",
+        "start_ms": 17640,
+        "end_ms": 17760
+      },
+      {
+        "word": "best",
+        "start_ms": 17760,
+        "end_ms": 17960
+      },
+      {
+        "word": "-kept",
+        "start_ms": 17960,
+        "end_ms": 18180
+      },
+      {
+        "word": "secret",
+        "start_ms": 18180,
+        "end_ms": 18600
+      },
+      {
+        "word": "in",
+        "start_ms": 18600,
+        "end_ms": 18780
+      },
+      {
+        "word": "the",
+        "start_ms": 18780,
+        "end_ms": 18880
+      },
+      {
+        "word": "world.",
+        "start_ms": 18880,
+        "end_ms": 19140
+      }
+    ]
+  },
+  {
+    "start_ms": 19900,
+    "end_ms": 21140,
+    "text": "Nobody stumbles in here.",
+    "words": [
+      {
+        "word": "Nobody",
+        "start_ms": 19900,
+        "end_ms": 20160
+      },
+      {
+        "word": "stumbles",
+        "start_ms": 20160,
+        "end_ms": 20640
+      },
+      {
+        "word": "in",
+        "start_ms": 20640,
+        "end_ms": 20960
+      },
+      {
+        "word": "here.",
+        "start_ms": 20960,
+        "end_ms": 21140
+      }
+    ]
+  },
+  {
+    "start_ms": 21460,
+    "end_ms": 22660,
+    "text": "Nobody stumbles out.",
+    "words": [
+      {
+        "word": "Nobody",
+        "start_ms": 21460,
+        "end_ms": 21660
+      },
+      {
+        "word": "stumbles",
+        "start_ms": 21660,
+        "end_ms": 22300
+      },
+      {
+        "word": "out.",
+        "start_ms": 22300,
+        "end_ms": 22660
+      }
+    ]
+  },
+  {
+    "start_ms": 24060,
+    "end_ms": 27080,
+    "text": "Cooper, please cooperate with these people.",
+    "words": [
+      {
+        "word": "Cooper,",
+        "start_ms": 24060,
+        "end_ms": 24580
+      },
+      {
+        "word": "please",
+        "start_ms": 24580,
+        "end_ms": 25100
+      },
+      {
+        "word": "cooperate",
+        "start_ms": 25100,
+        "end_ms": 26060
+      },
+      {
+        "word": "with",
+        "start_ms": 26060,
+        "end_ms": 26580
+      },
+      {
+        "word": "these",
+        "start_ms": 26580,
+        "end_ms": 26780
+      },
+      {
+        "word": "people.",
+        "start_ms": 26780,
+        "end_ms": 27080
+      }
+    ]
+  },
+  {
+    "start_ms": 28020,
+    "end_ms": 28140,
+    "text": "Love.",
+    "words": [
+      {
+        "word": "Love.",
+        "start_ms": 28020,
+        "end_ms": 28140
+      }
+    ]
+  },
+  {
+    "start_ms": 29940,
+    "end_ms": 31320,
+    "text": "It's kind of hard to explain.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 29940,
+        "end_ms": 30420
+      },
+      {
+        "word": "kind",
+        "start_ms": 30420,
+        "end_ms": 30560
+      },
+      {
+        "word": "of",
+        "start_ms": 30560,
+        "end_ms": 30700
+      },
+      {
+        "word": "hard",
+        "start_ms": 30700,
+        "end_ms": 30820
+      },
+      {
+        "word": "to",
+        "start_ms": 30820,
+        "end_ms": 30900
+      },
+      {
+        "word": "explain.",
+        "start_ms": 30900,
+        "end_ms": 31320
+      }
+    ]
+  },
+  {
+    "start_ms": 32100,
+    "end_ms": 36440,
+    "text": "You know, we learned these coordinates from an anomaly.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 32100,
+        "end_ms": 32340
+      },
+      {
+        "word": "know,",
+        "start_ms": 32340,
+        "end_ms": 32360
+      },
+      {
+        "word": "we",
+        "start_ms": 32520,
+        "end_ms": 32600
+      },
+      {
+        "word": "learned",
+        "start_ms": 32600,
+        "end_ms": 33580
+      },
+      {
+        "word": "these",
+        "start_ms": 33580,
+        "end_ms": 33960
+      },
+      {
+        "word": "coordinates",
+        "start_ms": 33960,
+        "end_ms": 35000
+      },
+      {
+        "word": "from",
+        "start_ms": 35000,
+        "end_ms": 35960
+      },
+      {
+        "word": "an",
+        "start_ms": 35960,
+        "end_ms": 36100
+      },
+      {
+        "word": "anomaly.",
+        "start_ms": 36100,
+        "end_ms": 36440
+      }
+    ]
+  },
+  {
+    "start_ms": 37180,
+    "end_ms": 37940,
+    "text": "What sort of anomaly?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 37180,
+        "end_ms": 37400
+      },
+      {
+        "word": "sort",
+        "start_ms": 37400,
+        "end_ms": 37560
+      },
+      {
+        "word": "of",
+        "start_ms": 37560,
+        "end_ms": 37720
+      },
+      {
+        "word": "anomaly?",
+        "start_ms": 37720,
+        "end_ms": 37940
+      }
+    ]
+  },
+  {
+    "start_ms": 38480,
+    "end_ms": 41640,
+    "text": "I hesitate to determine supernatural, but it definitely wasn't scientific.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 38480,
+        "end_ms": 38680
+      },
+      {
+        "word": "hesitate",
+        "start_ms": 38680,
+        "end_ms": 39080
+      },
+      {
+        "word": "to",
+        "start_ms": 39080,
+        "end_ms": 39440
+      },
+      {
+        "word": "determine",
+        "start_ms": 39440,
+        "end_ms": 39680
+      },
+      {
+        "word": "supernatural,",
+        "start_ms": 39680,
+        "end_ms": 40200
+      },
+      {
+        "word": "but",
+        "start_ms": 40600,
+        "end_ms": 40640
+      },
+      {
+        "word": "it",
+        "start_ms": 40640,
+        "end_ms": 40740
+      },
+      {
+        "word": "definitely",
+        "start_ms": 40740,
+        "end_ms": 40940
+      },
+      {
+        "word": "wasn't",
+        "start_ms": 40940,
+        "end_ms": 41320
+      },
+      {
+        "word": "scientific.",
+        "start_ms": 41320,
+        "end_ms": 41640
+      }
+    ]
+  },
+  {
+    "start_ms": 42000,
+    "end_ms": 45820,
+    "text": "You're gonna have to be specific, Mr. Cooper, right now.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 42000,
+        "end_ms": 42140
+      },
+      {
+        "word": "gonna",
+        "start_ms": 42140,
+        "end_ms": 42340
+      },
+      {
+        "word": "have",
+        "start_ms": 42340,
+        "end_ms": 42680
+      },
+      {
+        "word": "to",
+        "start_ms": 42680,
+        "end_ms": 42860
+      },
+      {
+        "word": "be",
+        "start_ms": 42860,
+        "end_ms": 43060
+      },
+      {
+        "word": "specific,",
+        "start_ms": 43060,
+        "end_ms": 43580
+      },
+      {
+        "word": "Mr.",
+        "start_ms": 43640,
+        "end_ms": 44200
+      },
+      {
+        "word": "Cooper,",
+        "start_ms": 44400,
+        "end_ms": 44460
+      },
+      {
+        "word": "right",
+        "start_ms": 45000,
+        "end_ms": 45300
+      },
+      {
+        "word": "now.",
+        "start_ms": 45300,
+        "end_ms": 45820
+      }
+    ]
+  },
+  {
+    "start_ms": 46200,
+    "end_ms": 46620,
+    "text": "It was gravity.",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 46200,
+        "end_ms": 46300
+      },
+      {
+        "word": "was",
+        "start_ms": 46300,
+        "end_ms": 46440
+      },
+      {
+        "word": "gravity.",
+        "start_ms": 46440,
+        "end_ms": 46620
+      }
+    ]
+  },
+  {
+    "start_ms": 51980,
+    "end_ms": 52460,
+    "text": "Um...",
+    "words": [
+      {
+        "word": "Um...",
+        "start_ms": 51980,
+        "end_ms": 52460
+      }
+    ]
+  },
+  {
+    "start_ms": 52460,
+    "end_ms": 54200,
+    "text": "What sort of gravitational...",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 52460,
+        "end_ms": 52640
+      },
+      {
+        "word": "sort",
+        "start_ms": 52640,
+        "end_ms": 53100
+      },
+      {
+        "word": "of",
+        "start_ms": 53100,
+        "end_ms": 53320
+      },
+      {
+        "word": "gravitational...",
+        "start_ms": 53320,
+        "end_ms": 54200
+      }
+    ]
+  },
+  {
+    "start_ms": 54200,
+    "end_ms": 55100,
+    "text": "What was this thing?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 54200,
+        "end_ms": 54520
+      },
+      {
+        "word": "was",
+        "start_ms": 54520,
+        "end_ms": 54740
+      },
+      {
+        "word": "this",
+        "start_ms": 54740,
+        "end_ms": 54920
+      },
+      {
+        "word": "thing?",
+        "start_ms": 54920,
+        "end_ms": 55100
+      }
+    ]
+  },
+  {
+    "start_ms": 55100,
+    "end_ms": 58140,
+    "text": "Okay, and I'm real happy you're excited about gravity, bud,",
+    "words": [
+      {
+        "word": "Okay,",
+        "start_ms": 55100,
+        "end_ms": 55160
+      },
+      {
+        "word": "and",
+        "start_ms": 55520,
+        "end_ms": 55660
+      },
+      {
+        "word": "I'm",
+        "start_ms": 55660,
+        "end_ms": 55820
+      },
+      {
+        "word": "real",
+        "start_ms": 55820,
+        "end_ms": 55940
+      },
+      {
+        "word": "happy",
+        "start_ms": 55940,
+        "end_ms": 56180
+      },
+      {
+        "word": "you're",
+        "start_ms": 56180,
+        "end_ms": 56560
+      },
+      {
+        "word": "excited",
+        "start_ms": 56560,
+        "end_ms": 56900
+      },
+      {
+        "word": "about",
+        "start_ms": 56900,
+        "end_ms": 57900
+      },
+      {
+        "word": "gravity,",
+        "start_ms": 57900,
+        "end_ms": 57900
+      },
+      {
+        "word": "bud,",
+        "start_ms": 58060,
+        "end_ms": 58140
+      }
+    ]
+  },
+  {
+    "start_ms": 58320,
+    "end_ms": 61360,
+    "text": "but you're not getting the answers from us until I get assurances.",
+    "words": [
+      {
+        "word": "but",
+        "start_ms": 58320,
+        "end_ms": 58460
+      },
+      {
+        "word": "you're",
+        "start_ms": 58460,
+        "end_ms": 59360
+      },
+      {
+        "word": "not",
+        "start_ms": 59360,
+        "end_ms": 59520
+      },
+      {
+        "word": "getting",
+        "start_ms": 59520,
+        "end_ms": 59640
+      },
+      {
+        "word": "the",
+        "start_ms": 59640,
+        "end_ms": 59800
+      },
+      {
+        "word": "answers",
+        "start_ms": 59800,
+        "end_ms": 60100
+      },
+      {
+        "word": "from",
+        "start_ms": 60100,
+        "end_ms": 60380
+      },
+      {
+        "word": "us",
+        "start_ms": 60380,
+        "end_ms": 60480
+      },
+      {
+        "word": "until",
+        "start_ms": 60480,
+        "end_ms": 60760
+      },
+      {
+        "word": "I",
+        "start_ms": 60760,
+        "end_ms": 60840
+      },
+      {
+        "word": "get",
+        "start_ms": 60840,
+        "end_ms": 60940
+      },
+      {
+        "word": "assurances.",
+        "start_ms": 60940,
+        "end_ms": 61360
+      }
+    ]
+  },
+  {
+    "start_ms": 61840,
+    "end_ms": 62240,
+    "text": "Assurances?",
+    "words": [
+      {
+        "word": "Assurances?",
+        "start_ms": 61840,
+        "end_ms": 62240
+      }
+    ]
+  },
+  {
+    "start_ms": 62900,
+    "end_ms": 63040,
+    "text": "Yeah.",
+    "words": [
+      {
+        "word": "Yeah.",
+        "start_ms": 62900,
+        "end_ms": 63040
+      }
+    ]
+  },
+  {
+    "start_ms": 64360,
+    "end_ms": 65600,
+    "text": "Like that we're getting out of here,",
+    "words": [
+      {
+        "word": "Like",
+        "start_ms": 64360,
+        "end_ms": 64760
+      },
+      {
+        "word": "that",
+        "start_ms": 64760,
+        "end_ms": 64880
+      },
+      {
+        "word": "we're",
+        "start_ms": 64880,
+        "end_ms": 65000
+      },
+      {
+        "word": "getting",
+        "start_ms": 65000,
+        "end_ms": 65140
+      },
+      {
+        "word": "out",
+        "start_ms": 65140,
+        "end_ms": 65340
+      },
+      {
+        "word": "of",
+        "start_ms": 65340,
+        "end_ms": 65480
+      },
+      {
+        "word": "here,",
+        "start_ms": 65480,
+        "end_ms": 65600
+      }
+    ]
+  },
+  {
+    "start_ms": 66300,
+    "end_ms": 67720,
+    "text": "and I don't mean in the trunk of some car.",
+    "words": [
+      {
+        "word": "and",
+        "start_ms": 66300,
+        "end_ms": 66540
+      },
+      {
+        "word": "I",
+        "start_ms": 66540,
+        "end_ms": 66640
+      },
+      {
+        "word": "don't",
+        "start_ms": 66640,
+        "end_ms": 66720
+      },
+      {
+        "word": "mean",
+        "start_ms": 66720,
+        "end_ms": 66860
+      },
+      {
+        "word": "in",
+        "start_ms": 66860,
+        "end_ms": 66960
+      },
+      {
+        "word": "the",
+        "start_ms": 66960,
+        "end_ms": 67040
+      },
+      {
+        "word": "trunk",
+        "start_ms": 67040,
+        "end_ms": 67140
+      },
+      {
+        "word": "of",
+        "start_ms": 67140,
+        "end_ms": 67340
+      },
+      {
+        "word": "some",
+        "start_ms": 67340,
+        "end_ms": 67460
+      },
+      {
+        "word": "car.",
+        "start_ms": 67460,
+        "end_ms": 67720
+      }
+    ]
+  },
+  {
+    "start_ms": 70340,
+    "end_ms": 71960,
+    "text": "Don't you know who we are, Cooper?",
+    "words": [
+      {
+        "word": "Don't",
+        "start_ms": 70340,
+        "end_ms": 70740
+      },
+      {
+        "word": "you",
+        "start_ms": 70740,
+        "end_ms": 70880
+      },
+      {
+        "word": "know",
+        "start_ms": 70880,
+        "end_ms": 71100
+      },
+      {
+        "word": "who",
+        "start_ms": 71100,
+        "end_ms": 71340
+      },
+      {
+        "word": "we",
+        "start_ms": 71340,
+        "end_ms": 71540
+      },
+      {
+        "word": "are,",
+        "start_ms": 71540,
+        "end_ms": 71700
+      },
+      {
+        "word": "Cooper?",
+        "start_ms": 71940,
+        "end_ms": 71960
+      }
+    ]
+  },
+  {
+    "start_ms": 72660,
+    "end_ms": 73800,
+    "text": "No, Professor, I don't.",
+    "words": [
+      {
+        "word": "No,",
+        "start_ms": 72660,
+        "end_ms": 72920
+      },
+      {
+        "word": "Professor,",
+        "start_ms": 73080,
+        "end_ms": 73260
+      },
+      {
+        "word": "I",
+        "start_ms": 73500,
+        "end_ms": 73520
+      },
+      {
+        "word": "don't.",
+        "start_ms": 73520,
+        "end_ms": 73800
+      }
+    ]
+  },
+  {
+    "start_ms": 74020,
+    "end_ms": 75380,
+    "text": "You know my father, Professor Brand.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 74020,
+        "end_ms": 74140
+      },
+      {
+        "word": "know",
+        "start_ms": 74140,
+        "end_ms": 74240
+      },
+      {
+        "word": "my",
+        "start_ms": 74240,
+        "end_ms": 74360
+      },
+      {
+        "word": "father,",
+        "start_ms": 74360,
+        "end_ms": 74660
+      },
+      {
+        "word": "Professor",
+        "start_ms": 74760,
+        "end_ms": 75180
+      },
+      {
+        "word": "Brand.",
+        "start_ms": 75180,
+        "end_ms": 75380
+      }
+    ]
+  },
+  {
+    "start_ms": 76580,
+    "end_ms": 77160,
+    "text": "We're NASA.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 76580,
+        "end_ms": 76980
+      },
+      {
+        "word": "NASA.",
+        "start_ms": 76980,
+        "end_ms": 77160
+      }
+    ]
+  },
+  {
+    "start_ms": 79580,
+    "end_ms": 79980,
+    "text": "NASA?",
+    "words": [
+      {
+        "word": "NASA?",
+        "start_ms": 79580,
+        "end_ms": 79980
+      }
+    ]
+  },
+  {
+    "start_ms": 80860,
+    "end_ms": 81260,
+    "text": "NASA.",
+    "words": [
+      {
+        "word": "NASA.",
+        "start_ms": 80860,
+        "end_ms": 81260
+      }
+    ]
+  },
+  {
+    "start_ms": 81960,
+    "end_ms": 84060,
+    "text": "The same NASA you flew for.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 81960,
+        "end_ms": 82520
+      },
+      {
+        "word": "same",
+        "start_ms": 82520,
+        "end_ms": 82720
+      },
+      {
+        "word": "NASA",
+        "start_ms": 82720,
+        "end_ms": 82960
+      },
+      {
+        "word": "you",
+        "start_ms": 82960,
+        "end_ms": 83560
+      },
+      {
+        "word": "flew",
+        "start_ms": 83560,
+        "end_ms": 83780
+      },
+      {
+        "word": "for.",
+        "start_ms": 83780,
+        "end_ms": 84060
+      }
+    ]
+  },
+  {
+    "start_ms": 94960,
+    "end_ms": 96840,
+    "text": "I heard they shut you down, sir.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 94960,
+        "end_ms": 95520
+      },
+      {
+        "word": "heard",
+        "start_ms": 95520,
+        "end_ms": 95720
+      },
+      {
+        "word": "they",
+        "start_ms": 95720,
+        "end_ms": 95900
+      },
+      {
+        "word": "shut",
+        "start_ms": 95900,
+        "end_ms": 96120
+      },
+      {
+        "word": "you",
+        "start_ms": 96120,
+        "end_ms": 96340
+      },
+      {
+        "word": "down,",
+        "start_ms": 96340,
+        "end_ms": 96540
+      },
+      {
+        "word": "sir.",
+        "start_ms": 96540,
+        "end_ms": 96840
+      }
+    ]
+  },
+  {
+    "start_ms": 97140,
+    "end_ms": 100660,
+    "text": "We're refusing to drop bombs from the stratosphere on the starving people.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 97140,
+        "end_ms": 97320
+      },
+      {
+        "word": "refusing",
+        "start_ms": 97320,
+        "end_ms": 97680
+      },
+      {
+        "word": "to",
+        "start_ms": 97680,
+        "end_ms": 97900
+      },
+      {
+        "word": "drop",
+        "start_ms": 97900,
+        "end_ms": 98120
+      },
+      {
+        "word": "bombs",
+        "start_ms": 98120,
+        "end_ms": 98480
+      },
+      {
+        "word": "from",
+        "start_ms": 98480,
+        "end_ms": 98940
+      },
+      {
+        "word": "the",
+        "start_ms": 98940,
+        "end_ms": 98980
+      },
+      {
+        "word": "stratosphere",
+        "start_ms": 98980,
+        "end_ms": 99560
+      },
+      {
+        "word": "on",
+        "start_ms": 99560,
+        "end_ms": 99740
+      },
+      {
+        "word": "the",
+        "start_ms": 99740,
+        "end_ms": 99840
+      },
+      {
+        "word": "starving",
+        "start_ms": 99840,
+        "end_ms": 100220
+      },
+      {
+        "word": "people.",
+        "start_ms": 100220,
+        "end_ms": 100660
+      }
+    ]
+  },
+  {
+    "start_ms": 101280,
+    "end_ms": 105020,
+    "text": "Well, when they realized that killing other people was not a long-term solution,",
+    "words": [
+      {
+        "word": "Well,",
+        "start_ms": 101280,
+        "end_ms": 101580
+      },
+      {
+        "word": "when",
+        "start_ms": 101620,
+        "end_ms": 101740
+      },
+      {
+        "word": "they",
+        "start_ms": 101740,
+        "end_ms": 101880
+      },
+      {
+        "word": "realized",
+        "start_ms": 101880,
+        "end_ms": 102240
+      },
+      {
+        "word": "that",
+        "start_ms": 102240,
+        "end_ms": 102480
+      },
+      {
+        "word": "killing",
+        "start_ms": 102480,
+        "end_ms": 102700
+      },
+      {
+        "word": "other",
+        "start_ms": 102700,
+        "end_ms": 102900
+      },
+      {
+        "word": "people",
+        "start_ms": 102900,
+        "end_ms": 103240
+      },
+      {
+        "word": "was",
+        "start_ms": 103240,
+        "end_ms": 103540
+      },
+      {
+        "word": "not",
+        "start_ms": 103540,
+        "end_ms": 103880
+      },
+      {
+        "word": "a",
+        "start_ms": 103880,
+        "end_ms": 104020
+      },
+      {
+        "word": "long",
+        "start_ms": 104020,
+        "end_ms": 104200
+      },
+      {
+        "word": "-term",
+        "start_ms": 104200,
+        "end_ms": 104580
+      },
+      {
+        "word": "solution,",
+        "start_ms": 104580,
+        "end_ms": 105020
+      }
+    ]
+  },
+  {
+    "start_ms": 105020,
+    "end_ms": 107320,
+    "text": "then they needed a spark in secret.",
+    "words": [
+      {
+        "word": "then",
+        "start_ms": 105020,
+        "end_ms": 105600
+      },
+      {
+        "word": "they",
+        "start_ms": 105600,
+        "end_ms": 105740
+      },
+      {
+        "word": "needed",
+        "start_ms": 105740,
+        "end_ms": 106000
+      },
+      {
+        "word": "a",
+        "start_ms": 106000,
+        "end_ms": 106220
+      },
+      {
+        "word": "spark",
+        "start_ms": 106220,
+        "end_ms": 106500
+      },
+      {
+        "word": "in",
+        "start_ms": 106500,
+        "end_ms": 106960
+      },
+      {
+        "word": "secret.",
+        "start_ms": 106960,
+        "end_ms": 107320
+      }
+    ]
+  },
+  {
+    "start_ms": 108000,
+    "end_ms": 108440,
+    "text": "Why secret?",
+    "words": [
+      {
+        "word": "Why",
+        "start_ms": 108000,
+        "end_ms": 108140
+      },
+      {
+        "word": "secret?",
+        "start_ms": 108140,
+        "end_ms": 108440
+      }
+    ]
+  },
+  {
+    "start_ms": 108440,
+    "end_ms": 112280,
+    "text": "Because public opinion wouldn't allow spending on space exploration,",
+    "words": [
+      {
+        "word": "Because",
+        "start_ms": 108440,
+        "end_ms": 109260
+      },
+      {
+        "word": "public",
+        "start_ms": 109260,
+        "end_ms": 109580
+      },
+      {
+        "word": "opinion",
+        "start_ms": 109580,
+        "end_ms": 109980
+      },
+      {
+        "word": "wouldn't",
+        "start_ms": 109980,
+        "end_ms": 110360
+      },
+      {
+        "word": "allow",
+        "start_ms": 110360,
+        "end_ms": 110580
+      },
+      {
+        "word": "spending",
+        "start_ms": 110580,
+        "end_ms": 110920
+      },
+      {
+        "word": "on",
+        "start_ms": 110920,
+        "end_ms": 111380
+      },
+      {
+        "word": "space",
+        "start_ms": 111380,
+        "end_ms": 111680
+      },
+      {
+        "word": "exploration,",
+        "start_ms": 111680,
+        "end_ms": 112280
+      }
+    ]
+  },
+  {
+    "start_ms": 112980,
+    "end_ms": 115120,
+    "text": "not when you're struggling to put food on the table.",
+    "words": [
+      {
+        "word": "not",
+        "start_ms": 112980,
+        "end_ms": 113220
+      },
+      {
+        "word": "when",
+        "start_ms": 113220,
+        "end_ms": 113340
+      },
+      {
+        "word": "you're",
+        "start_ms": 113340,
+        "end_ms": 113500
+      },
+      {
+        "word": "struggling",
+        "start_ms": 113500,
+        "end_ms": 113840
+      },
+      {
+        "word": "to",
+        "start_ms": 113840,
+        "end_ms": 114120
+      },
+      {
+        "word": "put",
+        "start_ms": 114120,
+        "end_ms": 114260
+      },
+      {
+        "word": "food",
+        "start_ms": 114260,
+        "end_ms": 114560
+      },
+      {
+        "word": "on",
+        "start_ms": 114560,
+        "end_ms": 114720
+      },
+      {
+        "word": "the",
+        "start_ms": 114720,
+        "end_ms": 114800
+      },
+      {
+        "word": "table.",
+        "start_ms": 114800,
+        "end_ms": 115120
+      }
+    ]
+  },
+  {
+    "start_ms": 116640,
+    "end_ms": 117240,
+    "text": "Blight.",
+    "words": [
+      {
+        "word": "Blight.",
+        "start_ms": 116640,
+        "end_ms": 117240
+      }
+    ]
+  },
+  {
+    "start_ms": 118080,
+    "end_ms": 118680,
+    "text": "Wheat.",
+    "words": [
+      {
+        "word": "Wheat.",
+        "start_ms": 118080,
+        "end_ms": 118680
+      }
+    ]
+  },
+  {
+    "start_ms": 119300,
+    "end_ms": 120180,
+    "text": "Seven years ago.",
+    "words": [
+      {
+        "word": "Seven",
+        "start_ms": 119300,
+        "end_ms": 119660
+      },
+      {
+        "word": "years",
+        "start_ms": 119660,
+        "end_ms": 119900
+      },
+      {
+        "word": "ago.",
+        "start_ms": 119900,
+        "end_ms": 120180
+      }
+    ]
+  },
+  {
+    "start_ms": 121180,
+    "end_ms": 121440,
+    "text": "Okra.",
+    "words": [
+      {
+        "word": "Okra.",
+        "start_ms": 121180,
+        "end_ms": 121440
+      }
+    ]
+  },
+  {
+    "start_ms": 121920,
+    "end_ms": 122200,
+    "text": "This year.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 121920,
+        "end_ms": 121960
+      },
+      {
+        "word": "year.",
+        "start_ms": 121960,
+        "end_ms": 122200
+      }
+    ]
+  },
+  {
+    "start_ms": 123280,
+    "end_ms": 124120,
+    "text": "Now there's just corn.",
+    "words": [
+      {
+        "word": "Now",
+        "start_ms": 123280,
+        "end_ms": 123340
+      },
+      {
+        "word": "there's",
+        "start_ms": 123340,
+        "end_ms": 123640
+      },
+      {
+        "word": "just",
+        "start_ms": 123640,
+        "end_ms": 123820
+      },
+      {
+        "word": "corn.",
+        "start_ms": 123820,
+        "end_ms": 124120
+      }
+    ]
+  },
+  {
+    "start_ms": 125140,
+    "end_ms": 126840,
+    "text": "Now we're growing more than we ever have.",
+    "words": [
+      {
+        "word": "Now",
+        "start_ms": 125140,
+        "end_ms": 125500
+      },
+      {
+        "word": "we're",
+        "start_ms": 125500,
+        "end_ms": 125700
+      },
+      {
+        "word": "growing",
+        "start_ms": 125700,
+        "end_ms": 125940
+      },
+      {
+        "word": "more",
+        "start_ms": 125940,
+        "end_ms": 126200
+      },
+      {
+        "word": "than",
+        "start_ms": 126200,
+        "end_ms": 126340
+      },
+      {
+        "word": "we",
+        "start_ms": 126340,
+        "end_ms": 126440
+      },
+      {
+        "word": "ever",
+        "start_ms": 126440,
+        "end_ms": 126560
+      },
+      {
+        "word": "have.",
+        "start_ms": 126560,
+        "end_ms": 126840
+      }
+    ]
+  },
+  {
+    "start_ms": 127240,
+    "end_ms": 130760,
+    "text": "Well, but like the potatoes in Ireland and the wheat in the dust bowl,",
+    "words": [
+      {
+        "word": "Well,",
+        "start_ms": 127240,
+        "end_ms": 127320
+      },
+      {
+        "word": "but",
+        "start_ms": 127480,
+        "end_ms": 127560
+      },
+      {
+        "word": "like",
+        "start_ms": 127560,
+        "end_ms": 127800
+      },
+      {
+        "word": "the",
+        "start_ms": 127800,
+        "end_ms": 128040
+      },
+      {
+        "word": "potatoes",
+        "start_ms": 128040,
+        "end_ms": 128660
+      },
+      {
+        "word": "in",
+        "start_ms": 128660,
+        "end_ms": 129000
+      },
+      {
+        "word": "Ireland",
+        "start_ms": 129000,
+        "end_ms": 129280
+      },
+      {
+        "word": "and",
+        "start_ms": 129280,
+        "end_ms": 129580
+      },
+      {
+        "word": "the",
+        "start_ms": 129580,
+        "end_ms": 129680
+      },
+      {
+        "word": "wheat",
+        "start_ms": 129680,
+        "end_ms": 129840
+      },
+      {
+        "word": "in",
+        "start_ms": 129840,
+        "end_ms": 130120
+      },
+      {
+        "word": "the",
+        "start_ms": 130120,
+        "end_ms": 130260
+      },
+      {
+        "word": "dust",
+        "start_ms": 130260,
+        "end_ms": 130440
+      },
+      {
+        "word": "bowl,",
+        "start_ms": 130440,
+        "end_ms": 130760
+      }
+    ]
+  },
+  {
+    "start_ms": 131580,
+    "end_ms": 135580,
+    "text": "the corn will die soon.",
+    "words": [
+      {
+        "word": "the",
+        "start_ms": 131580,
+        "end_ms": 132180
+      },
+      {
+        "word": "corn",
+        "start_ms": 132180,
+        "end_ms": 132420
+      },
+      {
+        "word": "will",
+        "start_ms": 132420,
+        "end_ms": 133580
+      },
+      {
+        "word": "die",
+        "start_ms": 133580,
+        "end_ms": 133900
+      },
+      {
+        "word": "soon.",
+        "start_ms": 133900,
+        "end_ms": 135580
+      }
+    ]
+  },
+  {
+    "start_ms": 141460,
+    "end_ms": 144660,
+    "text": "We'll find a way, Professor, who we always have.",
+    "words": [
+      {
+        "word": "We'll",
+        "start_ms": 141460,
+        "end_ms": 142060
+      },
+      {
+        "word": "find",
+        "start_ms": 142060,
+        "end_ms": 142440
+      },
+      {
+        "word": "a",
+        "start_ms": 142440,
+        "end_ms": 142620
+      },
+      {
+        "word": "way,",
+        "start_ms": 142620,
+        "end_ms": 142900
+      },
+      {
+        "word": "Professor,",
+        "start_ms": 143340,
+        "end_ms": 143540
+      },
+      {
+        "word": "who",
+        "start_ms": 143760,
+        "end_ms": 143840
+      },
+      {
+        "word": "we",
+        "start_ms": 143840,
+        "end_ms": 143940
+      },
+      {
+        "word": "always",
+        "start_ms": 143940,
+        "end_ms": 144140
+      },
+      {
+        "word": "have.",
+        "start_ms": 144140,
+        "end_ms": 144660
+      }
+    ]
+  },
+  {
+    "start_ms": 145900,
+    "end_ms": 149140,
+    "text": "Driven by the unshakable faith, the Earth is ours.",
+    "words": [
+      {
+        "word": "Driven",
+        "start_ms": 145900,
+        "end_ms": 146500
+      },
+      {
+        "word": "by",
+        "start_ms": 146500,
+        "end_ms": 146780
+      },
+      {
+        "word": "the",
+        "start_ms": 146780,
+        "end_ms": 146960
+      },
+      {
+        "word": "unshakable",
+        "start_ms": 146960,
+        "end_ms": 147580
+      },
+      {
+        "word": "faith,",
+        "start_ms": 147580,
+        "end_ms": 147920
+      },
+      {
+        "word": "the",
+        "start_ms": 148420,
+        "end_ms": 148440
+      },
+      {
+        "word": "Earth",
+        "start_ms": 148440,
+        "end_ms": 148700
+      },
+      {
+        "word": "is",
+        "start_ms": 148700,
+        "end_ms": 148920
+      },
+      {
+        "word": "ours.",
+        "start_ms": 148920,
+        "end_ms": 149140
+      }
+    ]
+  },
+  {
+    "start_ms": 150480,
+    "end_ms": 151820,
+    "text": "And now just ours now.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 150480,
+        "end_ms": 150740
+      },
+      {
+        "word": "now",
+        "start_ms": 150740,
+        "end_ms": 150940
+      },
+      {
+        "word": "just",
+        "start_ms": 150940,
+        "end_ms": 151140
+      },
+      {
+        "word": "ours",
+        "start_ms": 151140,
+        "end_ms": 151480
+      },
+      {
+        "word": "now.",
+        "start_ms": 151480,
+        "end_ms": 151820
+      }
+    ]
+  },
+  {
+    "start_ms": 152940,
+    "end_ms": 154220,
+    "text": "But it is our home.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 152940,
+        "end_ms": 153540
+      },
+      {
+        "word": "it",
+        "start_ms": 153540,
+        "end_ms": 153680
+      },
+      {
+        "word": "is",
+        "start_ms": 153680,
+        "end_ms": 153840
+      },
+      {
+        "word": "our",
+        "start_ms": 153840,
+        "end_ms": 154020
+      },
+      {
+        "word": "home.",
+        "start_ms": 154020,
+        "end_ms": 154220
+      }
+    ]
+  },
+  {
+    "start_ms": 155740,
+    "end_ms": 158580,
+    "text": "Earth's atmosphere is 80% nitrogen.",
+    "words": [
+      {
+        "word": "Earth's",
+        "start_ms": 155740,
+        "end_ms": 156340
+      },
+      {
+        "word": "atmosphere",
+        "start_ms": 156340,
+        "end_ms": 156880
+      },
+      {
+        "word": "is",
+        "start_ms": 156880,
+        "end_ms": 157520
+      },
+      {
+        "word": "80",
+        "start_ms": 157520,
+        "end_ms": 157780
+      },
+      {
+        "word": "%",
+        "start_ms": 157780,
+        "end_ms": 158120
+      },
+      {
+        "word": "nitrogen.",
+        "start_ms": 158120,
+        "end_ms": 158580
+      }
+    ]
+  },
+  {
+    "start_ms": 159500,
+    "end_ms": 160580,
+    "text": "We don't even breathe nitrogen.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 159500,
+        "end_ms": 159500
+      },
+      {
+        "word": "don't",
+        "start_ms": 159500,
+        "end_ms": 159740
+      },
+      {
+        "word": "even",
+        "start_ms": 159740,
+        "end_ms": 159820
+      },
+      {
+        "word": "breathe",
+        "start_ms": 159820,
+        "end_ms": 160180
+      },
+      {
+        "word": "nitrogen.",
+        "start_ms": 160180,
+        "end_ms": 160580
+      }
+    ]
+  },
+  {
+    "start_ms": 161480,
+    "end_ms": 163460,
+    "text": "Blight does, and as it thrives,",
+    "words": [
+      {
+        "word": "Blight",
+        "start_ms": 161480,
+        "end_ms": 161620
+      },
+      {
+        "word": "does,",
+        "start_ms": 161620,
+        "end_ms": 161920
+      },
+      {
+        "word": "and",
+        "start_ms": 162120,
+        "end_ms": 162440
+      },
+      {
+        "word": "as",
+        "start_ms": 162440,
+        "end_ms": 162760
+      },
+      {
+        "word": "it",
+        "start_ms": 162760,
+        "end_ms": 162860
+      },
+      {
+        "word": "thrives,",
+        "start_ms": 162860,
+        "end_ms": 163460
+      }
+    ]
+  },
+  {
+    "start_ms": 163460,
+    "end_ms": 165780,
+    "text": "our air gets less and less oxygen.",
+    "words": [
+      {
+        "word": "our",
+        "start_ms": 163460,
+        "end_ms": 164000
+      },
+      {
+        "word": "air",
+        "start_ms": 164000,
+        "end_ms": 164280
+      },
+      {
+        "word": "gets",
+        "start_ms": 164280,
+        "end_ms": 164620
+      },
+      {
+        "word": "less",
+        "start_ms": 164620,
+        "end_ms": 164860
+      },
+      {
+        "word": "and",
+        "start_ms": 164860,
+        "end_ms": 165060
+      },
+      {
+        "word": "less",
+        "start_ms": 165060,
+        "end_ms": 165240
+      },
+      {
+        "word": "oxygen.",
+        "start_ms": 165240,
+        "end_ms": 165780
+      }
+    ]
+  },
+  {
+    "start_ms": 166800,
+    "end_ms": 169660,
+    "text": "The last people to starve will be the first to suffocate.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 166800,
+        "end_ms": 166960
+      },
+      {
+        "word": "last",
+        "start_ms": 166960,
+        "end_ms": 167100
+      },
+      {
+        "word": "people",
+        "start_ms": 167100,
+        "end_ms": 167520
+      },
+      {
+        "word": "to",
+        "start_ms": 167520,
+        "end_ms": 167740
+      },
+      {
+        "word": "starve",
+        "start_ms": 167740,
+        "end_ms": 168000
+      },
+      {
+        "word": "will",
+        "start_ms": 168000,
+        "end_ms": 168300
+      },
+      {
+        "word": "be",
+        "start_ms": 168300,
+        "end_ms": 168440
+      },
+      {
+        "word": "the",
+        "start_ms": 168440,
+        "end_ms": 168540
+      },
+      {
+        "word": "first",
+        "start_ms": 168540,
+        "end_ms": 168800
+      },
+      {
+        "word": "to",
+        "start_ms": 168800,
+        "end_ms": 169240
+      },
+      {
+        "word": "suffocate.",
+        "start_ms": 169240,
+        "end_ms": 169660
+      }
+    ]
+  },
+  {
+    "start_ms": 170420,
+    "end_ms": 175780,
+    "text": "And your daughter's generation will be the last to survive on Earth.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 170420,
+        "end_ms": 170700
+      },
+      {
+        "word": "your",
+        "start_ms": 170700,
+        "end_ms": 170860
+      },
+      {
+        "word": "daughter's",
+        "start_ms": 170860,
+        "end_ms": 171380
+      },
+      {
+        "word": "generation",
+        "start_ms": 171380,
+        "end_ms": 171560
+      },
+      {
+        "word": "will",
+        "start_ms": 171560,
+        "end_ms": 174260
+      },
+      {
+        "word": "be",
+        "start_ms": 174260,
+        "end_ms": 174440
+      },
+      {
+        "word": "the",
+        "start_ms": 174440,
+        "end_ms": 174560
+      },
+      {
+        "word": "last",
+        "start_ms": 174560,
+        "end_ms": 174740
+      },
+      {
+        "word": "to",
+        "start_ms": 174740,
+        "end_ms": 174980
+      },
+      {
+        "word": "survive",
+        "start_ms": 174980,
+        "end_ms": 175360
+      },
+      {
+        "word": "on",
+        "start_ms": 175360,
+        "end_ms": 175640
+      },
+      {
+        "word": "Earth.",
+        "start_ms": 175640,
+        "end_ms": 175780
+      }
+    ]
+  },
+  {
+    "start_ms": 176600,
+    "end_ms": 178040,
+    "text": "Merck was feeling a little tired.",
+    "words": [
+      {
+        "word": "Merck",
+        "start_ms": 176600,
+        "end_ms": 177040
+      },
+      {
+        "word": "was",
+        "start_ms": 177040,
+        "end_ms": 177140
+      },
+      {
+        "word": "feeling",
+        "start_ms": 177140,
+        "end_ms": 177280
+      },
+      {
+        "word": "a",
+        "start_ms": 177280,
+        "end_ms": 177280
+      },
+      {
+        "word": "little",
+        "start_ms": 177280,
+        "end_ms": 177620
+      },
+      {
+        "word": "tired.",
+        "start_ms": 177620,
+        "end_ms": 178040
+      }
+    ]
+  },
+  {
+    "start_ms": 178360,
+    "end_ms": 179960,
+    "text": "I was wondering if she could take a nap in my office.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 178360,
+        "end_ms": 178360
+      },
+      {
+        "word": "was",
+        "start_ms": 178360,
+        "end_ms": 178480
+      },
+      {
+        "word": "wondering",
+        "start_ms": 178480,
+        "end_ms": 178680
+      },
+      {
+        "word": "if",
+        "start_ms": 178680,
+        "end_ms": 178880
+      },
+      {
+        "word": "she",
+        "start_ms": 178880,
+        "end_ms": 179000
+      },
+      {
+        "word": "could",
+        "start_ms": 179000,
+        "end_ms": 179060
+      },
+      {
+        "word": "take",
+        "start_ms": 179060,
+        "end_ms": 179180
+      },
+      {
+        "word": "a",
+        "start_ms": 179180,
+        "end_ms": 179280
+      },
+      {
+        "word": "nap",
+        "start_ms": 179280,
+        "end_ms": 179380
+      },
+      {
+        "word": "in",
+        "start_ms": 179380,
+        "end_ms": 179560
+      },
+      {
+        "word": "my",
+        "start_ms": 179560,
+        "end_ms": 179680
+      },
+      {
+        "word": "office.",
+        "start_ms": 179680,
+        "end_ms": 179960
+      }
+    ]
+  },
+  {
+    "start_ms": 180680,
+    "end_ms": 180820,
+    "text": "Yeah.",
+    "words": [
+      {
+        "word": "Yeah.",
+        "start_ms": 180680,
+        "end_ms": 180820
+      }
+    ]
+  },
+  {
+    "start_ms": 184720,
+    "end_ms": 185180,
+    "text": "Ok.",
+    "words": [
+      {
+        "word": "Ok.",
+        "start_ms": 184720,
+        "end_ms": 185180
+      }
+    ]
+  },
+  {
+    "start_ms": 186880,
+    "end_ms": 189620,
+    "text": "Now you need to tell me which planet is the same world.",
+    "words": [
+      {
+        "word": "Now",
+        "start_ms": 186880,
+        "end_ms": 187180
+      },
+      {
+        "word": "you",
+        "start_ms": 187180,
+        "end_ms": 187300
+      },
+      {
+        "word": "need",
+        "start_ms": 187300,
+        "end_ms": 187420
+      },
+      {
+        "word": "to",
+        "start_ms": 187420,
+        "end_ms": 187560
+      },
+      {
+        "word": "tell",
+        "start_ms": 187560,
+        "end_ms": 187740
+      },
+      {
+        "word": "me",
+        "start_ms": 187740,
+        "end_ms": 187940
+      },
+      {
+        "word": "which",
+        "start_ms": 187940,
+        "end_ms": 188480
+      },
+      {
+        "word": "planet",
+        "start_ms": 188480,
+        "end_ms": 188660
+      },
+      {
+        "word": "is",
+        "start_ms": 188660,
+        "end_ms": 188980
+      },
+      {
+        "word": "the",
+        "start_ms": 188980,
+        "end_ms": 189060
+      },
+      {
+        "word": "same",
+        "start_ms": 189060,
+        "end_ms": 189220
+      },
+      {
+        "word": "world.",
+        "start_ms": 189220,
+        "end_ms": 189620
+      }
+    ]
+  },
+  {
+    "start_ms": 190820,
+    "end_ms": 192960,
+    "text": "We're not meant to save the world.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 190820,
+        "end_ms": 191340
+      },
+      {
+        "word": "not",
+        "start_ms": 191340,
+        "end_ms": 191400
+      },
+      {
+        "word": "meant",
+        "start_ms": 191400,
+        "end_ms": 191660
+      },
+      {
+        "word": "to",
+        "start_ms": 191660,
+        "end_ms": 192280
+      },
+      {
+        "word": "save",
+        "start_ms": 192280,
+        "end_ms": 192500
+      },
+      {
+        "word": "the",
+        "start_ms": 192500,
+        "end_ms": 192700
+      },
+      {
+        "word": "world.",
+        "start_ms": 192700,
+        "end_ms": 192960
+      }
+    ]
+  },
+  {
+    "start_ms": 193800,
+    "end_ms": 194660,
+    "text": "We're meant to leave it.",
+    "words": [
+      {
+        "word": "We're",
+        "start_ms": 193800,
+        "end_ms": 193980
+      },
+      {
+        "word": "meant",
+        "start_ms": 193980,
+        "end_ms": 194140
+      },
+      {
+        "word": "to",
+        "start_ms": 194140,
+        "end_ms": 194320
+      },
+      {
+        "word": "leave",
+        "start_ms": 194320,
+        "end_ms": 194520
+      },
+      {
+        "word": "it.",
+        "start_ms": 194520,
+        "end_ms": 194660
+      }
+    ]
+  },
+  {
+    "start_ms": 200560,
+    "end_ms": 201080,
+    "text": "Rangers.",
+    "words": [
+      {
+        "word": "Rangers.",
+        "start_ms": 200560,
+        "end_ms": 201080
+      }
+    ]
+  },
+  {
+    "start_ms": 201900,
+    "end_ms": 205400,
+    "text": "The last components of our one versatile ship in orbit,",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 201900,
+        "end_ms": 202020
+      },
+      {
+        "word": "last",
+        "start_ms": 202020,
+        "end_ms": 202200
+      },
+      {
+        "word": "components",
+        "start_ms": 202200,
+        "end_ms": 202660
+      },
+      {
+        "word": "of",
+        "start_ms": 202660,
+        "end_ms": 203120
+      },
+      {
+        "word": "our",
+        "start_ms": 203120,
+        "end_ms": 203260
+      },
+      {
+        "word": "one",
+        "start_ms": 203260,
+        "end_ms": 203520
+      },
+      {
+        "word": "versatile",
+        "start_ms": 203520,
+        "end_ms": 204140
+      },
+      {
+        "word": "ship",
+        "start_ms": 204140,
+        "end_ms": 204700
+      },
+      {
+        "word": "in",
+        "start_ms": 204700,
+        "end_ms": 205180
+      },
+      {
+        "word": "orbit,",
+        "start_ms": 205180,
+        "end_ms": 205400
+      }
+    ]
+  },
+  {
+    "start_ms": 206040,
+    "end_ms": 208220,
+    "text": "the Endurance, our final expedition.",
+    "words": [
+      {
+        "word": "the",
+        "start_ms": 206040,
+        "end_ms": 206100
+      },
+      {
+        "word": "Endurance,",
+        "start_ms": 206100,
+        "end_ms": 206460
+      },
+      {
+        "word": "our",
+        "start_ms": 207060,
+        "end_ms": 207260
+      },
+      {
+        "word": "final",
+        "start_ms": 207260,
+        "end_ms": 207600
+      },
+      {
+        "word": "expedition.",
+        "start_ms": 207600,
+        "end_ms": 208220
+      }
+    ]
+  },
+  {
+    "start_ms": 209380,
+    "end_ms": 212660,
+    "text": "You sent people out there looking for a new home?",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 209380,
+        "end_ms": 209900
+      },
+      {
+        "word": "sent",
+        "start_ms": 209900,
+        "end_ms": 210140
+      },
+      {
+        "word": "people",
+        "start_ms": 210140,
+        "end_ms": 211300
+      },
+      {
+        "word": "out",
+        "start_ms": 211300,
+        "end_ms": 211540
+      },
+      {
+        "word": "there",
+        "start_ms": 211540,
+        "end_ms": 211740
+      },
+      {
+        "word": "looking",
+        "start_ms": 211740,
+        "end_ms": 211980
+      },
+      {
+        "word": "for",
+        "start_ms": 211980,
+        "end_ms": 212260
+      },
+      {
+        "word": "a",
+        "start_ms": 212260,
+        "end_ms": 212360
+      },
+      {
+        "word": "new",
+        "start_ms": 212360,
+        "end_ms": 212460
+      },
+      {
+        "word": "home?",
+        "start_ms": 212460,
+        "end_ms": 212660
+      }
+    ]
+  },
+  {
+    "start_ms": 213220,
+    "end_ms": 213900,
+    "text": "The Lazarus missions.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 213220,
+        "end_ms": 213280
+      },
+      {
+        "word": "Lazarus",
+        "start_ms": 213280,
+        "end_ms": 213540
+      },
+      {
+        "word": "missions.",
+        "start_ms": 213540,
+        "end_ms": 213900
+      }
+    ]
+  },
+  {
+    "start_ms": 214780,
+    "end_ms": 215520,
+    "text": "That sounds cheerful.",
+    "words": [
+      {
+        "word": "That",
+        "start_ms": 214780,
+        "end_ms": 214940
+      },
+      {
+        "word": "sounds",
+        "start_ms": 214940,
+        "end_ms": 215220
+      },
+      {
+        "word": "cheerful.",
+        "start_ms": 215220,
+        "end_ms": 215520
+      }
+    ]
+  },
+  {
+    "start_ms": 216500,
+    "end_ms": 217600,
+    "text": "Lazarus came back from the dead.",
+    "words": [
+      {
+        "word": "Lazarus",
+        "start_ms": 216500,
+        "end_ms": 216500
+      },
+      {
+        "word": "came",
+        "start_ms": 216500,
+        "end_ms": 216820
+      },
+      {
+        "word": "back",
+        "start_ms": 216820,
+        "end_ms": 217080
+      },
+      {
+        "word": "from",
+        "start_ms": 217080,
+        "end_ms": 217280
+      },
+      {
+        "word": "the",
+        "start_ms": 217280,
+        "end_ms": 217420
+      },
+      {
+        "word": "dead.",
+        "start_ms": 217420,
+        "end_ms": 217600
+      }
+    ]
+  },
+  {
+    "start_ms": 217600,
+    "end_ms": 220140,
+    "text": "Sure, but he had to die in the first place.",
+    "words": [
+      {
+        "word": "Sure,",
+        "start_ms": 217600,
+        "end_ms": 218420
+      },
+      {
+        "word": "but",
+        "start_ms": 218640,
+        "end_ms": 218760
+      },
+      {
+        "word": "he",
+        "start_ms": 218760,
+        "end_ms": 218840
+      },
+      {
+        "word": "had",
+        "start_ms": 218840,
+        "end_ms": 218920
+      },
+      {
+        "word": "to",
+        "start_ms": 218920,
+        "end_ms": 219040
+      },
+      {
+        "word": "die",
+        "start_ms": 219040,
+        "end_ms": 219340
+      },
+      {
+        "word": "in",
+        "start_ms": 219340,
+        "end_ms": 219500
+      },
+      {
+        "word": "the",
+        "start_ms": 219500,
+        "end_ms": 219600
+      },
+      {
+        "word": "first",
+        "start_ms": 219600,
+        "end_ms": 219800
+      },
+      {
+        "word": "place.",
+        "start_ms": 219800,
+        "end_ms": 220140
+      }
+    ]
+  },
+  {
+    "start_ms": 220600,
+    "end_ms": 223620,
+    "text": "There's not a planet in our solar system that could sustain life",
+    "words": [
+      {
+        "word": "There's",
+        "start_ms": 220600,
+        "end_ms": 220840
+      },
+      {
+        "word": "not",
+        "start_ms": 220840,
+        "end_ms": 220980
+      },
+      {
+        "word": "a",
+        "start_ms": 220980,
+        "end_ms": 221100
+      },
+      {
+        "word": "planet",
+        "start_ms": 221100,
+        "end_ms": 221420
+      },
+      {
+        "word": "in",
+        "start_ms": 221420,
+        "end_ms": 221660
+      },
+      {
+        "word": "our",
+        "start_ms": 221660,
+        "end_ms": 221760
+      },
+      {
+        "word": "solar",
+        "start_ms": 221760,
+        "end_ms": 222000
+      },
+      {
+        "word": "system",
+        "start_ms": 222000,
+        "end_ms": 222520
+      },
+      {
+        "word": "that",
+        "start_ms": 222520,
+        "end_ms": 222680
+      },
+      {
+        "word": "could",
+        "start_ms": 222680,
+        "end_ms": 222860
+      },
+      {
+        "word": "sustain",
+        "start_ms": 222860,
+        "end_ms": 223200
+      },
+      {
+        "word": "life",
+        "start_ms": 223200,
+        "end_ms": 223620
+      }
+    ]
+  },
+  {
+    "start_ms": 223620,
+    "end_ms": 226040,
+    "text": "in the near stars over a thousand years away.",
+    "words": [
+      {
+        "word": "in",
+        "start_ms": 223620,
+        "end_ms": 223820
+      },
+      {
+        "word": "the",
+        "start_ms": 223820,
+        "end_ms": 223880
+      },
+      {
+        "word": "near",
+        "start_ms": 223880,
+        "end_ms": 224060
+      },
+      {
+        "word": "stars",
+        "start_ms": 224060,
+        "end_ms": 224340
+      },
+      {
+        "word": "over",
+        "start_ms": 224340,
+        "end_ms": 224780
+      },
+      {
+        "word": "a",
+        "start_ms": 224780,
+        "end_ms": 224880
+      },
+      {
+        "word": "thousand",
+        "start_ms": 224880,
+        "end_ms": 225080
+      },
+      {
+        "word": "years",
+        "start_ms": 225080,
+        "end_ms": 225660
+      },
+      {
+        "word": "away.",
+        "start_ms": 225660,
+        "end_ms": 226040
+      }
+    ]
+  },
+  {
+    "start_ms": 226240,
+    "end_ms": 227880,
+    "text": "I mean, it doesn't even qualify as futile.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 226240,
+        "end_ms": 226260
+      },
+      {
+        "word": "mean,",
+        "start_ms": 226260,
+        "end_ms": 226320
+      },
+      {
+        "word": "it",
+        "start_ms": 226400,
+        "end_ms": 226440
+      },
+      {
+        "word": "doesn't",
+        "start_ms": 226440,
+        "end_ms": 226660
+      },
+      {
+        "word": "even",
+        "start_ms": 226660,
+        "end_ms": 226760
+      },
+      {
+        "word": "qualify",
+        "start_ms": 226760,
+        "end_ms": 227140
+      },
+      {
+        "word": "as",
+        "start_ms": 227140,
+        "end_ms": 227680
+      },
+      {
+        "word": "futile.",
+        "start_ms": 227680,
+        "end_ms": 227880
+      }
+    ]
+  },
+  {
+    "start_ms": 230540,
+    "end_ms": 231440,
+    "text": "Where'd you send it?",
+    "words": [
+      {
+        "word": "Where'd",
+        "start_ms": 230540,
+        "end_ms": 231060
+      },
+      {
+        "word": "you",
+        "start_ms": 231060,
+        "end_ms": 231120
+      },
+      {
+        "word": "send",
+        "start_ms": 231120,
+        "end_ms": 231300
+      },
+      {
+        "word": "it?",
+        "start_ms": 231300,
+        "end_ms": 231440
+      }
+    ]
+  },
+  {
+    "start_ms": 232120,
+    "end_ms": 232540,
+    "text": "Cooper.",
+    "words": [
+      {
+        "word": "Cooper.",
+        "start_ms": 232120,
+        "end_ms": 232540
+      }
+    ]
+  },
+  {
+    "start_ms": 233600,
+    "end_ms": 237780,
+    "text": "I can't tell you anymore unless you agree to pilot this craft.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 233600,
+        "end_ms": 234120
+      },
+      {
+        "word": "can't",
+        "start_ms": 234120,
+        "end_ms": 234380
+      },
+      {
+        "word": "tell",
+        "start_ms": 234380,
+        "end_ms": 234580
+      },
+      {
+        "word": "you",
+        "start_ms": 234580,
+        "end_ms": 234720
+      },
+      {
+        "word": "anymore",
+        "start_ms": 234720,
+        "end_ms": 235140
+      },
+      {
+        "word": "unless",
+        "start_ms": 235140,
+        "end_ms": 235860
+      },
+      {
+        "word": "you",
+        "start_ms": 235860,
+        "end_ms": 236180
+      },
+      {
+        "word": "agree",
+        "start_ms": 236180,
+        "end_ms": 236520
+      },
+      {
+        "word": "to",
+        "start_ms": 236520,
+        "end_ms": 236920
+      },
+      {
+        "word": "pilot",
+        "start_ms": 236920,
+        "end_ms": 237160
+      },
+      {
+        "word": "this",
+        "start_ms": 237160,
+        "end_ms": 237500
+      },
+      {
+        "word": "craft.",
+        "start_ms": 237500,
+        "end_ms": 237780
+      }
+    ]
+  },
+  {
+    "start_ms": 238660,
+    "end_ms": 240320,
+    "text": "You're the best pilot we ever had.",
+    "words": [
+      {
+        "word": "You're",
+        "start_ms": 238660,
+        "end_ms": 239040
+      },
+      {
+        "word": "the",
+        "start_ms": 239040,
+        "end_ms": 239160
+      },
+      {
+        "word": "best",
+        "start_ms": 239160,
+        "end_ms": 239320
+      },
+      {
+        "word": "pilot",
+        "start_ms": 239320,
+        "end_ms": 239620
+      },
+      {
+        "word": "we",
+        "start_ms": 239620,
+        "end_ms": 239940
+      },
+      {
+        "word": "ever",
+        "start_ms": 239940,
+        "end_ms": 240060
+      },
+      {
+        "word": "had.",
+        "start_ms": 240060,
+        "end_ms": 240320
+      }
+    ]
+  },
+  {
+    "start_ms": 240520,
+    "end_ms": 241900,
+    "text": "I barely left the stratosphere.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 240520,
+        "end_ms": 240800
+      },
+      {
+        "word": "barely",
+        "start_ms": 240800,
+        "end_ms": 241060
+      },
+      {
+        "word": "left",
+        "start_ms": 241060,
+        "end_ms": 241320
+      },
+      {
+        "word": "the",
+        "start_ms": 241320,
+        "end_ms": 241460
+      },
+      {
+        "word": "stratosphere.",
+        "start_ms": 241460,
+        "end_ms": 241900
+      }
+    ]
+  },
+  {
+    "start_ms": 242360,
+    "end_ms": 244000,
+    "text": "This team never left the simulator.",
+    "words": [
+      {
+        "word": "This",
+        "start_ms": 242360,
+        "end_ms": 242620
+      },
+      {
+        "word": "team",
+        "start_ms": 242620,
+        "end_ms": 242920
+      },
+      {
+        "word": "never",
+        "start_ms": 242920,
+        "end_ms": 243340
+      },
+      {
+        "word": "left",
+        "start_ms": 243340,
+        "end_ms": 243600
+      },
+      {
+        "word": "the",
+        "start_ms": 243600,
+        "end_ms": 243800
+      },
+      {
+        "word": "simulator.",
+        "start_ms": 243800,
+        "end_ms": 244000
+      }
+    ]
+  },
+  {
+    "start_ms": 244540,
+    "end_ms": 248200,
+    "text": "We need a pilot, and this is the mission that you were trained for.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 244540,
+        "end_ms": 245020
+      },
+      {
+        "word": "need",
+        "start_ms": 245020,
+        "end_ms": 245140
+      },
+      {
+        "word": "a",
+        "start_ms": 245140,
+        "end_ms": 245260
+      },
+      {
+        "word": "pilot,",
+        "start_ms": 245260,
+        "end_ms": 245560
+      },
+      {
+        "word": "and",
+        "start_ms": 246080,
+        "end_ms": 246100
+      },
+      {
+        "word": "this",
+        "start_ms": 246100,
+        "end_ms": 246280
+      },
+      {
+        "word": "is",
+        "start_ms": 246280,
+        "end_ms": 246660
+      },
+      {
+        "word": "the",
+        "start_ms": 246660,
+        "end_ms": 246780
+      },
+      {
+        "word": "mission",
+        "start_ms": 246780,
+        "end_ms": 247040
+      },
+      {
+        "word": "that",
+        "start_ms": 247040,
+        "end_ms": 247440
+      },
+      {
+        "word": "you",
+        "start_ms": 247440,
+        "end_ms": 247600
+      },
+      {
+        "word": "were",
+        "start_ms": 247600,
+        "end_ms": 247700
+      },
+      {
+        "word": "trained",
+        "start_ms": 247700,
+        "end_ms": 247920
+      },
+      {
+        "word": "for.",
+        "start_ms": 247920,
+        "end_ms": 248200
+      }
+    ]
+  },
+  {
+    "start_ms": 248840,
+    "end_ms": 250120,
+    "text": "Oh, without even knowing it?",
+    "words": [
+      {
+        "word": "Oh,",
+        "start_ms": 248840,
+        "end_ms": 249260
+      },
+      {
+        "word": "without",
+        "start_ms": 249360,
+        "end_ms": 249480
+      },
+      {
+        "word": "even",
+        "start_ms": 249480,
+        "end_ms": 249740
+      },
+      {
+        "word": "knowing",
+        "start_ms": 249740,
+        "end_ms": 249940
+      },
+      {
+        "word": "it?",
+        "start_ms": 249940,
+        "end_ms": 250120
+      }
+    ]
+  },
+  {
+    "start_ms": 251120,
+    "end_ms": 253460,
+    "text": "An hour ago you didn't even know I was alive.",
+    "words": [
+      {
+        "word": "An",
+        "start_ms": 251120,
+        "end_ms": 251600
+      },
+      {
+        "word": "hour",
+        "start_ms": 251600,
+        "end_ms": 251840
+      },
+      {
+        "word": "ago",
+        "start_ms": 251840,
+        "end_ms": 252120
+      },
+      {
+        "word": "you",
+        "start_ms": 252120,
+        "end_ms": 252340
+      },
+      {
+        "word": "didn't",
+        "start_ms": 252340,
+        "end_ms": 252560
+      },
+      {
+        "word": "even",
+        "start_ms": 252560,
+        "end_ms": 252620
+      },
+      {
+        "word": "know",
+        "start_ms": 252620,
+        "end_ms": 252900
+      },
+      {
+        "word": "I",
+        "start_ms": 252900,
+        "end_ms": 253000
+      },
+      {
+        "word": "was",
+        "start_ms": 253000,
+        "end_ms": 253160
+      },
+      {
+        "word": "alive.",
+        "start_ms": 253160,
+        "end_ms": 253460
+      }
+    ]
+  },
+  {
+    "start_ms": 253740,
+    "end_ms": 254940,
+    "text": "I mean, you were going anyway.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 253740,
+        "end_ms": 253740
+      },
+      {
+        "word": "mean,",
+        "start_ms": 253740,
+        "end_ms": 253780
+      },
+      {
+        "word": "you",
+        "start_ms": 253960,
+        "end_ms": 254180
+      },
+      {
+        "word": "were",
+        "start_ms": 254180,
+        "end_ms": 254500
+      },
+      {
+        "word": "going",
+        "start_ms": 254500,
+        "end_ms": 254620
+      },
+      {
+        "word": "anyway.",
+        "start_ms": 254620,
+        "end_ms": 254940
+      }
+    ]
+  },
+  {
+    "start_ms": 255760,
+    "end_ms": 256700,
+    "text": "We had no choice.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 255760,
+        "end_ms": 256080
+      },
+      {
+        "word": "had",
+        "start_ms": 256080,
+        "end_ms": 256220
+      },
+      {
+        "word": "no",
+        "start_ms": 256220,
+        "end_ms": 256420
+      },
+      {
+        "word": "choice.",
+        "start_ms": 256420,
+        "end_ms": 256700
+      }
+    ]
+  },
+  {
+    "start_ms": 257880,
+    "end_ms": 259360,
+    "text": "But some things sent you here.",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 257880,
+        "end_ms": 258180
+      },
+      {
+        "word": "some",
+        "start_ms": 258180,
+        "end_ms": 258340
+      },
+      {
+        "word": "things",
+        "start_ms": 258340,
+        "end_ms": 258560
+      },
+      {
+        "word": "sent",
+        "start_ms": 258560,
+        "end_ms": 258800
+      },
+      {
+        "word": "you",
+        "start_ms": 258800,
+        "end_ms": 259080
+      },
+      {
+        "word": "here.",
+        "start_ms": 259080,
+        "end_ms": 259360
+      }
+    ]
+  },
+  {
+    "start_ms": 259820,
+    "end_ms": 260560,
+    "text": "They chose you.",
+    "words": [
+      {
+        "word": "They",
+        "start_ms": 259820,
+        "end_ms": 260040
+      },
+      {
+        "word": "chose",
+        "start_ms": 260040,
+        "end_ms": 260220
+      },
+      {
+        "word": "you.",
+        "start_ms": 260220,
+        "end_ms": 260560
+      }
+    ]
+  },
+  {
+    "start_ms": 261240,
+    "end_ms": 261860,
+    "text": "But who's there?",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 261240,
+        "end_ms": 261460
+      },
+      {
+        "word": "who's",
+        "start_ms": 261460,
+        "end_ms": 261660
+      },
+      {
+        "word": "there?",
+        "start_ms": 261660,
+        "end_ms": 261860
+      }
+    ]
+  },
+  {
+    "start_ms": 270100,
+    "end_ms": 271060,
+    "text": "How long?",
+    "words": [
+      {
+        "word": "How",
+        "start_ms": 270100,
+        "end_ms": 270580
+      },
+      {
+        "word": "long?",
+        "start_ms": 270580,
+        "end_ms": 271060
+      }
+    ]
+  },
+  {
+    "start_ms": 271940,
+    "end_ms": 272340,
+    "text": "Where have you gone?",
+    "words": [
+      {
+        "word": "Where",
+        "start_ms": 271940,
+        "end_ms": 271960
+      },
+      {
+        "word": "have",
+        "start_ms": 271960,
+        "end_ms": 272060
+      },
+      {
+        "word": "you",
+        "start_ms": 272060,
+        "end_ms": 272120
+      },
+      {
+        "word": "gone?",
+        "start_ms": 272120,
+        "end_ms": 272340
+      }
+    ]
+  },
+  {
+    "start_ms": 273020,
+    "end_ms": 273640,
+    "text": "Hard to know.",
+    "words": [
+      {
+        "word": "Hard",
+        "start_ms": 273020,
+        "end_ms": 273240
+      },
+      {
+        "word": "to",
+        "start_ms": 273240,
+        "end_ms": 273400
+      },
+      {
+        "word": "know.",
+        "start_ms": 273400,
+        "end_ms": 273640
+      }
+    ]
+  },
+  {
+    "start_ms": 273640,
+    "end_ms": 275140,
+    "text": "Yes?",
+    "words": [
+      {
+        "word": "Yes?",
+        "start_ms": 273640,
+        "end_ms": 275140
+      }
+    ]
+  },
+  {
+    "start_ms": 276360,
+    "end_ms": 277680,
+    "text": "I've got kids, Professor.",
+    "words": [
+      {
+        "word": "I've",
+        "start_ms": 276360,
+        "end_ms": 276840
+      },
+      {
+        "word": "got",
+        "start_ms": 276840,
+        "end_ms": 276960
+      },
+      {
+        "word": "kids,",
+        "start_ms": 276960,
+        "end_ms": 277240
+      },
+      {
+        "word": "Professor.",
+        "start_ms": 277280,
+        "end_ms": 277680
+      }
+    ]
+  },
+  {
+    "start_ms": 278580,
+    "end_ms": 280860,
+    "text": "Get out there and save them.",
+    "words": [
+      {
+        "word": "Get",
+        "start_ms": 278580,
+        "end_ms": 279200
+      },
+      {
+        "word": "out",
+        "start_ms": 279200,
+        "end_ms": 279400
+      },
+      {
+        "word": "there",
+        "start_ms": 279400,
+        "end_ms": 279680
+      },
+      {
+        "word": "and",
+        "start_ms": 279680,
+        "end_ms": 280380
+      },
+      {
+        "word": "save",
+        "start_ms": 280380,
+        "end_ms": 280640
+      },
+      {
+        "word": "them.",
+        "start_ms": 280640,
+        "end_ms": 280860
+      }
+    ]
+  },
+  {
+    "start_ms": 283920,
+    "end_ms": 284880,
+    "text": "Who's there?",
+    "words": [
+      {
+        "word": "Who's",
+        "start_ms": 283920,
+        "end_ms": 284700
+      },
+      {
+        "word": "there?",
+        "start_ms": 284700,
+        "end_ms": 284880
+      }
+    ]
+  }
+]

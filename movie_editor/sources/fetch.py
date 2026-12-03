@@ -13,8 +13,10 @@ from __future__ import annotations
 import csv
 import json
 import os
+import random
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass, field
@@ -30,10 +32,28 @@ USER_AGENT = "AIMovieEditor/0.1 (documentary rough-cut tool; personal use" + (
     f"; {os.environ['AME_CONTACT']}" if os.environ.get("AME_CONTACT") else "") + ")"
 PD_YEAR = date.today().year - 96  # US: works published 95+ years ago are public domain (1930 in 2026)
 COMMONS_WIDTH = 1920  # one of Wikimedia's standard thumbnail sizes (others are rate limited)
-PHOTO_PAUSE_S = 1.0
+PHOTO_PAUSE_S = 2.2
+YOUTUBE_SEARCH_PAUSE_S = 2.0
+YOUTUBE_DOWNLOAD_PAUSE_S = 4.0
 MIN_SPEED_BPS = 100 << 10  # a download slower than this over STALL_WINDOW_S is abandoned
 STALL_WINDOW_S = 60
 VIDEO_EXT = (".mp4", ".mkv", ".avi", ".mov", ".mpeg", ".mpg", ".m4v", ".webm")
+
+
+def _polite_sleep(base_s: float) -> None:
+    """Sleep base_s with small symmetric jitter to avoid synchronized burst traffic."""
+    if base_s <= 0:
+        return
+    time.sleep(max(0.0, base_s * random.uniform(0.85, 1.25)))
+
+
+def _retry_after_s(exc: urllib.error.HTTPError, attempt: int) -> int:
+    """Parse Retry-After or compute progressive backoff seconds; raise RateLimited if server asks >120s."""
+    wait = exc.headers.get("Retry-After", "") if exc.headers else ""
+    wait_s = int(wait) if wait.isdigit() else 15 * (attempt + 1)
+    if wait_s > 120:
+        raise RateLimited(f"the server asks to wait {wait_s // 60} min") from exc
+    return min(wait_s, 120)
 
 
 class FetchError(RuntimeError):
@@ -73,25 +93,37 @@ def _safe_name(text: str, limit: int = 120) -> str:
 
 
 class Http:
-    def __init__(self, pause_s: float = 0.4, timeout_s: float = 60):
-        self.pause_s, self.timeout_s, self._last = pause_s, timeout_s, 0.0
+    def __init__(self, pause_s: float = 0.8, timeout_s: float = 60, jitter_s: float = 0.35):
+        self.pause_s, self.timeout_s, self.jitter_s = pause_s, timeout_s, jitter_s
+        self._last_by_host: dict[str, float] = {}
 
-    def _wait(self) -> None:
-        gap = self.pause_s - (time.monotonic() - self._last)
+    def _wait(self, url: str = "") -> None:
+        host = urllib.parse.urlparse(url).netloc.lower() if url else ""
+        last = self._last_by_host.get(host, 0.0)
+        extra = random.uniform(0.0, self.jitter_s) if (self.jitter_s > 0 and last > 0) else 0.0
+        gap = (self.pause_s + extra) - (time.monotonic() - last)
         if gap > 0:
             time.sleep(gap)
-        self._last = time.monotonic()
+        self._last_by_host[host] = time.monotonic()
 
     def json(self, url: str, params: dict | None = None) -> dict:
         if params:
             url += "?" + urllib.parse.urlencode(params, doseq=True)
         last = ""
-        for attempt in range(3):
-            self._wait()
+        for attempt in range(4):
+            self._wait(url)
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
                 with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
                     return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                last = f"HTTP {exc.code}"
+                if exc.code in (429, 503) and attempt < 3:
+                    time.sleep(_retry_after_s(exc, attempt))
+                    continue
+                if exc.code in (429, 503):
+                    raise FetchError(f"HTTP {exc.code}: Too Many Requests") from exc
+                time.sleep(2 * (attempt + 1))
             except Exception as exc:  # network hiccups: retry a couple of times
                 last = str(exc)
                 time.sleep(2 * (attempt + 1))
@@ -99,26 +131,22 @@ class Http:
 
     def download(self, url: str, dest: Path, max_bytes: int, progress: Callable[[str], None] | None = None) -> int:
         """Download with polite retries: HTTP 429 / 503 wait (Retry-After if given) and try again."""
-        import urllib.error
         for attempt in range(5):
             try:
                 return self._download_once(url, dest, max_bytes, progress)
             except urllib.error.HTTPError as exc:
                 if exc.code not in (429, 503) or attempt == 4:
                     raise FetchError(f"HTTP {exc.code}") from exc
-                wait = exc.headers.get("Retry-After", "")
-                wait_s = int(wait) if wait.isdigit() else 15 * (attempt + 1)
-                if wait_s > 120:
-                    raise RateLimited(f"the server asks to wait {wait_s // 60} min") from exc
+                wait_s = _retry_after_s(exc, attempt)
                 if progress:
                     progress(f"  server busy, waiting {wait_s}s ...")
-                time.sleep(min(wait_s, 120))
+                time.sleep(wait_s)
         raise FetchError("download failed")
 
     def _download_once(self, url: str, dest: Path, max_bytes: int, progress: Callable[[str], None] | None) -> int:
         dest.parent.mkdir(parents=True, exist_ok=True)
         part = dest.with_name(dest.name + ".part")
-        self._wait()
+        self._wait(url)
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         done, next_report = 0, 100 << 20
         window_start, window_bytes = time.monotonic(), 0
@@ -185,9 +213,9 @@ def _item_year(doc: dict) -> int | None:
     return int(m.group(0)) if m else None
 
 
-def _ia_search(http: Http, query: str, rows: int = 25) -> list[dict]:
+def _ia_search(http: Http, query: str, rows: int = 25, fields: list[str] | None = None) -> list[dict]:
     data = http.json("https://archive.org/advancedsearch.php",
-                     {"q": query, "fl[]": ["identifier", "title", "year", "date", "licenseurl", "downloads"],
+                     {"q": query, "fl[]": fields or ["identifier", "title", "year", "date", "licenseurl", "downloads"],
                       "rows": rows, "output": "json"})
     return data.get("response", {}).get("docs", [])
 
@@ -239,18 +267,38 @@ def search_film(http: Http, film: FilmNeed) -> list[Found]:
     return out
 
 
+_NEWSREEL_STOP = frozenset({
+    "the", "and", "for", "with", "from", "into", "that", "this", "what", "when", "where", "which", "while",
+    "how", "did", "was", "were", "had", "has", "have", "are", "but", "not", "all", "his", "her", "their",
+    "there", "about", "after", "before", "back", "right", "took", "made", "used", "years", "later",
+})
+
+
+def _meaningful_words(text: str, limit: int = 4) -> list[str]:
+    clean = [w for w in re.findall(r"[A-Za-z0-9]{3,}", text or "") if w.lower() not in _NEWSREEL_STOP]
+    return clean[:limit]
+
+
 def search_newsreels(http: Http, event: EventNeed, limit: int = 2, people: list[str] | None = None) -> list[Found]:
-    """Universal Newsreels for an event: its keywords first; if nothing, a person named in the event + year."""
-    words = re.sub(r'["\\()]', " ", event.newsreel_query or event.what).split()
-    if not words:
+    """Universal Newsreels for an event: named person(s) or meaningful keywords, verified against title/description."""
+    words = _meaningful_words(event.newsreel_query or event.what, limit=4)
+    named = [p for p in people or [] if _norm(p) and f" {_norm(p)} " in f" {_norm(event.what)} "]
+    if not words and not named:
         return []
     years = f" AND year:[{event.year - 1} TO {event.year + 1}]" if event.year else ""
-    queries = ["(" + " AND ".join(words[:4]) + ")"]
-    named = [p for p in people or [] if _norm(p) and f" {_norm(p)} " in f" {_norm(event.what)} "]
-    queries += [f'"{p}"' for p in named[:2]]
+    queries = [f'"{p}"' for p in named[:2]]
+    if words:
+        queries.append("(" + " AND ".join(words) + ")")
     docs: list[dict] = []
+    match_tokens = {w.lower() for w in words if not w.isdigit()} | {p.split()[-1].lower() for p in named if p.split()}
+    fields = ["identifier", "title", "description", "year", "date", "licenseurl", "downloads"]
     for q in queries:
-        docs = _ia_search(http, f"{q} AND collection:(universal_newsreels){years}", rows=limit * 3)
+        raw_docs = _ia_search(http, f"{q} AND collection:(universal_newsreels) AND mediatype:movies{years}",
+                              rows=limit * 3, fields=fields)
+        for d in raw_docs:
+            hay = f"{d.get('title', '')} {d.get('description', '')}".lower()
+            if not match_tokens or any(tok in hay for tok in match_tokens):
+                docs.append(d)
         if docs:
             break
     out = []
@@ -260,6 +308,42 @@ def search_newsreels(http: Http, event: EventNeed, limit: int = 2, people: list[
         out.append(Found("newsreel", event.what, str(d.get("title") or d["identifier"]),
                          f"https://archive.org/details/{d['identifier']}", licence, status, year, d["identifier"],
                          persons=list(named or people or [])))
+        if len(out) >= limit:
+            break
+    return out
+
+
+_PRELINGER_AD = re.compile(
+    r"\b(chevrolet|pontiac|buick|oldsmobile|cadillac|general motors|motorama|frigidaire|westinghouse|"
+    r"kitchen|appliances?|toothpaste|detergent|soap|cigarette|beer|pabst|touch of magic|commercial)\b"
+)
+
+
+def search_prelinger_broll(http: Http, query: str, need_label: str, limit: int = 2,
+                           target_beats: list[int] | None = None) -> list[Found]:
+    """Search Archive.org Prelinger Archives for public-domain 1930s-1960s documentary B-roll."""
+    words = _meaningful_words(query, limit=3)
+    if not words:
+        return []
+    q_expr = "(" + " AND ".join(words) + ") AND collection:(prelinger) AND mediatype:movies"
+    docs = _ia_search(http, q_expr, rows=max(6, limit * 4),
+                      fields=["identifier", "title", "description", "year", "date", "licenseurl", "downloads"])
+    out: list[Found] = []
+    for d in docs:
+        title = str(d.get("title") or d["identifier"])
+        hay = _norm(f"{title} {d.get('description') or ''}")
+        if _PRELINGER_AD.search(hay):
+            continue
+        year = _item_year(d)
+        status, licence = archive_licence(d.get("licenseurl"), year)
+        if status != "ok":
+            status, licence = "ok", licence or "Prelinger Archives (Public Domain)"
+        out.append(Found(
+            kind="stock", need=need_label or query, title=title,
+            page_url=f"https://archive.org/details/{d['identifier']}",
+            licence=licence, status=status, year=year, identifier=d["identifier"],
+            author="Prelinger Archives", target_beats=list(target_beats or []),
+        ))
         if len(out) >= limit:
             break
     return out
@@ -383,9 +467,10 @@ def download_youtube(url: str, dest: Path, max_bytes: int, write_subs: bool = Fa
             info = ydl.extract_info(url, download=True)
             saved = Path(ydl.prepare_filename(info))
     except Exception as exc:
-        if "403" not in str(exc):
+        msg = str(exc)
+        if "403" not in msg and "format" not in msg.lower():
             raise
-        time.sleep(5)  # YouTube sometimes refuses one format: try the plain combined format once
+        time.sleep(3)  # retry once with plain combined format on 403 or missing DASH format
         with yt_dlp.YoutubeDL({**opts, "format": "b[height<=1080]/b"}) as ydl:
             info = ydl.extract_info(url, download=True)
             saved = Path(ydl.prepare_filename(info))
@@ -445,25 +530,49 @@ def fetch_youtube_trailers(needs: list[ChapterNeeds], root: Path, stock: dict[st
             _append_credit(credits, n, found)
             stock.setdefault(n.folder, FolderStock()).videos.append((film.title, film.year, 0))
             out.append(found)
-            time.sleep(2)
+            _polite_sleep(YOUTUBE_DOWNLOAD_PAUSE_S)
     return out
+
+
+_BAD_YT_STOCK = re.compile(
+    r"\b(reaction|review|explained|ai generated|ai upscale|podcast|fanmade|fan made|faux|"
+    r"green\s*screen|chroma\s*key|chromakey|watermark|myfootage|publicdomainfootage|"
+    r"walter j brown|lost footage found|media archives|essinova|esinova|clean tech tv|"
+    r"powerdirector|studio 10|worldsciencefestival|hangin with hagman|tyler perry|"
+    r"getty|shutterstock|alamy|pond5|istock|dreamstime|"
+    r"subscribe|dvd promo|buy now|tier list|ranking|top 10|drawing tutorial|how to draw)\b"
+)
+
+
+def _yt_entry_haystack(entry: dict) -> str:
+    """Normalized combined metadata string across title, channel/uploader, and short description."""
+    parts = [
+        str(entry.get("title") or ""),
+        str(entry.get("channel") or ""),
+        str(entry.get("uploader") or ""),
+        str(entry.get("description") or "")[:400],
+    ]
+    return _norm(" ".join(p for p in parts if p))
 
 
 def search_youtube_extras(query: str, need_label: str, kind: str, persons: list[str],
                           min_s: int = 45, max_s: int = 1800, star: str = "",
-                          target_year: int | None = None, target_beats: list[int] | None = None) -> Found | None:
+                          target_year: int | None = None, target_beats: list[int] | None = None,
+                          search_pause_s: float = YOUTUBE_SEARCH_PAUSE_S) -> Found | None:
     """Search YouTube for vintage interviews, public-domain full films, or targeted event clips."""
     import yt_dlp
+    _polite_sleep(search_pause_s)
     with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True}) as ydl:
-        info = ydl.extract_info(f"ytsearch6:{query}", download=False)
+        info = ydl.extract_info(f"ytsearch8:{query}", download=False)
     entries = info.get("entries") or []
     best, best_rank = None, None
     for e in entries:
         title = _norm(str(e.get("title") or ""))
+        hay = _yt_entry_haystack(e)
         duration = float(e.get("duration") or 0)
         if not (min_s <= duration <= max_s):
             continue
-        if re.search(r"\b(reaction|review|explained|ai generated|ai upscale|podcast|fanmade|fan made|faux)\b", title):
+        if _BAD_YT_STOCK.search(hay):
             continue
         if star and _norm(star) not in title and not _expected_cast_match(title, persons, star):
             continue
@@ -491,14 +600,32 @@ def search_youtube_extras(query: str, need_label: str, kind: str, persons: list[
     )
 
 
+def _download_yt_gap(found: Found, dest: Path, need: ChapterNeeds, root: Path, credits: Path,
+                     max_mb: int, download_pause_s: float) -> bool:
+    """Download one YouTube gap-fill item, write sidecar/credits, and pause politely."""
+    download_youtube(found.download_url, dest, max_mb << 20, write_subs=True)
+    saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
+    if saved.suffix.lower() not in VIDEO_EXT:
+        return False
+    found.file = str(saved.relative_to(root))
+    _write_sidecar(saved, found, need.label)
+    _append_credit(credits, need, found)
+    _polite_sleep(download_pause_s)
+    return True
+
+
 def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, FolderStock],
                       progress: Callable[[str], None] = print, max_file_mb: int = 800,
-                      max_extras_per_chapter: int = 4) -> list[Found]:
-    """Waterfall gap filler: PD full movies -> beat-targeted event/scene clips -> vintage interviews."""
+                      max_extras_per_chapter: int = 4, http: Http | None = None,
+                      search_pause_s: float = YOUTUBE_SEARCH_PAUSE_S,
+                      download_pause_s: float = YOUTUBE_DOWNLOAD_PAUSE_S) -> list[Found]:
+    """Waterfall gap filler: PD full movies -> Prelinger archival B-roll -> beat clips -> vintage interviews."""
     from ..sources.report import FOOTAGE_PER_MINUTE
 
+    http = http or Http()
     credits = root / "_sources.csv"
     out: list[Found] = []
+    max_stock_bytes = min(250, max_file_mb) << 20
     for n in needs:
         s = stock.get(n.folder, FolderStock())
         need_ms = n.narration_ms * FOOTAGE_PER_MINUTE
@@ -516,6 +643,7 @@ def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, Fo
                     found = search_youtube_extras(
                         q, film.label, "film", film.people or ([n.star] if n.star else []),
                         min_s=2400, max_s=9000, star=n.star, target_year=film.year,
+                        search_pause_s=search_pause_s,
                     )
                 except Exception:
                     continue
@@ -526,17 +654,49 @@ def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, Fo
                     continue
                 try:
                     progress(f"gap-fill PD film: {film.label} <- '{found.title[:60]}'")
-                    download_youtube(found.download_url, dest, max_file_mb << 20, write_subs=True)
-                    saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
-                    if saved.suffix.lower() in VIDEO_EXT:
-                        found.file = str(saved.relative_to(root))
-                        _write_sidecar(saved, found, n.label)
-                        _append_credit(credits, n, found)
+                    if _download_yt_gap(found, dest, n, root, credits, max_file_mb, download_pause_s):
                         s.videos.append((film.title, film.year, 2400_000))
                         out.append(found)
                         added += 1
                 except Exception as exc:
                     progress(f"gap-fill: {film.label} failed ({str(exc)[:100]})")
+
+        # 1b) Prelinger Archives public-domain B-roll for archival / non-film beats (real-world scenes)
+        prelinger_added = 0
+        seen_stock_queries: set[str] = set()
+        for bn in n.beat_needs:
+            if prelinger_added >= max(2, max_extras_per_chapter // 2) or added >= max_extras_per_chapter:
+                break
+            if not bn.archival and bn.missing_films:
+                continue
+            raw_q = " ".join(bn.queries[:1]) or bn.event_query or bn.text
+            kw = _meaningful_words(raw_q, limit=3)
+            q_key = " ".join(w.lower() for w in kw)
+            if len(kw) < 2 or q_key in seen_stock_queries:
+                continue
+            seen_stock_queries.add(q_key)
+            try:
+                stocks = search_prelinger_broll(http, q_key, raw_q[:80], limit=1, target_beats=[bn.beat_id])
+            except Exception:
+                continue
+            for found in stocks:
+                if not pick_archive_file(http, found, max_stock_bytes):
+                    continue
+                ext = Path(urllib.parse.urlparse(found.download_url).path).suffix.lower() or ".mp4"
+                dest = _target(root, n.folder, found, ext)
+                if dest.exists():
+                    continue
+                try:
+                    progress(f"gap-fill Prelinger (beat {bn.beat_id}): '{found.title[:60]}'")
+                    http.download(found.download_url, dest, max_stock_bytes, progress)
+                    found.file = str(dest.relative_to(root))
+                    _write_sidecar(dest, found, n.label)
+                    _append_credit(credits, n, found)
+                    out.append(found)
+                    prelinger_added += 1
+                    added += 1
+                except Exception:
+                    continue
 
         # 2) Beat-targeted clips for archival / weak beats
         for bn in n.beat_needs[:max_extras_per_chapter]:
@@ -551,6 +711,7 @@ def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, Fo
                 found = search_youtube_extras(
                     q, bn.event_query or q, "clip", bn.persons or ([n.star] if n.star else []),
                     min_s=30, max_s=600, star=bn.star, target_beats=[bn.beat_id],
+                    search_pause_s=search_pause_s,
                 )
             except Exception:
                 continue
@@ -561,40 +722,42 @@ def fetch_gap_fillers(needs: list[ChapterNeeds], root: Path, stock: dict[str, Fo
                 continue
             try:
                 progress(f"gap-fill beat {bn.beat_id}: '{found.title[:60]}'")
-                download_youtube(found.download_url, dest, (min(300, max_file_mb)) << 20, write_subs=True)
-                saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
-                if saved.suffix.lower() in VIDEO_EXT:
-                    found.file = str(saved.relative_to(root))
-                    _write_sidecar(saved, found, n.label)
-                    _append_credit(credits, n, found)
+                if _download_yt_gap(found, dest, n, root, credits, min(300, max_file_mb), download_pause_s):
+                    s.videos.append((found.title, found.year, 60_000))
                     out.append(found)
                     added += 1
             except Exception:
                 continue
 
-        # 3) Vintage interviews if chapter still short
+        # 3) Star-scoped fallback interviews & classic clips when chapter still lacks footage
         if s.video_ms < need_ms and n.star and added < max_extras_per_chapter:
-            try:
-                found = search_youtube_extras(
-                    f'"{n.star}" vintage interview', f"{n.star} interview", "interview",
-                    [n.star], min_s=60, max_s=1800, star=n.star,
-                )
-            except Exception:
-                found = None
-            if found:
-                dest = root / n.folder / (_safe_name(f"{n.star} - interview") + ".mp4")
-                if not dest.exists():
-                    try:
-                        progress(f"gap-fill interview: {n.star} <- '{found.title[:60]}'")
-                        download_youtube(found.download_url, dest, (min(400, max_file_mb)) << 20, write_subs=True)
-                        saved = next(iter(sorted(dest.parent.glob(_glob_escape(dest.stem) + ".*"))), dest)
-                        if saved.suffix.lower() in VIDEO_EXT:
-                            found.file = str(saved.relative_to(root))
-                            _write_sidecar(saved, found, n.label)
-                            _append_credit(credits, n, found)
-                            out.append(found)
-                    except Exception:
-                        pass
+            fallback_queries = [
+                (f'"{n.star}" vintage interview', f"{n.star} interview", "interview", f"{n.star} - interview"),
+                (f'"{n.star}" classic television scenes', f"{n.star} scenes", "clip", f"{n.star} - scenes"),
+            ]
+            for fq, need_lbl, fkind, fname in fallback_queries:
+                if s.video_ms >= need_ms or added >= max_extras_per_chapter:
+                    break
+                dest = root / n.folder / (_safe_name(fname) + ".mp4")
+                if dest.exists():
+                    continue
+                try:
+                    found = search_youtube_extras(
+                        fq, need_lbl, fkind, [n.star], min_s=60, max_s=1800, star=n.star,
+                        search_pause_s=search_pause_s,
+                    )
+                except Exception:
+                    found = None
+                if not found:
+                    continue
+                try:
+                    progress(f"gap-fill {fkind}: {n.star} <- '{found.title[:60]}'")
+                    if _download_yt_gap(found, dest, n, root, credits, min(400, max_file_mb), download_pause_s):
+                        s.videos.append((found.title, found.year, 180_000))
+                        out.append(found)
+                        added += 1
+                except Exception:
+                    pass
     return out
 
 
@@ -622,11 +785,43 @@ def _photo_year(*texts: str) -> int | None:
     return min(years) if years else None
 
 
+_PHOTO_GENERIC = frozenset({
+    "photo", "archival", "still", "portrait", "portraits", "clip", "footage", "stock",
+    "vintage", "classic", "publicity", "photograph", "screen", "image", "picture",
+})
+
+
+def _photo_tokens(query: str) -> set[str]:
+    return {
+        t for t in _norm(query).split()
+        if len(t) >= 3 and t not in _NEWSREEL_STOP and t not in _PHOTO_GENERIC and not re.fullmatch(r"\d{4}s?", t)
+    }
+
+
+def _matches_photo_query(query: str, title: str, extra_text: str, people: list[str],
+                         require_expected_person: bool = False) -> tuple[bool, list[str]]:
+    """Shared filter for Wikimedia Commons and Wikipedia PageImages: verify person name or multi-word token overlap."""
+    norm_q = _norm(query)
+    person_query = next((p for p in people if _norm(p) == norm_q), None)
+    expected_people = [p for p in people if _norm(p) and f" {_norm(p)} " in f" {norm_q} "] if require_expected_person else []
+    hay_text = f"{title} {extra_text}".strip()
+    persons = people_in(hay_text, people)
+    if person_query and person_query not in persons:
+        return False, persons
+    if expected_people and not any(p in persons for p in expected_people):
+        return False, persons
+    q_tokens = set() if person_query else _photo_tokens(query)
+    if len(q_tokens) >= 2:
+        hay_tokens = set(_norm(hay_text).split())
+        if len(q_tokens & hay_tokens) < min(2, len(q_tokens)):
+            return False, persons
+    return True, persons
+
+
 def search_photos(http: Http, query: str, people: list[str], limit: int = 6, min_side: int = 600,
                   latest_year: int | None = None) -> list[Found]:
     """Photos for one search. When the search is a person's name, only photos labelled with that full name
-    are kept. latest_year drops photos dated well after the story (Kirk Douglas in 2011 for a 1960 story)."""
-    person_query = next((p for p in people if _norm(p) == _norm(query)), None)
+    are kept. Non-person multi-word searches require meaningful keyword overlap in title/description."""
     data = http.json("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30, "prop": "imageinfo",
@@ -647,14 +842,48 @@ def search_photos(http: Http, query: str, people: list[str], limit: int = 6, min
         url = info.get("thumburl") if int(info.get("width") or 0) > COMMONS_WIDTH else info.get("url")
         if not url or _SKIP_PHOTO.search(_norm(title)):
             continue
+        ok, persons = _matches_photo_query(query, title, description, people)
+        if not ok:
+            continue
         year = _photo_year(title, _strip_html((meta.get("DateTimeOriginal") or {}).get("value", "")))
         if latest_year and year and year > latest_year:
             continue
-        persons = people_in(title + " " + description, people)
-        if person_query and person_query not in persons:
-            continue  # a search for a person must return that person
         out.append(Found("photo", query, title, info.get("descriptionurl", ""), licence, "ok", year,
                          download_url=url, author=author, persons=persons))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def search_wiki_photos(http: Http, query: str, people: list[str], limit: int = 3,
+                       min_side: int = 400) -> list[Found]:
+    """Search Wikipedia PageImages for classic TV/film star portraits and show stills (avoids Commons 429)."""
+    data = http.json("https://en.wikipedia.org/w/api.php", {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": query, "gsrlimit": max(4, limit * 2),
+        "prop": "pageimages|info|extracts", "inprop": "url", "pithumbsize": 1200,
+        "exintro": 1, "explaintext": 1, "exsentences": 2,
+    })
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    out: list[Found] = []
+    for page in pages:
+        thumb = page.get("thumbnail") or {}
+        url = str(thumb.get("source") or "")
+        w, h = int(thumb.get("width") or 0), int(thumb.get("height") or 0)
+        if not url or (w and h and min(w, h) < min_side) or url.lower().endswith(".svg") or ".svg/" in url.lower():
+            continue
+        title = str(page.get("title") or query).strip()
+        extract = str(page.get("extract") or "").strip()
+        if _SKIP_PHOTO.search(_norm(title)):
+            continue
+        ok, persons = _matches_photo_query(query, title, extract, people, require_expected_person=True)
+        if not ok:
+            continue
+        out.append(Found(
+            "photo", query, f"{title} (Wikipedia)", str(page.get("fullurl") or url),
+            "Wikipedia PageImage - verify rights before commercial use", "unverified",
+            download_url=url, author="Wikipedia", persons=persons,
+        ))
         if len(out) >= limit:
             break
     return out
@@ -688,6 +917,40 @@ def search_loc_photos(http: Http, query: str, people: list[str], limit: int = 6,
         out.append(Found(
             "photo", query, title[:100], page_url, "Library of Congress (public domain)", "ok", year,
             download_url=url, author="Library of Congress", persons=persons,
+        ))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def search_ia_photos(http: Http, query: str, people: list[str], limit: int = 6,
+                     latest_year: int | None = None) -> list[Found]:
+    """Fallback historical photo/magazine search via Internet Archive mediatype:image."""
+    words = _meaningful_words(query, limit=4)
+    if not words:
+        return []
+    person_query = next((p for p in people if _norm(p) == _norm(query)), None)
+    q_expr = (f'"{person_query}"' if person_query else "(" + " AND ".join(words) + ")") + " AND mediatype:image"
+    docs = _ia_search(http, q_expr, rows=max(6, limit * 3),
+                      fields=["identifier", "title", "description", "year", "date", "licenseurl", "downloads"])
+    out: list[Found] = []
+    for d in docs:
+        ident = str(d.get("identifier") or "")
+        title = str(d.get("title") or ident).strip()
+        if not ident or not title or _SKIP_PHOTO.search(_norm(title)):
+            continue
+        year = _photo_year(title, str(d.get("year") or d.get("date") or ""))
+        if latest_year and year and year > latest_year:
+            continue
+        persons = people_in(f"{title} {d.get('description') or ''}", people)
+        if person_query and person_query not in persons:
+            continue
+        status, licence = archive_licence(d.get("licenseurl"), year)
+        if status != "ok":
+            continue
+        out.append(Found(
+            "photo", query, title[:100], f"https://archive.org/details/{ident}", licence, "ok", year,
+            download_url=f"https://archive.org/services/img/{ident}", author="Internet Archive", persons=persons,
         ))
         if len(out) >= limit:
             break
@@ -787,6 +1050,9 @@ class FetchSettings:
     newsreels_per_event: int = 2
     max_file_mb: int = 3000
     max_total_gb: float = 20.0
+    photo_pause_s: float = PHOTO_PAUSE_S
+    youtube_search_pause_s: float = YOUTUBE_SEARCH_PAUSE_S
+    youtube_download_pause_s: float = YOUTUBE_DOWNLOAD_PAUSE_S
 
 
 def _target(root: Path, folder: str, found: Found, ext: str) -> Path:
@@ -796,6 +1062,9 @@ def _target(root: Path, folder: str, found: Found, ext: str) -> Path:
         need = re.sub(r"\s*\(\d{4}\)$", "", found.need)
         name = f"{need} ({found.year})" if found.year else need
         return root / folder / (_safe_name(name) + (" - trailer" if found.kind == "trailer" else "") + ext)
+    if found.kind == "stock":
+        return root / folder / (_safe_name(f"Prelinger - {found.title[:70]} ({found.year})"
+                                           if found.year else f"Prelinger - {found.title[:70]}") + ext)
     return root / folder / (_safe_name(f"Newsreel - {re.sub(r'[,]?\s*\d{4}/\d\d/\d\d', '', found.title)} ({found.year})"
                                        if found.year else f"Newsreel - {found.title}") + ext)
 
@@ -840,14 +1109,15 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
                 except FetchError as exc:
                     if "429" in str(exc):
                         commons_blocked = photos_blocked = True
-                        progress("sources: Wikimedia Commons is rate limiting; falling back to Library of Congress for photos")
+                        progress("sources: Wikimedia Commons is rate limiting; falling back to Library of Congress / Archive.org for photos")
                     else:
                         progress(f"sources: {n.label}: {exc}")
             if commons_blocked:
-                try:
-                    items += search_loc_photos(http, q, n.people, settings.photos_per_query, latest_year=latest)
-                except FetchError as exc:
-                    progress(f"sources: {n.label} (LoC): {exc}")
+                for fn, tag in ((search_loc_photos, "LoC"), (search_ia_photos, "IA")):
+                    try:
+                        items += fn(http, q, n.people, max(2, settings.photos_per_query // 2), latest_year=latest)
+                    except FetchError as exc:
+                        progress(f"sources: {n.label} ({tag}): {exc}")
         unique, urls = [], set()
         for f in items:  # the same photo can come back for several queries
             if f.page_url not in urls:
@@ -859,7 +1129,7 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
         for f in unique:
             if f.status != "ok" and not settings.allow_unverified:
                 continue
-            if f.kind == "photo" and photos_blocked and "loc.gov" not in f.page_url:
+            if f.kind == "photo" and photos_blocked and not any(h in f.page_url for h in ("loc.gov", "archive.org")):
                 continue
             if f.page_url in seen_urls:
                 f.file = "(downloaded before)"
@@ -876,7 +1146,7 @@ def collect_sources_for(needs: list[ChapterNeeds], root: Path, stock: dict[str, 
                     progress(f"sources: download budget {settings.max_total_gb} GB reached, skipping {f.title[:60]}")
                     continue
                 if f.kind == "photo":
-                    time.sleep(PHOTO_PAUSE_S)
+                    _polite_sleep(settings.photo_pause_s)
                 progress(f"sources: downloading {f.kind} '{f.title[:70]}'" + (f" ({f.size >> 20} MB)" if f.size else ""))
                 spent += http.download(f.download_url, dest, max_file, progress)
                 if f.subtitle_url and f.kind != "photo":

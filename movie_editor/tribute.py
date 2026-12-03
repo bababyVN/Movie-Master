@@ -1,0 +1,750 @@
+"""Cinema Tribute Engine: Beat-Sync analysis, Shot/Motion indexing, Color LUTs, and CapCut Stem/Clip packs."""
+from __future__ import annotations
+
+import json
+import math
+import shutil
+import subprocess
+import tempfile
+import wave
+from dataclasses import asdict, dataclass, field
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import cv2
+import numpy as np
+from scipy.signal import butter, find_peaks, sosfiltfilt, stft
+
+from .media import find_tool, run_tool
+from .render import RenderSettings, concat_master, mux_voice, render_timeline
+from .timebase import round_half_up
+from .timeline import Timeline, TimelineClip, atomic_write_text
+
+try:
+    from scenedetect import ContentDetector, SceneManager, open_video
+except ImportError:  # pragma: no cover - optional runtime guard
+    ContentDetector = None
+    SceneManager = None
+    open_video = None
+
+
+CINEMA_LOOKS: dict[str, str] = {
+    "nolan_imax": "eq=contrast=1.07:brightness=-0.01:saturation=0.95,colorbalance=rs=-0.02:bs=0.03:rh=0.02:bh=-0.01",
+    "teal_amber": "eq=contrast=1.10:saturation=1.06,colorbalance=rs=-0.08:gs=0.01:bs=0.09:rh=0.07:gh=0.02:bh=-0.06",
+    "noir_slate": "eq=contrast=1.12:brightness=-0.03:saturation=0.68,colorbalance=rs=-0.05:gs=0.0:bs=0.07:rh=-0.01:bh=0.02",
+}
+
+
+@dataclass
+class BeatTrackAnalysis:
+    """Rhythmic structure and percussion onset markers extracted from music audio."""
+
+    duration_ms: int
+    tempo_bpm: float
+    beat_times_ms: list[int] = field(default_factory=list)
+    downbeats_ms: list[int] = field(default_factory=list)
+    drop_times_ms: list[int] = field(default_factory=list)
+    energy_curve: list[float] = field(default_factory=list)
+
+
+@dataclass
+class FilmShot:
+    """Single camera shot metadata indexed from a clean film source."""
+
+    shot_id: int
+    source_path: str
+    start_ms: int
+    end_ms: int
+    duration_s: float
+    mean_luma: float
+    motion_score: float
+    motion_dir: str
+    has_speech: bool
+    lip_flap_risk: bool
+    width: int = 1920
+    height: int = 1080
+
+
+def _read_wav_mono_f32(wav_path: Path) -> tuple[np.ndarray, int]:
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        ch = wf.getnchannels()
+        raw = wf.readframes(wf.getnframes())
+    arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    if ch > 1:
+        arr = arr.reshape(-1, ch).mean(axis=1)
+    return arr, sr
+
+
+def _read_wav_stereo_f32(wav_path: Path) -> tuple[np.ndarray, int]:
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        ch = wf.getnchannels()
+        raw = wf.readframes(wf.getnframes())
+    arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    if ch == 1:
+        return np.column_stack([arr, arr]), sr
+    return arr.reshape(-1, ch)[:, :2], sr
+
+
+def _write_wav_stereo_s16(out_path: Path, arr: np.ndarray, sample_rate: int = 24000) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    pcm = np.clip(arr * 32767.0, -32768, 32767).astype(np.int16)
+    tmp = out_path.with_name(out_path.name + ".part.wav")
+    with wave.open(str(tmp), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm.tobytes())
+    tmp.replace(out_path)
+
+
+def _extract_mono_wav(media_path: Path, dst_wav: Path, sample_rate: int = 24000) -> None:
+    cmd = [
+        find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+        "-i", str(media_path), "-ac", "1", "-ar", str(sample_rate), "-c:a", "pcm_s16le", str(dst_wav),
+    ]
+    res = run_tool(cmd)
+    if res.returncode != 0 or not dst_wav.is_file():
+        raise RuntimeError(f"ffmpeg extract failed for {media_path}: {res.stderr.strip()[-300:]}")
+
+
+def analyze_music_beats(audio_path: Path, *, sample_rate: int = 24000) -> BeatTrackAnalysis:
+    """Detect rhythmic beats, heavy percussion downbeats, and trailer drops via spectral/sub-bass flux."""
+    audio_path = Path(audio_path)
+    if audio_path.suffix.lower() == ".wav":
+        y, sr = _read_wav_mono_f32(audio_path)
+    else:
+        with tempfile.TemporaryDirectory(prefix="ame_beat_") as tmp:
+            w = Path(tmp) / "track.wav"
+            _extract_mono_wav(audio_path, w, sample_rate=sample_rate)
+            y, sr = _read_wav_mono_f32(w)
+
+    duration_ms = int(round(len(y) * 1000.0 / sr))
+    if len(y) < sr // 4:
+        return BeatTrackAnalysis(duration_ms=duration_ms, tempo_bpm=120.0)
+
+    hop_s = 0.01  # 10ms resolution -> 100 Hz envelope
+    nperseg = min(len(y), int(0.04 * sr))
+    noverlap = max(0, nperseg - int(round(hop_s * sr)))
+    freqs, times, Zxx = stft(y, fs=sr, nperseg=nperseg, noverlap=noverlap, padded=False)
+    mag = np.abs(Zxx)
+
+    # Full-band + low-percussion positive spectral flux
+    low_mask = (freqs >= 25.0) & (freqs <= 180.0)
+    flux_all = np.maximum(0.0, np.diff(mag, axis=1, prepend=mag[:, :1])).sum(axis=0)
+    flux_low = np.maximum(0.0, np.diff(mag[low_mask], axis=1, prepend=mag[low_mask, :1])).sum(axis=0)
+    onset_env = 0.55 * (flux_low / (np.max(flux_low) + 1e-8)) + 0.45 * (flux_all / (np.max(flux_all) + 1e-8))
+
+    # Sub-bass RMS envelope for trailer drops
+    sos = butter(3, [25.0, 160.0], btype="bandpass", fs=sr, output="sos")
+    y_sub = sosfiltfilt(sos, y)
+    hop = max(1, int(round(hop_s * sr)))
+    n_frames = len(onset_env)
+    rms_frames = np.array([
+        float(np.sqrt(np.mean(y[min(i * hop, len(y) - 1) : min((i + 1) * hop, len(y))] ** 2) + 1e-10))
+        for i in range(n_frames)
+    ])
+    sub_rms = np.array([
+        float(np.sqrt(np.mean(y_sub[min(i * hop, len(y_sub) - 1) : min((i + 1) * hop, len(y_sub))] ** 2) + 1e-10))
+        for i in range(n_frames)
+    ])
+
+    med = float(np.median(onset_env)) + 1e-6
+    beats_idx, props = find_peaks(onset_env, height=max(0.14, med * 1.65), prominence=max(0.08, med * 0.9), distance=26)
+    down_idx, _ = find_peaks(
+        0.7 * onset_env + 0.3 * (sub_rms / (np.max(sub_rms) + 1e-8)),
+        height=max(0.28, med * 2.5),
+        prominence=max(0.16, med * 1.4),
+        distance=72,
+    )
+
+    beat_ms = [int(round(times[i] * 1000)) for i in beats_idx]
+    down_ms = [int(round(times[i] * 1000)) for i in down_idx]
+
+    # Estimate global tempo from inter-beat intervals inside [55..175 BPM]
+    tempo_bpm = 110.0
+    if len(beat_ms) >= 3:
+        ibis = np.diff(beat_ms)
+        valid = ibis[(ibis >= 340) & (ibis <= 1100)]
+        if len(valid):
+            tempo_bpm = round(float(60000.0 / np.median(valid)), 1)
+
+    # Detect trailer drops: quiet valley followed by sharp surge
+    drops_ms: list[int] = []
+    win_pre = 35
+    win_post = 20
+    for idx in range(win_pre, n_frames - win_post, 5):
+        pre_db = 20.0 * math.log10(float(np.mean(rms_frames[idx - win_pre : idx])) + 1e-7)
+        post_db = 20.0 * math.log10(float(np.max(rms_frames[idx : idx + win_post])) + 1e-7)
+        if pre_db < -26.0 and (post_db - pre_db) >= 10.5:
+            t_ms = int(round(times[idx] * 1000))
+            if not drops_ms or (t_ms - drops_ms[-1]) > 1500:
+                drops_ms.append(t_ms)
+
+    # 250ms normalized energy curve
+    step_250 = 25
+    raw_e = [float(np.mean(rms_frames[k : k + step_250])) for k in range(0, n_frames, step_250)]
+    e_max = max(raw_e) if raw_e else 1.0
+    energy_curve = [round(v / (e_max + 1e-8), 3) for v in raw_e]
+
+    return BeatTrackAnalysis(
+        duration_ms=duration_ms,
+        tempo_bpm=tempo_bpm,
+        beat_times_ms=beat_ms,
+        downbeats_ms=down_ms,
+        drop_times_ms=drops_ms,
+        energy_curve=energy_curve,
+    )
+
+
+def quantize_cuts_to_beats(
+    cut_points_ms: list[int],
+    beats_ms: list[int],
+    *,
+    tolerance_ms: int = 260,
+    min_gap_ms: int = 450,
+    fps: Fraction | str = Fraction(24, 1),
+) -> list[int]:
+    """Snap cut boundaries onto nearby rhythmic beats, aligned strictly to exact video frames."""
+    fps_frac = Fraction(fps) if isinstance(fps, str) else fps
+    snapped: list[int] = []
+    for c_ms in cut_points_ms:
+        best = c_ms
+        best_dist = tolerance_ms + 1
+        for b in beats_ms:
+            d = abs(b - c_ms)
+            if d <= tolerance_ms and d < best_dist:
+                best = b
+                best_dist = d
+        frame_idx = round_half_up(Fraction(best) * fps_frac / 1000)
+        aligned_ms = int(round_half_up(Fraction(frame_idx) * 1000 / fps_frac))
+        if not snapped or (aligned_ms - snapped[-1]) >= min_gap_ms:
+            snapped.append(aligned_ms)
+    return snapped
+
+
+def compose_multi_song_score(
+    tracks: list[dict[str, Any]],
+    out_wav: Path,
+    *,
+    sample_rate: int = 24000,
+    target_lufs: float = -18.0,
+) -> tuple[Path, BeatTrackAnalysis]:
+    """Loudness-normalize and crossfade multiple music tracks (e.g. Act 1 -> Act 2 -> Act 3) with optional drops."""
+    out_wav = Path(out_wav)
+    pieces: list[np.ndarray] = []
+    with tempfile.TemporaryDirectory(prefix="ame_score_") as tmp:
+        tmp_dir = Path(tmp)
+        for idx, tr in enumerate(tracks):
+            src = Path(tr["path"])
+            ss = float(tr.get("start_s", 0.0))
+            dur = float(tr["duration_s"])
+            norm_wav = tmp_dir / f"seg_{idx:02d}.wav"
+            cmd = [
+                find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+                "-ss", f"{ss:.3f}", "-t", f"{dur:.3f}", "-i", str(src),
+                "-ar", str(sample_rate), "-ac", "2",
+                "-af", f"loudnorm=I={target_lufs}:TP=-2.0:LRA=9",
+                "-c:a", "pcm_s16le", str(norm_wav),
+            ]
+            res = run_tool(cmd)
+            if res.returncode != 0 or not norm_wav.is_file():
+                raise RuntimeError(f"Music normalize failed for {src}: {res.stderr.strip()[-250:]}")
+            arr, _ = _read_wav_stereo_f32(norm_wav)
+            target_n = int(round(dur * sample_rate))
+            if len(arr) < target_n:
+                arr = np.vstack([arr, np.zeros((target_n - len(arr), 2), dtype=np.float32)])
+            else:
+                arr = arr[:target_n]
+
+            fade_in_n = int(round(float(tr.get("fade_in_ms", 250)) * sample_rate / 1000))
+            if fade_in_n > 0 and fade_in_n < len(arr):
+                arr[:fade_in_n] *= np.linspace(0.0, 1.0, fade_in_n, dtype=np.float32)[:, None]
+
+            fade_out_n = int(round(float(tr.get("fade_out_ms", 0)) * sample_rate / 1000))
+            if fade_out_n > 0 and fade_out_n < len(arr):
+                arr[-fade_out_n:] *= np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)[:, None]
+
+            pre_drop_ms = int(tr.get("pre_drop_breath_ms", 0))
+            xfade_ms = int(tr.get("crossfade_prev_ms", 0))
+
+            if idx == 0:
+                pieces.append(arr)
+            elif pre_drop_ms > 0:
+                # Hard cinematic breath cut before Act climax
+                prev = pieces[-1]
+                tail_cut = min(int(0.06 * sample_rate), len(prev) // 4)
+                if tail_cut > 0:
+                    prev[-tail_cut:] *= np.linspace(1.0, 0.0, tail_cut, dtype=np.float32)[:, None]
+                silence = np.zeros((int(round(pre_drop_ms * sample_rate / 1000)), 2), dtype=np.float32)
+                pieces.append(silence)
+                pieces.append(arr)
+            elif xfade_ms > 0:
+                xf_n = min(int(round(xfade_ms * sample_rate / 1000)), len(pieces[-1]) // 2, len(arr) // 2)
+                t = np.linspace(0.0, np.pi * 0.5, xf_n, dtype=np.float32)[:, None]
+                blended = pieces[-1][-xf_n:] * np.cos(t) + arr[:xf_n] * np.sin(t)
+                pieces[-1] = pieces[-1][:-xf_n]
+                pieces.append(blended)
+                pieces.append(arr[xf_n:])
+            else:
+                pieces.append(arr)
+
+    full = np.vstack(pieces) if pieces else np.zeros((sample_rate, 2), dtype=np.float32)
+    _write_wav_stereo_s16(out_wav, full, sample_rate=sample_rate)
+    return out_wav, analyze_music_beats(out_wav, sample_rate=sample_rate)
+
+
+def _classify_shot_visuals(
+    cap: cv2.VideoCapture,
+    start_ms: int,
+    end_ms: int,
+    face_cascade: cv2.CascadeClassifier | None,
+) -> tuple[float, float, str, bool]:
+    """Sample frames inside one camera shot to measure brightness, optical-flow motion, direction, and faces."""
+    dur = max(1, end_ms - start_ms)
+    probes = [start_ms + int(dur * p) for p in (0.18, 0.42, 0.66, 0.86)]
+    grays: list[np.ndarray] = []
+    lumas: list[float] = []
+    has_face = False
+
+    for ms in probes:
+        cap.set(cv2.CAP_PROP_POS_MSEC, float(ms))
+        ok, frame = cap.read()
+        if not ok or frame is None:
+            continue
+        small = cv2.resize(frame, (192, 108), interpolation=cv2.INTER_AREA)
+        gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+        grays.append(gray)
+        lumas.append(float(np.mean(gray)))
+        if face_cascade is not None and not has_face:
+            faces = face_cascade.detectMultiScale(gray, scaleFactor=1.18, minNeighbors=3, minSize=(18, 18))
+            if len(faces) > 0:
+                has_face = True
+
+    mean_luma = float(np.mean(lumas)) if lumas else 0.0
+    if len(grays) < 2:
+        return round(mean_luma, 2), 0.0, "static", has_face
+
+    mags: list[float] = []
+    dxs: list[float] = []
+    divs: list[float] = []
+    h, w = grays[0].shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx, cy = w * 0.5, h * 0.5
+
+    for a, b in zip(grays[:-1], grays[1:]):
+        flow = cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 2, 9, 2, 5, 1.1, 0)
+        fx, fy = flow[..., 0], flow[..., 1]
+        mags.append(float(np.mean(np.hypot(fx, fy))))
+        dxs.append(float(np.mean(fx)))
+        radial = ((xx - cx) * fx + (yy - cy) * fy) / (np.hypot(xx - cx, yy - cy) + 1.0)
+        divs.append(float(np.mean(radial)))
+
+    raw_motion = float(np.mean(mags)) if mags else 0.0
+    motion_score = round(min(1.0, raw_motion / 3.5), 3)
+    mean_dx = float(np.mean(dxs))
+    mean_div = float(np.mean(divs))
+
+    if raw_motion < 0.35:
+        motion_dir = "static"
+    elif abs(mean_dx) >= max(0.35, abs(mean_div) * 1.1):
+        motion_dir = "right" if mean_dx > 0 else "left"
+    elif abs(mean_div) >= 0.25:
+        motion_dir = "in" if mean_div > 0 else "out"
+    else:
+        motion_dir = "action"
+
+    return round(mean_luma, 2), motion_score, motion_dir, has_face
+
+
+def index_film_shots(
+    media_paths: list[Path],
+    cache_dir: Path,
+    *,
+    transcript_dir: Path | None = None,
+    min_shot_ms: int = 700,
+    content_threshold: float = 27.0,
+) -> dict[str, list[dict[str, Any]]]:
+    """Split each movie/clip into single camera shots and index visual motion, luma, faces, and speech overlap."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    face_xml = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
+    face_cascade = cv2.CascadeClassifier(str(face_xml)) if face_xml.is_file() else None
+
+    result: dict[str, list[dict[str, Any]]] = {}
+    for mp in media_paths:
+        mp = Path(mp)
+        if not mp.is_file():
+            continue
+        out_json = cache_dir / f"{mp.stem}.shots.json"
+        if out_json.is_file():
+            result[str(mp)] = json.loads(out_json.read_text(encoding="utf-8"))
+            continue
+
+        speech_spans: list[tuple[int, int]] = []
+        if transcript_dir:
+            t_file = Path(transcript_dir) / f"{mp.stem}.transcript.json"
+            if t_file.is_file():
+                for seg in json.loads(t_file.read_text(encoding="utf-8")):
+                    speech_spans.append((int(seg["start_ms"]), int(seg["end_ms"])))
+
+        boundaries: list[tuple[int, int]] = []
+        if open_video is not None and SceneManager is not None and ContentDetector is not None:
+            video = open_video(str(mp))
+            sm = SceneManager()
+            sm.add_detector(ContentDetector(threshold=content_threshold, min_scene_len=12))
+            sm.detect_scenes(video=video, show_progress=False)
+            for s, e in sm.get_scene_list():
+                a_ms = int(round(s.get_seconds() * 1000))
+                b_ms = int(round(e.get_seconds() * 1000))
+                if b_ms - a_ms >= min_shot_ms:
+                    boundaries.append((a_ms, b_ms))
+
+        cap = cv2.VideoCapture(str(mp))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        vid_w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+        vid_h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+        total_frames = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0
+        dur_ms = int(round((total_frames / fps) * 1000)) if total_frames > 0 else 0
+        if not boundaries and dur_ms >= min_shot_ms:
+            boundaries = [(0, dur_ms)]
+
+        shots: list[dict[str, Any]] = []
+        for sid, (a_ms, b_ms) in enumerate(boundaries, 1):
+            luma, m_score, m_dir, has_face = _classify_shot_visuals(cap, a_ms, b_ms, face_cascade)
+            has_speech = any(min(b_ms, sb) - max(a_ms, sa) >= 250 for sa, sb in speech_spans)
+            shots.append(asdict(FilmShot(
+                shot_id=sid,
+                source_path=str(mp),
+                start_ms=a_ms,
+                end_ms=b_ms,
+                duration_s=round((b_ms - a_ms) / 1000.0, 3),
+                mean_luma=luma,
+                motion_score=m_score,
+                motion_dir=m_dir,
+                has_speech=has_speech,
+                lip_flap_risk=bool(has_face and has_speech),
+                width=vid_w,
+                height=vid_h,
+            )))
+        cap.release()
+        atomic_write_text(out_json, json.dumps(shots, indent=2))
+        result[str(mp)] = shots
+    return result
+
+
+def match_broll_to_beat_slots(
+    shot_index: dict[str, list[dict[str, Any]]],
+    slots: list[dict[str, Any]],
+    *,
+    min_luma: float = 16.0,
+    min_width: int = 0,
+    avoid_lip_flap: bool = True,
+    max_end_guard_ms: int = 4000,
+) -> list[dict[str, Any]]:
+    """Select clean non-repeating B-roll shots matched by duration, energy, resolution, and flow continuity."""
+    pool = [s for shots in shot_index.values() for s in shots]
+    used_windows: dict[str, list[tuple[int, int]]] = {}
+    selected: list[dict[str, Any]] = []
+    prev_dir: str | None = None
+
+    for slot in slots:
+        req_s = float(slot["duration_s"])
+        req_ms = int(round(req_s * 1000))
+        target_e = float(slot.get("target_energy", 0.4))
+        hint = (slot.get("film_hint") or "").lower()
+        pref_dir = slot.get("prefer_dir") or prev_dir
+
+        best_score = -1e9
+        best_shot: dict[str, Any] | None = None
+        for s in pool:
+            if s["duration_s"] + 0.05 < req_s:
+                continue
+            if min_width > 0 and int(s.get("width", 1920)) < min_width:
+                continue
+            if s["mean_luma"] < min_luma:
+                continue
+            if avoid_lip_flap and s["lip_flap_risk"]:
+                continue
+            src = s["source_path"]
+            # Penalize overlap with already chosen cuts
+            overlap = any(
+                min(s["end_ms"], ub) - max(s["start_ms"], ua) > 200
+                for ua, ub in used_windows.get(src, [])
+            )
+            score = 1.0 - abs(s["motion_score"] - target_e)
+            if not s["has_speech"]:
+                score += 0.25
+            if overlap:
+                score -= 2.5
+            if hint and hint in Path(src).stem.lower():
+                score += 0.45
+            if pref_dir and pref_dir != "static" and s["motion_dir"] == pref_dir:
+                score += 0.22
+            if score > best_score:
+                best_score = score
+                best_shot = s
+
+        if best_shot is None and pool:
+            best_shot = max(pool, key=lambda x: x["duration_s"])
+        assert best_shot is not None, "shot_index cannot be empty"
+
+        # Leave small head margin away from exact scene-cut transition
+        head_pad = min(200, max(0, (best_shot["end_ms"] - best_shot["start_ms"] - req_ms) // 3))
+        chosen_ss = best_shot["start_ms"] + head_pad
+        used_windows.setdefault(best_shot["source_path"], []).append((chosen_ss, chosen_ss + req_ms))
+        prev_dir = best_shot["motion_dir"]
+        selected.append({
+            "source_path": best_shot["source_path"],
+            "source_start_ms": chosen_ss,
+            "duration_s": req_s,
+            "motion_score": best_shot["motion_score"],
+            "motion_dir": best_shot["motion_dir"],
+        })
+    return selected
+
+
+def apply_cinema_look(
+    in_mp4: Path,
+    out_mp4: Path,
+    *,
+    look: str = "nolan_imax",
+    scope_239: bool = False,
+    grain: float = 0.0,
+    crf: int = 18,
+    preset: str = "medium",
+    width: int = 1920,
+    height: int = 1080,
+) -> Path:
+    """Apply a unified cinema color preset, optional 2.39:1 scope matte, and light film grain."""
+    in_mp4, out_mp4 = Path(in_mp4), Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    filters = [CINEMA_LOOKS.get(look, CINEMA_LOOKS["nolan_imax"])]
+    if grain > 0.0:
+        strength = max(1, min(12, int(round(grain * 8))))
+        filters.append(f"noise=alls={strength}:allf=t")
+    if scope_239:
+        bar_h = max(2, int(round((height - width / 2.39) * 0.5)) & ~1)
+        filters.append(f"drawbox=x=0:y=0:w={width}:h={bar_h}:color=black@1:t=fill")
+        filters.append(f"drawbox=x=0:y={height - bar_h}:w={width}:h={bar_h}:color=black@1:t=fill")
+    filters.append("format=yuv420p")
+
+    tmp = out_mp4.with_name(out_mp4.name + ".part.mp4")
+    cmd = [
+        find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+        "-i", str(in_mp4),
+        "-vf", ",".join(filters),
+        "-c:v", "libx264", "-crf", str(crf), "-preset", preset, "-bf", "0", "-pix_fmt", "yuv420p",
+        "-c:a", "copy", "-movflags", "+faststart", "-f", "mp4", str(tmp),
+    ]
+    res = run_tool(cmd)
+    if res.returncode != 0:
+        raise RuntimeError(f"apply_cinema_look failed: {res.stderr.strip()[-300:]}")
+    tmp.replace(out_mp4)
+    return out_mp4
+
+
+def _render_source_slice(src_path: Path, start_ms: int, target_samples: int, sample_rate: int, gain_db: float, fade_ms: int) -> np.ndarray:
+    dur_s = target_samples / float(sample_rate)
+    with tempfile.TemporaryDirectory(prefix="ame_src_") as tmp:
+        w = Path(tmp) / "slice.wav"
+        af = f"loudnorm=I=-16:TP=-1.5:LRA=11,volume={gain_db:+.2f}dB"
+        cmd = [
+            find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+            "-ss", f"{start_ms / 1000.0:.3f}", "-t", f"{dur_s + 0.15:.3f}",
+            "-i", str(src_path), "-vn", "-ar", str(sample_rate), "-ac", "2",
+            "-af", af, "-c:a", "pcm_s16le", str(w),
+        ]
+        res = run_tool(cmd)
+        if res.returncode != 0 or not w.is_file():
+            return np.zeros((target_samples, 2), dtype=np.float32)
+        arr, _ = _read_wav_stereo_f32(w)
+    if len(arr) < target_samples:
+        arr = np.vstack([arr, np.zeros((target_samples - len(arr), 2), dtype=np.float32)])
+    else:
+        arr = arr[:target_samples]
+    fn = min(int(round(fade_ms * sample_rate / 1000)), target_samples // 4)
+    if fn > 0:
+        arr[:fn] *= np.linspace(0.0, 1.0, fn, dtype=np.float32)[:, None]
+        arr[-fn:] *= np.linspace(1.0, 0.0, fn, dtype=np.float32)[:, None]
+    return arr
+
+
+def assemble_tribute_stems(
+    timeline: Timeline,
+    out_dir: Path,
+    *,
+    music_path: Path,
+    sfx_events: list[tuple[float, Path | str, float]] | None = None,
+    sample_rate: int = 24000,
+    music_source_db: float = -18.0,
+    music_montage_db: float = -3.0,
+    music_pause_db: float = -6.0,
+    ramp_ms: int = 220,
+) -> dict[str, Any]:
+    """Build 3 sample-exact synced audio stems (dialogue, music, sfx) plus combined master mix."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fps = timeline.fps
+    total_samples = int(round_half_up(Fraction(timeline.total_frames) * sample_rate / fps))
+
+    dialogue_stem = np.zeros((total_samples, 2), dtype=np.float32)
+    env_gain = np.full(total_samples, 10.0 ** (music_montage_db / 20.0), dtype=np.float32)
+    ramp_n = max(1, int(round(ramp_ms * sample_rate / 1000)))
+
+    i = 0
+    while i < len(timeline.clips):
+        c = timeline.clips[i]
+        mode = (c.audio_mode or "source").lower()
+        s0 = int(round_half_up(Fraction(c.start_frame) * sample_rate / fps))
+        if mode == "pause_ambient":
+            s1 = int(round_half_up(Fraction(c.end_frame) * sample_rate / fps))
+            env_gain[s0:s1] = 10.0 ** (music_pause_db / 20.0)
+            i += 1
+        elif mode == "montage":
+            s1 = int(round_half_up(Fraction(c.end_frame) * sample_rate / fps))
+            env_gain[s0:s1] = 10.0 ** (music_montage_db / 20.0)
+            i += 1
+        else:
+            # Merge contiguous L-Cut / J-Cut source spans sharing audio source
+            a_src = c.audio_source_path or c.source_path
+            base_ss = int(c.audio_source_start_ms if c.audio_source_start_ms is not None else c.source_start_ms)
+            j = i + 1
+            exp_ss = base_ss + int(round_half_up(Fraction(c.frames) * 1000 / fps))
+            while j < len(timeline.clips):
+                nx = timeline.clips[j]
+                if (nx.audio_mode or "source").lower() != "source":
+                    break
+                nsrc = nx.audio_source_path or nx.source_path
+                nss = int(nx.audio_source_start_ms if nx.audio_source_start_ms is not None else nx.source_start_ms)
+                if nsrc != a_src or abs(nss - exp_ss) > 60:
+                    break
+                exp_ss += int(round_half_up(Fraction(nx.frames) * 1000 / fps))
+                j += 1
+            s1 = int(round_half_up(Fraction(timeline.clips[j - 1].end_frame) * sample_rate / fps))
+            if a_src and Path(a_src).is_file():
+                dialogue_stem[s0:s1] = _render_source_slice(Path(a_src), base_ss, s1 - s0, sample_rate, c.audio_gain_db, 40)
+            env_gain[s0:s1] = 10.0 ** (music_source_db / 20.0)
+            i = j
+
+    # Smooth cosine-ish moving-average envelope ramp so ducking feels buttery
+    kernel = np.hanning(ramp_n * 2)
+    kernel /= np.sum(kernel)
+    smooth_env = np.convolve(env_gain, kernel, mode="same").astype(np.float32)
+
+    music_arr, _ = _read_wav_stereo_f32(Path(music_path))
+    if len(music_arr) < total_samples:
+        music_arr = np.vstack([music_arr, np.zeros((total_samples - len(music_arr), 2), dtype=np.float32)])
+    music_stem = music_arr[:total_samples] * smooth_env[:, None]
+
+    sfx_stem = np.zeros((total_samples, 2), dtype=np.float32)
+    for t_s, sfx_file, db in sfx_events or []:
+        sp = Path(sfx_file)
+        if not sp.is_file():
+            continue
+        s_arr, _ = _read_wav_stereo_f32(sp)
+        lin = 10.0 ** (float(db) / 20.0)
+        i0 = max(0, int(round(t_s * sample_rate)))
+        take = min(len(s_arr), total_samples - i0)
+        if take > 0:
+            sfx_stem[i0 : i0 + take] += s_arr[:take] * lin
+
+    master_mix = dialogue_stem + music_stem + sfx_stem
+    peak = float(np.max(np.abs(master_mix))) if total_samples else 0.0
+    if peak > 0.92:
+        master_mix *= 0.90 / peak
+
+    p_dial = out_dir / "01_stem_dialogue.wav"
+    p_mus = out_dir / "02_stem_music.wav"
+    p_sfx = out_dir / "03_stem_sfx.wav"
+    p_mix = out_dir / "master_mix.wav"
+    _write_wav_stereo_s16(p_dial, dialogue_stem, sample_rate)
+    _write_wav_stereo_s16(p_mus, music_stem, sample_rate)
+    _write_wav_stereo_s16(p_sfx, sfx_stem, sample_rate)
+    _write_wav_stereo_s16(p_mix, master_mix, sample_rate)
+
+    return {
+        "total_samples": total_samples,
+        "dialogue_stem": str(p_dial),
+        "music_stem": str(p_mus),
+        "sfx_stem": str(p_sfx),
+        "master_mix": str(p_mix),
+    }
+
+
+def export_capcut_pack(
+    timeline: Timeline,
+    out_dir: Path,
+    pack_dir: Path,
+    *,
+    music_path: Path,
+    sfx_events: list[tuple[float, Path | str, float]] | None = None,
+    look: str = "nolan_imax",
+    scope_239: bool = True,
+    grain: float = 0.0,
+    settings: RenderSettings | None = None,
+    workers: int = 6,
+) -> dict[str, Any]:
+    """Render and package numbered frame-exact video clips + 3 synced WAV stems ready for CapCut PC drag-and-drop."""
+    out_dir, pack_dir = Path(out_dir), Path(pack_dir)
+    pack_dir.mkdir(parents=True, exist_ok=True)
+    if settings is None:
+        settings = RenderSettings(fps=timeline.fps, width=timeline.width, height=timeline.height, crf=18, preset="medium")
+
+    render_timeline(timeline, out_dir, settings, workers=workers)
+    concat_master(timeline, out_dir, settings)
+
+    stems = assemble_tribute_stems(timeline, pack_dir / "audio_stems", music_path=music_path, sfx_events=sfx_events)
+
+    clips_pack_dir = pack_dir / "video_clips"
+    clips_pack_dir.mkdir(parents=True, exist_ok=True)
+    edl_rows: list[dict[str, Any]] = []
+    src_clips_dir = out_dir / "clips"
+    for clip in timeline.clips:
+        src_clip = src_clips_dir / clip.filename
+        dst_clip = clips_pack_dir / clip.filename
+        if look or scope_239 or grain > 0:
+            apply_cinema_look(
+                src_clip, dst_clip, look=look, scope_239=scope_239, grain=grain,
+                crf=settings.crf, preset=settings.preset, width=settings.width, height=settings.height,
+            )
+        else:
+            shutil.copy2(src_clip, dst_clip)
+        edl_rows.append({
+            "clip_id": clip.clip_id,
+            "file": clip.filename,
+            "chapter": clip.chapter,
+            "start_s": round(float(Fraction(clip.start_frame) / timeline.fps), 3),
+            "end_s": round(float(Fraction(clip.end_frame) / timeline.fps), 3),
+            "audio_mode": clip.audio_mode,
+            "film": clip.film,
+        })
+
+    graded_video = pack_dir / "tribute_video_graded.mp4"
+    apply_cinema_look(
+        out_dir / "master_video.mp4", graded_video,
+        look=look, scope_239=scope_239, grain=grain,
+        crf=settings.crf, preset=settings.preset, width=settings.width, height=settings.height,
+    )
+    preview_mp4 = pack_dir / "tribute_preview_85pct.mp4"
+    mux_voice(graded_video, Path(stems["master_mix"]), preview_mp4)
+
+    (pack_dir / "capcut_edl.json").write_text(json.dumps(edl_rows, indent=2), encoding="utf-8")
+    guide = (
+        "# CAPCUT PC IMPORT PACK\n\n"
+        f"- **Preview full:** `{preview_mp4.name}` ({len(timeline.clips)} clips, {timeline.total_frames} frames @ {timeline.fps}fps)\n"
+        "- **Cach mo chinh nốt ~15% trong CapCut PC:**\n"
+        "  1. Keo toan bo file trong `video_clips/` theo thu tu vao **Video Track 1** (bat dau tai `00:00:00`).\n"
+        "  2. Keo 3 file trong `audio_stems/` (`01_stem_dialogue.wav`, `02_stem_music.wav`, `03_stem_sfx.wav`) vao **3 Audio Track doc lap**, cung neo tai `00:00:00`.\n"
+        "  3. Bat keyframe / cat thay truc tiep bat ky shot nao ban muon ma khong lam lech nhac hay thoai!\n"
+    )
+    (pack_dir / "CAPCUT_IMPORT_GUIDE.md").write_text(guide, encoding="utf-8")
+
+    return {
+        "preview_mp4": str(preview_mp4),
+        "video_clips_dir": str(clips_pack_dir),
+        "audio_stems": stems,
+        "edl_json": str(pack_dir / "capcut_edl.json"),
+    }

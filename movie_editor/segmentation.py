@@ -32,6 +32,8 @@ class SegmentationConfig:
     pref_high_ms: int = 4500
     snap_window_ms: int = 450
     sentence_cut_cost: float = 0.0
+    start_cut_cost: float | None = None
+    start_lead_ms: int = 80  # positive = cut slightly before speech; negative (e.g. -200) = delay cut after speech starts
     clause_cut_cost: float | None = None
     pause_cut_cost: float | None = None
     pause_min_ms: int = 250
@@ -71,7 +73,7 @@ def build_cut_costs(total_frames: int, cues: list[Cue], fps: Fraction, config: S
                 if value < costs[frame]:
                     costs[frame] = value
 
-    for cue in cues:
+    for idx, cue in enumerate(cues):
         if cue.ends_sentence:
             end_base = config.sentence_cut_cost
         elif config.clause_cut_cost is not None and _ends_clause(cue.text):
@@ -79,7 +81,15 @@ def build_cut_costs(total_frames: int, cues: list[Cue], fps: Fraction, config: S
         else:
             end_base = config.line_cut_cost
         apply(ms_to_frame(cue.end_ms, fps), end_base)
-        apply(ms_to_frame(cue.start_ms, fps), config.line_cut_cost)
+        prev = cues[idx - 1] if idx > 0 else None
+        is_new_turn = prev is None or prev.ends_sentence or (cue.start_ms - prev.end_ms >= config.pause_min_ms)
+        if config.start_cut_cost is not None and is_new_turn:
+            start_pt = max(0, cue.start_ms - config.start_lead_ms)
+            if config.start_lead_ms < 0 and cue.end_ms > cue.start_ms:
+                start_pt = min(cue.end_ms, start_pt)
+            apply(ms_to_frame(start_pt, fps), config.start_cut_cost)
+        else:
+            apply(ms_to_frame(cue.start_ms, fps), config.line_cut_cost)
 
     if config.pause_cut_cost is not None:
         for a, b in zip(cues, cues[1:]):

@@ -1,0 +1,202 @@
+=== part_00_hook ===
+  [SRC    0.36 ->    3.26] (interstellar_dylan_thomas) Do not go gentle into that good night.
+  [SRC    4.42 ->    8.06] (interstellar_dylan_thomas) Old age you should burn and rave at close of day.
+  [SRC    9.60 ->   14.18] (interstellar_dylan_thomas) Rage, rage, against the dying of the light.
+  [NAR   19.00 ->   24.66] For nearly twenty years inside Christopher Nolan's cinema, Sir Michael Caine was rarely the face
+  [NAR   24.66 ->   30.86] centered on the poster, nor the hero wielding the spotlight. Yet, time and again, he was the
+  [NAR   30.86 ->   33.96] quiet heartbeat holding those impossible worlds together.
+  [NAR   34.62 ->   39.70] Whether guiding a broken billionaire out of ashes, launching humanity toward the stars,
+  [NAR   40.34 ->   46.28] or standing silently inside, a sunlit dream, a single glance from Cain, carried more weight
+  [NAR   46.28 ->   47.60] than an hour of exposition.
+  [NAR   48.51 ->   54.95] Now following his passing at 93, five unforgettable stories reveal why his voice will never leave
+  [NAR   54.95 ->   55.24] us.
+=== part_01_batman ===
+  [NAR    0.00 ->    8.60] Every superhero myth needs spectacle, armored silhouettes collapsing bridges, and villains pushing an entire city toward chaos.
+  [NAR    9.62 ->   18.32] Yet Christopher Nolan understood from day one that Batman begins would feel weightless unless one voice inside Wayne Manor sounded undeniably real.
+  [NAR   18.80 ->   25.22] When Nolan finished the screenplay, he did not send it through a studio courier or wait on an agency call.
+  [NAR   25.22 ->   35.68] On a quiet Sunday morning, he drove out unannounced to Michael Caine's countryside home, rang the doorbell, and waited in the kitchen while Caine turned every page.
+  [SRC   36.38 ->   45.53] (caine_nolan_batman_interview) Nobody was quite aware, because I'm a coach of a novel, and I'm a home on a Sunday morning,
+  [SRC   45.53 ->   48.91] (caine_nolan_batman_interview) and the doorbell goes, and Chris of a novel is standing there.
+  [SRC   49.05 ->   52.05] (caine_nolan_batman_interview) He said, I'm making a movie, I'd like you to be in it.
+  [SRC   52.05 ->   56.23] (caine_nolan_batman_interview) And I said, oh, yeah, what a, he had made very good, small view of movies, like in Sunday,
+  [SRC   56.45 ->   59.41] (caine_nolan_batman_interview) a very good, small thrill, so I thought, well, I'd love to be in one of them, that'd be great.
+  [SRC   59.90 ->   62.52] (caine_nolan_batman_interview) I said, what's he called? He said, Batman begins.
+  [NAR   63.38 ->   68.72] Kane had joked that he was far too old to wear the cape, assuming at 70 that Hollywood
+  [NAR   68.72 ->   74.78] had only called with a footnote. Yet Nolan promised him something infinitely rarer, not
+  [NAR   74.78 ->   80.03] a servant handing out teacups, but the surrogate father keeping Bruce Wayne's soul alive.
+  [NAR   80.59 ->   86.02] Instead of playing Alfred Pennyworth as frail aristocracy, Kane reached back to his own youth
+  [NAR   86.02 ->   92.30] in the British Army during the 1950s. He shaped Alfred's calm diction and unyielding posture
+  [NAR   92.30 ->   98.69] after a strict British officer he once served under. A quiet warrior who stood beside young men
+  [NAR   98.69 ->  103.75] under fire, without ever flinching. Notice what happens when Wayne Manor burns to black
+  [NAR  103.75 ->  113.08] and timbers, and Bruce collapses under guilt. Nolan steps back, lets the smoke clear, and
+  [SRC  113.40 ->  114.78] (batman_why_we_fall) Why do we force her?
+  [SRC  117.80 ->  120.82] (batman_why_we_fall) So that we could look to pick ourselves up.
+  [SRC  123.65 ->  125.43] (batman_why_we_fall) Just give it up on me.
+  [SRC  127.83 ->  128.51] (batman_why_we_fall) Never.
+  [NAR  129.25 ->  134.33] In 2008's The Dark Knight, Nolan trusted Kane with an even harder truth.
+  [NAR  135.01 ->  141.01] As Gotham spirals under a villain, nobody can bargain with, it is Alfred, over quiet morning coffee.
+  [NAR  142.03 ->  146.03] Who steps past Bruce's obsession with a haunting parable from his own past,
+  [NAR  146.75 ->  150.33] reminding us that some forces of chaos simply cannot be reasoned with.
+  [SRC  151.25 ->  158.56] (tdk_tangerine_alfred) So I still, well, because he thought it was good sport, because some men aren't looking for anything logical, like money.
+  [SRC  159.28 ->  163.29] (tdk_tangerine_alfred) They can't be bullied, reasoned, or negotiated with.
+  [SRC  164.01 ->  166.81] (tdk_tangerine_alfred) Some men just want to watch the wild burn.
+  [NAR  167.12 ->  172.81] Four years later in the Dark Knight Rises, that same love forces Alfred to commit the bravest
+  [NAR  172.81 ->  174.54] act of all, walking away.
+  [NAR  175.56 ->  180.28] Watching Bruce prepare to march back into battle on a broken body, the man who promised
+  [NAR  180.28 ->  183.47] never to abandon him, refuses to enable his death.
+  [SRC  184.06 ->  186.16] (tdkr_alfred_leaves_bruce) I've sold you. I've set your bounds.
+  [SRC  186.84 ->  190.92] (tdkr_alfred_leaves_bruce) But I won't bury you. I've buried enough members of the Wayne family.
+  [SRC  192.04 ->  192.86] (tdkr_alfred_leaves_bruce) You leave me?
+  [SRC  193.14 ->  197.14] (tdkr_alfred_leaves_bruce) But it might also mean saving your life.
+  [SRC  198.42 ->  201.34] (tdkr_alfred_leaves_bruce) And that is more important.
+  [SRC  206.14 ->  207.34] (tdkr_alfred_leaves_bruce) Goodbye, Alfred.
+  [NAR  213.50 ->  218.86] Kane never once begged the camera for pity. Whether standing broken before Thomas and Martha
+  [NAR  218.86 ->  225.24] Wayne's a headstones, or spotting Bruce across a sunlit cafe table on the banks of the Arno
+  [NAR  225.24 ->  232.22] in Florence, his genius lived entirely in restraint. No triumphal speech, only a quiet nod, a glass
+  [NAR  232.22 ->  236.62] raised in peace, and the grace of a father whose long watch had finally ended.
+=== part_02_interstellar ===
+  [NAR    0.00 ->    5.82] If Alfred spent three films guarding a single man's conscience, Christopher Nolan asked Michael
+  [NAR    5.82 ->   13.06] Caine to carry an infinitely heavier burden in 2014. In Interstellar, Earth is slowly suffocating
+  [NAR   13.06 ->   19.58] beneath blight and choking walls of dust. Caine plays Professor John Brand, the brilliant physicist
+  [NAR   19.58 ->   26.48] leading NASA. The grandfatherly architect promising humanity a future among distant stars.
+  [NAR   27.20 ->   33.06] Watch how Nolan introduces Brand's grand urgency. Before Cooper ever climbs toward orbit,
+  [NAR   33.66 ->   38.68] Caine frames humanity's extinction not with panic, but with cold heartbreaking clarity.
+  [SRC   40.40 ->   42.53] (interstellar_brand_plan_a) We're not meant to save the world.
+  [SRC   43.38 ->   44.23] (interstellar_brand_plan_a) We're meant to leave it.
+  [SRC   50.13 ->   50.66] (interstellar_brand_plan_a) Rangers.
+  [SRC   51.48 ->   54.98] (interstellar_brand_plan_a) The last components of our one versatile ship in orbit,
+  [SRC   55.62 ->   57.80] (interstellar_brand_plan_a) the Endurance, our final expedition.
+  [SRC   58.95 ->   62.23] (interstellar_brand_plan_a) You sent people out there looking for a new home?
+  [NAR   62.38 ->   68.23] To bind those astronauts together across unimaginable distance, Nolan reached back to Dylan Thomas'
+  [NAR   68.53 ->   75.53] 1947 poem, Do Not Go Gentle Into That Good Night. Most actors might thunder those verses
+  [NAR   75.53 ->   81.66] over roaring rocket engines. Kane does the exact opposite. Listen closely as his voice threads
+  [NAR   81.66 ->   88.42] across launch pads, spinning rings over Saturn, and empty silence, measured weary, as if begging
+  [NAR   88.42 ->   89.88] time itself to hold on.
+  [SRC   90.86 ->   93.76] (interstellar_dylan_thomas) Do not go gentle into that good night.
+  [SRC   94.92 ->   98.56] (interstellar_dylan_thomas) Old age you should burn and rave at close of day.
+  [SRC  100.10 ->  104.68] (interstellar_dylan_thomas) Rage, rage, against the dying of the light.
+  [SRC  106.12 ->  109.56] (interstellar_dylan_thomas) Though wise men at their end, no dark is right
+  [SRC  109.56 ->  116.62] (interstellar_dylan_thomas) because their words had fault, no lightning, they do not go gentle into that good night.
+  [SRC  117.70 ->  121.68] (interstellar_dylan_thomas) Rage, rage, against the dying of the light.
+  [NAR  126.50 ->  129.52] Yet what makes Professor Bran so haunting is not triumph.
+  [NAR  130.52 ->  135.96] It is remorse. For decades, Bran knew his gravity equation could never be solved from Earth,
+  [NAR  136.32 ->  139.28] without impossible data trapped inside a black hole.
+  [NAR  139.78 ->  144.22] He sent his own daughter out into empty space, knowing she would never return.
+  [NAR  145.14 ->  148.50] Chasing a rescue mission he privately understood could never happen.
+  [NAR  148.92 ->  152.84] When his frail body finally gives out on a hospital bed beside Murph,
+  [NAR  152.84 ->  159.58] Cain strips away every layer of academic stature until nothing remains except an old man begging for
+  [NAR  159.58 ->  160.22] absolution.
+  [SRC  161.07 ->  163.07] (interstellar_brand_confession) Let your brother...
+  [SRC  166.03 ->  167.22] (interstellar_brand_confession) We'll come back.
+  [SRC  168.03 ->  169.28] (interstellar_brand_confession) I do, Professor.
+  [SRC  170.75 ->  172.41] (interstellar_brand_confession) If me, perc?
+  [SRC  173.07 ->  174.90] (interstellar_brand_confession) There's nothing to forgive.
+  [NAR  182.88 ->  189.59] When Sir Michael Caine passed away in December 2026, his interstellar co-star Tofer Grace shared
+  [NAR  189.59 ->  196.13] that exact Dylan Thomas poem in his memory. One quiet stanza had grown far beyond science fiction.
+  [NAR  197.16 ->  202.96] It had become the rhythm through which millions of moviegoers remember an actor who never surrendered
+  [NAR  202.96 ->  204.24] gracefully to silence.
+=== part_03_inception ===
+  [NAR    0.00 ->    7.48] Not every iconic Michael Caine moment inside Christopher Nolan's filmography book relies on tears or cosmic sacrifice.
+  [NAR    8.30 ->   12.10] Sometimes his greatest contribution was crisp, grounded clarity,
+  [NAR   12.54 ->   16.50] plus one quiet detail behind the scenes that settled a decade of heated debate.
+  [NAR   17.24 ->   23.12] In 2010's Inception, Caine plays Professor Stephen Miles, Dom Cobb's longtime mentor,
+  [NAR   23.94 ->   29.74] and father-in-law, a calm academic tethered firmly to waking life while everyone else dives headlong
+  [NAR   29.74 ->   32.02] into folding architecture inside dreams.
+  [SRC   32.95 ->   34.53] (inception_miles_cobb_paris) Come back to reality, Tom.
+  [SRC   36.47 ->   37.95] (inception_miles_cobb_paris) Please. Reality.
+  [SRC   39.77 ->   45.41] (inception_miles_cobb_paris) Those kids, your grandchildren, they're waiting for their father to come back home. That's their reality.
+  [NAR   46.25 ->   51.91] Yet off-camera, even Kane himself walked straight into Nolan's puzzle box and promptly lost his
+  [NAR   51.91 ->   58.27] bearings. Years later, standing on stage in London, at a film four-summer screen event in 2018,
+  [NAR   58.99 ->   64.49] Kane laughed and confessed what happened the morning he first read the Inception script,
+  [NAR   64.97 ->   68.83] revealing the private lifeline Christopher Nolan handed him alone.
+  [SRC   70.32 ->   73.52] (caine_inception_qa_2018) And I said to him, I said, I don't understand where the dream is.
+  [SRC   73.66 ->   75.68] (caine_inception_qa_2018) He said, you've got this attitude, you can see it for a minute.
+  [SRC   76.54 ->   78.62] (caine_inception_qa_2018) I said, I don't understand where the dream is.
+  [SRC   79.08 ->   81.00] (caine_inception_qa_2018) When is it the dream and when is it reality?
+  [SRC   82.10 ->   85.54] (caine_inception_qa_2018) He said, well, when you're in the street, it's reality.
+  [SRC   87.02 ->   92.36] (caine_inception_qa_2018) So get that. If I'm in it, it's reality. If I'm not in it, it's a dream.
+  [SRC   93.20 ->   95.24] (caine_inception_qa_2018) And it's been a dream for me. Thank you.
+  [NAR  100.00 ->  105.76] Pause for a second and realize what that secret instruction changes in Inception's final 90 seconds.
+  [NAR  106.54 ->  112.92] For over a decade, audiences stared at the spinning metal top on Cobb's wooden table, debating whether
+  [NAR  112.92 ->  119.34] it would wobble cleanly off-screen or keep spinning forever inside limbo, yet standing right there
+  [NAR  119.34 ->  124.74] at Los Angeles Customs, and waiting silently beside Cobb's two children in the Garden Sun
+  [NAR  124.74 ->  131.38] is Michael Caine as Stephen Miles. By Christopher Nolan's own explicit rule to his friend, Caine's
+  [NAR  131.38 ->  136.46] calm presence on screen carried only one verdict. Dom Cobb was finally home.
+  [SRC  137.88 ->  138.71] (inception_ending_airport_home) Welcome home, Mr. Cub.
+  [SRC  140.04 ->  140.59] (inception_ending_airport_home) Thank you, sir.
+  [SRC  142.65 ->  149.37] (inception_ending_airport_home) Look who's here.
+=== part_04_prestige ===
+  [NAR    0.00 ->    5.84] Before dreaming towers, deep space, or Gotham's rooftops, Christopher Nolan and Michael Caine
+  [NAR    5.84 ->   12.32] stepped inside a smaller, sharper story about craft and obsession, the prestige in 2006.
+  [NAR   13.14 ->   19.30] Here Caine plays John Cutter, the veteran illusion engineer, building hidden trap doors and mirrors
+  [NAR   19.30 ->   25.28] backstage, while two young rivals tear each other's lives apart for applause. Cutter is warm,
+  [NAR   25.28 ->   31.12] sharp-eyed and unblinking. The rare elder in the theatre who genuinely loves the wonder of an honest
+  [NAR   31.12 ->   37.88] trick yet refuses to mistake spectacle for human decency. And from the opening frame, Nolan hands
+  [NAR   37.88 ->   43.76] the microphone straight to Caine to explain the architecture of every movie they would ever make
+  [NAR   43.76 ->   44.24] together.
+  [SRC   44.88 ->   48.38] (prestige_three_acts_cutter) Every magic trick consists of three parts or acts.
+  [SRC   49.59 ->   51.98] (prestige_three_acts_cutter) The first part is called the pledge.
+  [SRC   53.09 ->   54.95] (prestige_three_acts_cutter) The magician shows you something ordinary,
+  [SRC   55.95 ->   58.45] (prestige_three_acts_cutter) a deck of cards, a bird or a man.
+  [SRC   59.38 ->   60.90] (prestige_three_acts_cutter) But you wouldn't clap yet,
+  [SRC   61.94 ->   65.09] (prestige_three_acts_cutter) because making something disappear isn't enough.
+  [SRC   66.39 ->   68.97] (prestige_three_acts_cutter) You have to bring it back.
+  [SRC   70.89 ->   74.47] (prestige_three_acts_cutter) That's why every magic trick has a third act.
+  [SRC   75.23 ->   76.33] (prestige_three_acts_cutter) The hardest part.
+  [SRC   77.11 ->   80.22] (prestige_three_acts_cutter) The part we call the prestige.
+  [NAR   84.88 ->   90.67] Sharing a stage with Michael Kane left a lifelong mark on every younger actor fortunate enough
+  [NAR   90.67 ->   95.11] to catch his eye between takes, remembering him in December 2026.
+  [NAR   95.88 ->  101.53] The prestige co-star Hugh Jackman admitted that standing opposite Kane, meant fighting
+  [NAR  101.53 ->  107.64] simply to stay inside your own character, because watching how effortlessly Kane listened, reacted,
+  [NAR  108.42 ->  111.97] and commanded every syllable could disarm even seasoned performers.
+  [NAR  111.97 ->  118.11] When tragedy finally closes in on Angier's madness, it is Cutter who speaks the bitter truth.
+  [SRC  119.21 ->  120.89] (prestige_cutter_angier_talk) You went off way around the world.
+  [SRC  122.85 ->  124.67] (prestige_cutter_angier_talk) You spent that fortune.
+  [SRC  128.13 ->  128.97] (prestige_cutter_angier_talk) You did terrible things.
+  [SRC  130.41 ->  132.95] (prestige_cutter_angier_talk) Really terrible things, Robert.
+  [SRC  134.95 ->  136.77] (prestige_cutter_angier_talk) Been off for nothing.
+  [SRC  137.71 ->  139.05] (prestige_cutter_angier_talk) Nothing.
+=== part_05_tenet ===
+  [NAR    0.00 ->    6.06] eight films, nearly two full decades. Across almost every major chapter of Christopher Nolan's career
+  [NAR    6.06 ->   13.24] since 2005, audiences grew used to one quiet certainty. Sooner or later Sir Michael Kane would
+  [NAR   13.24 ->   19.90] step into frame, adjust his cufflinks, and steady the entire room. When Tenet arrived in 2020,
+  [NAR   20.62 ->   24.96] Kane appeared in only a single three-minute scene as Sir Michael Crosby,
+  [NAR   24.96 ->   31.92] a sharp-tonged British intelligence veteran dining in a wood-paneled London club. At first glance,
+  [NAR   32.32 ->   37.86] it played like a delightful wink to longtime fans. Cultured, razor-dry unmistakably Kane.
+  [SRC   38.50 ->   38.92] (tenet_crosby_lunch_goodbye) I'm assuming I'm on a budget.
+  [SRC   39.56 ->   41.30] (tenet_crosby_lunch_goodbye) Save the world, then we'll balance the books.
+  [SRC   42.68 ->   44.78] (tenet_crosby_lunch_goodbye) Can I recommend a tailor on the image?
+  [SRC   45.76 ->   47.58] (tenet_crosby_lunch_goodbye) You British don't have a monopoly on snobbery.
+  [SRC   47.88 ->   48.80] (tenet_crosby_lunch_goodbye) Well, not a monopoly.
+  [SRC   48.80 ->   51.22] (tenet_crosby_lunch_goodbye) More of a controller interest.
+  [SRC   52.64 ->   53.90] (tenet_crosby_lunch_goodbye) Can you backside up for me?
+  [SRC   54.68 ->   55.64] (tenet_crosby_lunch_goodbye) Certainly not.
+  [SRC   56.94 ->   57.60] (tenet_crosby_lunch_goodbye) Goodbye, Sir Michael.
+  [NAR   64.50 ->   70.98] Back in 2020, goodbye, Sir Michael sounded like nothing more than a polite parting line between two
+  [NAR   70.98 ->   77.88] spies finishing afternoon lunch. Today, knowing Tenet quietly marked Sir Michael Kane's final appearance
+  [NAR   77.88 ->   84.52] inside Christopher Nunn's sign cinema. Those three ordinary words ache like an unscripted epitaph.
+  [NAR   85.22 ->   89.92] Following Kane's passing at 93, Nolan shared a deeply personal tribute,
+  [NAR   89.92 ->   93.14] revealing the secret behind their 20-year partnership.
+  [NAR   94.40 ->  100.12] In eight films and thousands of setups together, Kane had never once asked for a second take.
+  [NAR  100.76 ->  105.14] Knowing Michael, Nolan wrote, was simply to bask in the glow of good fortune.
+  [NAR  105.98 ->  111.86] Even years earlier, as retirement crept closer, Kane had gently urged Nolan to go make a film
+  [NAR  111.86 ->  117.04] without him, preparing his friend for the day he could no longer step onto the sound stage.
+  [SRC  117.97 ->  120.39] (caine_nolan_tribute_archive) My real name is Maurice Mickelwhite, it's my father's name.
+  [SRC  120.65 ->  124.09] (caine_nolan_tribute_archive) That's why I kept it, and that's what was very special for me today,
+  [SRC  124.85 ->  126.71] (caine_nolan_tribute_archive) because it was my father's name that was said.
+  [SRC  127.15 ->  129.19] (caine_inception_qa_2018) And it's been a dream for me. Thank you.
+  [NAR  137.50 ->  141.24] He never needed the loudest monologue in the theater to command the room.
+  [NAR  142.24 ->  147.76] He only needed one honest glance, and a single sentence delivered like he meant every living
+  [NAR  147.76 ->  148.34] syllable.
+=== part_06_ending ===
+  [NAR    0.00 ->    5.88] For more than eight decades, from East London fish markets to the highest peaks of modern cinema,
+  [NAR    6.62 ->   11.22] Sir Michael Kane proved that greatness on screen is never measured by volume,
+  [NAR   11.70 ->   17.22] whether lifting a broken hero from the ashes, pleading with humanity not to surrender gently to
+  [NAR   17.22 ->   22.94] the dark, or standing quietly at the edge of a dream to tell us we are home. He lent every
+  [NAR   22.94 ->   25.22] impossible story a deeply human soul.
+  [SRC   26.07 ->   29.09] (batman_why_we_fall) So that we could look to pick ourselves up.
+  [SRC   29.53 ->   30.21] (batman_why_we_fall) Never.
+  [SRC   30.85 ->   35.43] (interstellar_dylan_thomas) Rage, rage, against the dying of the light.
+  [SRC   35.62 ->   40.96] (caine_inception_qa_2018) So get that. If I'm in it, it's reality. If I'm not in it, it's a dream.
+  [SRC   41.69 ->   42.35] (tenet_crosby_lunch_goodbye) Goodbye, Sir Michael.
+  [NAR   52.25 ->   56.15] Thank you for every unforgettable moment, Sir Michael. Rest easy.

@@ -24,7 +24,7 @@ from .media import is_image
 EMBEDDINGS_STAGE = "embeddings"
 FACES_STAGE = "faces"
 TEXT_STAGE = "text"
-TEXT_VERSION = "subs-v1+phash-v1+blank-v1"
+TEXT_VERSION = "subs-v1+phash-v1+blank-v2+green-v1"
 
 
 def perceptual_hash(img: np.ndarray) -> int:
@@ -56,16 +56,43 @@ def has_burned_subtitles(img: np.ndarray) -> bool:
     return bool(cols > 0.12 and rows.max() > 0.04 * band.shape[1])
 
 
+def is_greenscreen(img: np.ndarray) -> bool:
+    """Detect saturated chroma-key green screen overlays inside a frame."""
+    b, g, r = img[:, :, 0].astype(np.int16), img[:, :, 1].astype(np.int16), img[:, :, 2].astype(np.int16)
+    chroma = (g > 130) & ((g - np.maximum(r, b)) > 55)
+    if float(chroma.mean()) >= 0.03:
+        return True
+    h, w = img.shape[:2]
+    center = chroma[int(0.15 * h):int(0.85 * h), int(0.15 * w):int(0.85 * w)]
+    return center.size > 0 and float(center.mean()) >= 0.05
+
+
 def is_blank(img: np.ndarray) -> bool:
-    """Nearly featureless frame (grey/coloured card, fog, fade): very low contrast and almost no edges."""
+    """Nearly featureless, near-all-black/white, dark-gray transition, or chroma-key frame."""
+    if is_greenscreen(img):
+        return True
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    if float((gray < 28).mean()) >= 0.94 and float(gray.std()) < 12.0:
+        return True
+    if float((gray < 20).mean()) >= 0.92 or float((gray > 240).mean()) >= 0.92:
+        return True
     return float(gray.std()) < 9.0 and float(cv2.Laplacian(gray, cv2.CV_32F).var()) < 25.0
 
 
-# Zero-shot "title card / on-screen text" detection with the SigLIP embeddings that already exist.
-# Measured on trailers and film: pure title cards and intertitles score >= 0.04, real scenes <= 0.02.
-TITLE_CARD_PROBES = ["a title card with big letters", "text on a screen", "an intertitle with written words",
-                     "a caption with text over a picture", "a movie poster with a title"]
+# Zero-shot "title card / on-screen text / watermarked / modern chyron" detection with SigLIP embeddings.
+TITLE_CARD_PROBES = [
+    "a title card with big letters",
+    "text on a screen",
+    "an intertitle with written words",
+    "a caption with text over a picture",
+    "a movie poster with a title",
+    "a youtube subscribe end screen graphic with text",
+    "a bright colored graphic slide with large text",
+    "a dvd box advertisement with buy now text",
+    "a stock archive video with a large center text watermark across the image",
+    "a television news broadcast with a bright lower third text banner",
+    "a modern youtuber talking directly to a webcam in a gaming or studio room",
+]
 SCENE_REFERENCES = ["a scene from a movie with people", "a black and white film still of actors",
                     "people talking in a room"]
 TITLE_CARD_THRESHOLD = 0.035
@@ -174,13 +201,15 @@ photo_sidecar = source_sidecar
 
 def _infer_source_kind(path: str | Path, sidecar: dict) -> str:
     explicit = str(sidecar.get("kind") or "").lower().strip()
-    if explicit in ("film", "trailer", "newsreel", "interview", "clip", "photo"):
+    if explicit in ("film", "trailer", "newsreel", "interview", "clip", "photo", "stock"):
         return explicit
     if is_image(path):
         return "photo"
     stem = Path(path).stem.lower()
     if "newsreel" in stem:
         return "newsreel"
+    if any(tok in stem for tok in ("prelinger", "stock", "broll")):
+        return "stock"
     if any(tok in stem for tok in ("interview", "screen test", "behind the scenes", "press conference")):
         return "interview"
     if "trailer" in stem:

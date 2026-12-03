@@ -140,7 +140,7 @@ def test_web_ui_api_swap_lock_and_range_security(tmp_path):
 
         st, cfg = _http_json(f"{base}/api/config")
         assert st == 200
-        assert {m["name"] for m in cfg["modes"]} == {"top15", "review", "cinematic", "classic"}
+        assert {m["name"] for m in cfg["modes"]} == {"top15", "review", "cinematic", "classic", "doc_external", "memorial"}
         assert "cli" in cfg["vlm_providers"] and "gemini" in cfg["vlm_providers"]
 
         st, pdata = _http_json(f"{base}/api/project?" + urllib.parse.urlencode({"out": str(proj)}))

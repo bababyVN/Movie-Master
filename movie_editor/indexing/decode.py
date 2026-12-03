@@ -111,19 +111,21 @@ class FrameReader:
     def __iter__(self) -> Iterator[tuple[int, np.ndarray]]:
         attempts = [self.hwaccel] if self.hwaccel == "none" else [self.hwaccel, "none"]
         last_err = ""
+        produced_total = 0
         for hw in attempts:
             produced = 0
             gen = self._run(hw)
             try:
                 for item in gen:
                     produced += 1
+                    if produced <= produced_total:
+                        continue
+                    produced_total = produced
                     yield item
                 self.used_hwaccel = hw
                 return
             except _DecodeFailed as e:
                 last_err = str(e)
-                if produced:
-                    raise MediaToolError(f"decode failed mid-stream for {self.path}: {last_err}") from None
         raise MediaToolError(f"decode failed for {self.path}: {last_err}")
 
     def _run(self, hwaccel: str) -> Iterator[tuple[int, np.ndarray]]:
@@ -161,7 +163,7 @@ class FrameReader:
                     break
                 with cond:
                     while len(pts) <= n and not done[0]:
-                        cond.wait(5)
+                        cond.wait(20)
                     if len(pts) <= n:
                         raise _DecodeFailed("missing showinfo timestamp")
                     ts = pts[n]

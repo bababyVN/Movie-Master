@@ -1,0 +1,2554 @@
+[
+  {
+    "start_ms": 1140,
+    "end_ms": 1540,
+    "text": "MUSIC",
+    "words": [
+      {
+        "word": "MUSIC",
+        "start_ms": 1140,
+        "end_ms": 1540
+      }
+    ]
+  },
+  {
+    "start_ms": 9540,
+    "end_ms": 11120,
+    "text": "May I help you, sir?",
+    "words": [
+      {
+        "word": "May",
+        "start_ms": 9540,
+        "end_ms": 9940
+      },
+      {
+        "word": "I",
+        "start_ms": 9940,
+        "end_ms": 10340
+      },
+      {
+        "word": "help",
+        "start_ms": 10340,
+        "end_ms": 10600
+      },
+      {
+        "word": "you,",
+        "start_ms": 10600,
+        "end_ms": 10820
+      },
+      {
+        "word": "sir?",
+        "start_ms": 10960,
+        "end_ms": 11120
+      }
+    ]
+  },
+  {
+    "start_ms": 11740,
+    "end_ms": 12740,
+    "text": "I'm Mr. Crosby's lunch.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 11740,
+        "end_ms": 11920
+      },
+      {
+        "word": "Mr.",
+        "start_ms": 11920,
+        "end_ms": 12040
+      },
+      {
+        "word": "Crosby's",
+        "start_ms": 12240,
+        "end_ms": 12580
+      },
+      {
+        "word": "lunch.",
+        "start_ms": 12580,
+        "end_ms": 12740
+      }
+    ]
+  },
+  {
+    "start_ms": 13220,
+    "end_ms": 15560,
+    "text": "I presume you mean, sir, Michael Crosby's lunch.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 13220,
+        "end_ms": 13260
+      },
+      {
+        "word": "presume",
+        "start_ms": 13260,
+        "end_ms": 13440
+      },
+      {
+        "word": "you",
+        "start_ms": 13440,
+        "end_ms": 13740
+      },
+      {
+        "word": "mean,",
+        "start_ms": 13740,
+        "end_ms": 13920
+      },
+      {
+        "word": "sir,",
+        "start_ms": 14140,
+        "end_ms": 14260
+      },
+      {
+        "word": "Michael",
+        "start_ms": 14560,
+        "end_ms": 14720
+      },
+      {
+        "word": "Crosby's",
+        "start_ms": 14720,
+        "end_ms": 15360
+      },
+      {
+        "word": "lunch.",
+        "start_ms": 15360,
+        "end_ms": 15560
+      }
+    ]
+  },
+  {
+    "start_ms": 16220,
+    "end_ms": 16580,
+    "text": "Prisma, will I?",
+    "words": [
+      {
+        "word": "Prisma,",
+        "start_ms": 16220,
+        "end_ms": 16360
+      },
+      {
+        "word": "will",
+        "start_ms": 16440,
+        "end_ms": 16460
+      },
+      {
+        "word": "I?",
+        "start_ms": 16460,
+        "end_ms": 16580
+      }
+    ]
+  },
+  {
+    "start_ms": 17240,
+    "end_ms": 17980,
+    "text": "If you'll follow me.",
+    "words": [
+      {
+        "word": "If",
+        "start_ms": 17240,
+        "end_ms": 17440
+      },
+      {
+        "word": "you'll",
+        "start_ms": 17440,
+        "end_ms": 17540
+      },
+      {
+        "word": "follow",
+        "start_ms": 17540,
+        "end_ms": 17780
+      },
+      {
+        "word": "me.",
+        "start_ms": 17780,
+        "end_ms": 17980
+      }
+    ]
+  },
+  {
+    "start_ms": 22920,
+    "end_ms": 24500,
+    "text": "I thought I'd do it without you.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 22920,
+        "end_ms": 23320
+      },
+      {
+        "word": "thought",
+        "start_ms": 23320,
+        "end_ms": 23720
+      },
+      {
+        "word": "I'd",
+        "start_ms": 23720,
+        "end_ms": 23940
+      },
+      {
+        "word": "do",
+        "start_ms": 23940,
+        "end_ms": 23960
+      },
+      {
+        "word": "it",
+        "start_ms": 23960,
+        "end_ms": 24080
+      },
+      {
+        "word": "without",
+        "start_ms": 24080,
+        "end_ms": 24240
+      },
+      {
+        "word": "you.",
+        "start_ms": 24240,
+        "end_ms": 24500
+      }
+    ]
+  },
+  {
+    "start_ms": 25040,
+    "end_ms": 25600,
+    "text": "Hope you don't mind.",
+    "words": [
+      {
+        "word": "Hope",
+        "start_ms": 25040,
+        "end_ms": 25080
+      },
+      {
+        "word": "you",
+        "start_ms": 25080,
+        "end_ms": 25220
+      },
+      {
+        "word": "don't",
+        "start_ms": 25220,
+        "end_ms": 25460
+      },
+      {
+        "word": "mind.",
+        "start_ms": 25460,
+        "end_ms": 25600
+      }
+    ]
+  },
+  {
+    "start_ms": 26400,
+    "end_ms": 27180,
+    "text": "I'll catch you.",
+    "words": [
+      {
+        "word": "I'll",
+        "start_ms": 26400,
+        "end_ms": 26800
+      },
+      {
+        "word": "catch",
+        "start_ms": 26800,
+        "end_ms": 27000
+      },
+      {
+        "word": "you.",
+        "start_ms": 27000,
+        "end_ms": 27180
+      }
+    ]
+  },
+  {
+    "start_ms": 28560,
+    "end_ms": 29800,
+    "text": "Same for me, please.",
+    "words": [
+      {
+        "word": "Same",
+        "start_ms": 28560,
+        "end_ms": 29000
+      },
+      {
+        "word": "for",
+        "start_ms": 29000,
+        "end_ms": 29200
+      },
+      {
+        "word": "me,",
+        "start_ms": 29200,
+        "end_ms": 29380
+      },
+      {
+        "word": "please.",
+        "start_ms": 29440,
+        "end_ms": 29800
+      }
+    ]
+  },
+  {
+    "start_ms": 30020,
+    "end_ms": 31920,
+    "text": "I'll send the waiter, and I'll just pass on the order.",
+    "words": [
+      {
+        "word": "I'll",
+        "start_ms": 30020,
+        "end_ms": 30100
+      },
+      {
+        "word": "send",
+        "start_ms": 30100,
+        "end_ms": 30320
+      },
+      {
+        "word": "the",
+        "start_ms": 30320,
+        "end_ms": 30480
+      },
+      {
+        "word": "waiter,",
+        "start_ms": 30480,
+        "end_ms": 30640
+      },
+      {
+        "word": "and",
+        "start_ms": 30940,
+        "end_ms": 31000
+      },
+      {
+        "word": "I'll",
+        "start_ms": 31000,
+        "end_ms": 31100
+      },
+      {
+        "word": "just",
+        "start_ms": 31100,
+        "end_ms": 31220
+      },
+      {
+        "word": "pass",
+        "start_ms": 31220,
+        "end_ms": 31400
+      },
+      {
+        "word": "on",
+        "start_ms": 31400,
+        "end_ms": 31600
+      },
+      {
+        "word": "the",
+        "start_ms": 31600,
+        "end_ms": 31720
+      },
+      {
+        "word": "order.",
+        "start_ms": 31720,
+        "end_ms": 31920
+      }
+    ]
+  },
+  {
+    "start_ms": 33540,
+    "end_ms": 36520,
+    "text": "I gather you have an interest in a certain Russian national.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 33540,
+        "end_ms": 33980
+      },
+      {
+        "word": "gather",
+        "start_ms": 33980,
+        "end_ms": 34220
+      },
+      {
+        "word": "you",
+        "start_ms": 34220,
+        "end_ms": 34420
+      },
+      {
+        "word": "have",
+        "start_ms": 34420,
+        "end_ms": 34620
+      },
+      {
+        "word": "an",
+        "start_ms": 34620,
+        "end_ms": 34720
+      },
+      {
+        "word": "interest",
+        "start_ms": 34720,
+        "end_ms": 35040
+      },
+      {
+        "word": "in",
+        "start_ms": 35040,
+        "end_ms": 35360
+      },
+      {
+        "word": "a",
+        "start_ms": 35360,
+        "end_ms": 35460
+      },
+      {
+        "word": "certain",
+        "start_ms": 35460,
+        "end_ms": 35760
+      },
+      {
+        "word": "Russian",
+        "start_ms": 35760,
+        "end_ms": 36080
+      },
+      {
+        "word": "national.",
+        "start_ms": 36080,
+        "end_ms": 36520
+      }
+    ]
+  },
+  {
+    "start_ms": 36780,
+    "end_ms": 37300,
+    "text": "Anglo-Russian.",
+    "words": [
+      {
+        "word": "Anglo",
+        "start_ms": 36780,
+        "end_ms": 36920
+      },
+      {
+        "word": "-Russian.",
+        "start_ms": 36920,
+        "end_ms": 37300
+      }
+    ]
+  },
+  {
+    "start_ms": 38200,
+    "end_ms": 39300,
+    "text": "So I have to watch my step.",
+    "words": [
+      {
+        "word": "So",
+        "start_ms": 38200,
+        "end_ms": 38560
+      },
+      {
+        "word": "I",
+        "start_ms": 38560,
+        "end_ms": 38640
+      },
+      {
+        "word": "have",
+        "start_ms": 38640,
+        "end_ms": 38660
+      },
+      {
+        "word": "to",
+        "start_ms": 38660,
+        "end_ms": 38760
+      },
+      {
+        "word": "watch",
+        "start_ms": 38760,
+        "end_ms": 38880
+      },
+      {
+        "word": "my",
+        "start_ms": 38880,
+        "end_ms": 39060
+      },
+      {
+        "word": "step.",
+        "start_ms": 39060,
+        "end_ms": 39300
+      }
+    ]
+  },
+  {
+    "start_ms": 39760,
+    "end_ms": 42060,
+    "text": "Indeed, he's chapped into the intelligence services.",
+    "words": [
+      {
+        "word": "Indeed,",
+        "start_ms": 39760,
+        "end_ms": 39980
+      },
+      {
+        "word": "he's",
+        "start_ms": 40140,
+        "end_ms": 40220
+      },
+      {
+        "word": "chapped",
+        "start_ms": 40220,
+        "end_ms": 40500
+      },
+      {
+        "word": "into",
+        "start_ms": 40500,
+        "end_ms": 40740
+      },
+      {
+        "word": "the",
+        "start_ms": 40740,
+        "end_ms": 40980
+      },
+      {
+        "word": "intelligence",
+        "start_ms": 40980,
+        "end_ms": 41320
+      },
+      {
+        "word": "services.",
+        "start_ms": 41320,
+        "end_ms": 42060
+      }
+    ]
+  },
+  {
+    "start_ms": 42100,
+    "end_ms": 43880,
+    "text": "I've warned them he's feeding them rubbish,",
+    "words": [
+      {
+        "word": "I've",
+        "start_ms": 42100,
+        "end_ms": 42540
+      },
+      {
+        "word": "warned",
+        "start_ms": 42540,
+        "end_ms": 42740
+      },
+      {
+        "word": "them",
+        "start_ms": 42740,
+        "end_ms": 42900
+      },
+      {
+        "word": "he's",
+        "start_ms": 42900,
+        "end_ms": 43140
+      },
+      {
+        "word": "feeding",
+        "start_ms": 43140,
+        "end_ms": 43380
+      },
+      {
+        "word": "them",
+        "start_ms": 43380,
+        "end_ms": 43620
+      },
+      {
+        "word": "rubbish,",
+        "start_ms": 43620,
+        "end_ms": 43880
+      }
+    ]
+  },
+  {
+    "start_ms": 43880,
+    "end_ms": 46640,
+    "text": "but they don't seem to care.",
+    "words": [
+      {
+        "word": "but",
+        "start_ms": 43880,
+        "end_ms": 44280
+      },
+      {
+        "word": "they",
+        "start_ms": 44280,
+        "end_ms": 45880
+      },
+      {
+        "word": "don't",
+        "start_ms": 45880,
+        "end_ms": 46100
+      },
+      {
+        "word": "seem",
+        "start_ms": 46100,
+        "end_ms": 46260
+      },
+      {
+        "word": "to",
+        "start_ms": 46260,
+        "end_ms": 46420
+      },
+      {
+        "word": "care.",
+        "start_ms": 46420,
+        "end_ms": 46640
+      }
+    ]
+  },
+  {
+    "start_ms": 47260,
+    "end_ms": 47920,
+    "text": "Tell me about him.",
+    "words": [
+      {
+        "word": "Tell",
+        "start_ms": 47260,
+        "end_ms": 47480
+      },
+      {
+        "word": "me",
+        "start_ms": 47480,
+        "end_ms": 47600
+      },
+      {
+        "word": "about",
+        "start_ms": 47600,
+        "end_ms": 47800
+      },
+      {
+        "word": "him.",
+        "start_ms": 47800,
+        "end_ms": 47920
+      }
+    ]
+  },
+  {
+    "start_ms": 48120,
+    "end_ms": 51640,
+    "text": "I assume you're familiar with the Soviet-era secret cities.",
+    "words": [
+      {
+        "word": "I",
+        "start_ms": 48120,
+        "end_ms": 48220
+      },
+      {
+        "word": "assume",
+        "start_ms": 48220,
+        "end_ms": 48480
+      },
+      {
+        "word": "you're",
+        "start_ms": 48480,
+        "end_ms": 48700
+      },
+      {
+        "word": "familiar",
+        "start_ms": 48700,
+        "end_ms": 49020
+      },
+      {
+        "word": "with",
+        "start_ms": 49020,
+        "end_ms": 49940
+      },
+      {
+        "word": "the",
+        "start_ms": 49940,
+        "end_ms": 50100
+      },
+      {
+        "word": "Soviet",
+        "start_ms": 50100,
+        "end_ms": 50520
+      },
+      {
+        "word": "-era",
+        "start_ms": 50520,
+        "end_ms": 50960
+      },
+      {
+        "word": "secret",
+        "start_ms": 50960,
+        "end_ms": 51280
+      },
+      {
+        "word": "cities.",
+        "start_ms": 51280,
+        "end_ms": 51640
+      }
+    ]
+  },
+  {
+    "start_ms": 52500,
+    "end_ms": 54000,
+    "text": "Close cities, not shown on maps,",
+    "words": [
+      {
+        "word": "Close",
+        "start_ms": 52500,
+        "end_ms": 52720
+      },
+      {
+        "word": "cities,",
+        "start_ms": 52720,
+        "end_ms": 53080
+      },
+      {
+        "word": "not",
+        "start_ms": 53200,
+        "end_ms": 53380
+      },
+      {
+        "word": "shown",
+        "start_ms": 53380,
+        "end_ms": 53580
+      },
+      {
+        "word": "on",
+        "start_ms": 53580,
+        "end_ms": 53780
+      },
+      {
+        "word": "maps,",
+        "start_ms": 53780,
+        "end_ms": 54000
+      }
+    ]
+  },
+  {
+    "start_ms": 54380,
+    "end_ms": 55500,
+    "text": "built around sensitive industries.",
+    "words": [
+      {
+        "word": "built",
+        "start_ms": 54380,
+        "end_ms": 54600
+      },
+      {
+        "word": "around",
+        "start_ms": 54600,
+        "end_ms": 54840
+      },
+      {
+        "word": "sensitive",
+        "start_ms": 54840,
+        "end_ms": 55120
+      },
+      {
+        "word": "industries.",
+        "start_ms": 55120,
+        "end_ms": 55500
+      }
+    ]
+  },
+  {
+    "start_ms": 56120,
+    "end_ms": 59160,
+    "text": "Most of them have been opened up and renamed his regular towns.",
+    "words": [
+      {
+        "word": "Most",
+        "start_ms": 56120,
+        "end_ms": 56600
+      },
+      {
+        "word": "of",
+        "start_ms": 56600,
+        "end_ms": 56800
+      },
+      {
+        "word": "them",
+        "start_ms": 56800,
+        "end_ms": 56960
+      },
+      {
+        "word": "have",
+        "start_ms": 56960,
+        "end_ms": 57100
+      },
+      {
+        "word": "been",
+        "start_ms": 57100,
+        "end_ms": 57320
+      },
+      {
+        "word": "opened",
+        "start_ms": 57320,
+        "end_ms": 57480
+      },
+      {
+        "word": "up",
+        "start_ms": 57480,
+        "end_ms": 57780
+      },
+      {
+        "word": "and",
+        "start_ms": 57780,
+        "end_ms": 57940
+      },
+      {
+        "word": "renamed",
+        "start_ms": 57940,
+        "end_ms": 58280
+      },
+      {
+        "word": "his",
+        "start_ms": 58280,
+        "end_ms": 58540
+      },
+      {
+        "word": "regular",
+        "start_ms": 58540,
+        "end_ms": 58800
+      },
+      {
+        "word": "towns.",
+        "start_ms": 58800,
+        "end_ms": 59160
+      }
+    ]
+  },
+  {
+    "start_ms": 59740,
+    "end_ms": 61100,
+    "text": "Not the one Sato grew up in.",
+    "words": [
+      {
+        "word": "Not",
+        "start_ms": 59740,
+        "end_ms": 59820
+      },
+      {
+        "word": "the",
+        "start_ms": 59820,
+        "end_ms": 59940
+      },
+      {
+        "word": "one",
+        "start_ms": 59940,
+        "end_ms": 60080
+      },
+      {
+        "word": "Sato",
+        "start_ms": 60080,
+        "end_ms": 60480
+      },
+      {
+        "word": "grew",
+        "start_ms": 60480,
+        "end_ms": 60720
+      },
+      {
+        "word": "up",
+        "start_ms": 60720,
+        "end_ms": 60920
+      },
+      {
+        "word": "in.",
+        "start_ms": 60920,
+        "end_ms": 61100
+      }
+    ]
+  },
+  {
+    "start_ms": 61740,
+    "end_ms": 62480,
+    "text": "Stalski, 12.",
+    "words": [
+      {
+        "word": "Stalski,",
+        "start_ms": 61740,
+        "end_ms": 62220
+      },
+      {
+        "word": "12.",
+        "start_ms": 62360,
+        "end_ms": 62480
+      }
+    ]
+  },
+  {
+    "start_ms": 63200,
+    "end_ms": 65500,
+    "text": "In the 70s, you had a population of about 200,000.",
+    "words": [
+      {
+        "word": "In",
+        "start_ms": 63200,
+        "end_ms": 63360
+      },
+      {
+        "word": "the",
+        "start_ms": 63360,
+        "end_ms": 63440
+      },
+      {
+        "word": "70s,",
+        "start_ms": 63440,
+        "end_ms": 63900
+      },
+      {
+        "word": "you",
+        "start_ms": 64000,
+        "end_ms": 64040
+      },
+      {
+        "word": "had",
+        "start_ms": 64040,
+        "end_ms": 64160
+      },
+      {
+        "word": "a",
+        "start_ms": 64160,
+        "end_ms": 64200
+      },
+      {
+        "word": "population",
+        "start_ms": 64200,
+        "end_ms": 64580
+      },
+      {
+        "word": "of",
+        "start_ms": 64580,
+        "end_ms": 64980
+      },
+      {
+        "word": "about",
+        "start_ms": 64980,
+        "end_ms": 65160
+      },
+      {
+        "word": "200",
+        "start_ms": 65160,
+        "end_ms": 65440
+      },
+      {
+        "word": ",000.",
+        "start_ms": 65440,
+        "end_ms": 65680
+      }
+    ]
+  },
+  {
+    "start_ms": 66440,
+    "end_ms": 66980,
+    "text": "Thought it'd be abandoned.",
+    "words": [
+      {
+        "word": "Thought",
+        "start_ms": 66440,
+        "end_ms": 66520
+      },
+      {
+        "word": "it'd",
+        "start_ms": 66520,
+        "end_ms": 66680
+      },
+      {
+        "word": "be",
+        "start_ms": 66680,
+        "end_ms": 66780
+      },
+      {
+        "word": "abandoned.",
+        "start_ms": 66780,
+        "end_ms": 66980
+      }
+    ]
+  },
+  {
+    "start_ms": 67680,
+    "end_ms": 68160,
+    "text": "Abandoned.",
+    "words": [
+      {
+        "word": "Abandoned.",
+        "start_ms": 67680,
+        "end_ms": 68160
+      }
+    ]
+  },
+  {
+    "start_ms": 68500,
+    "end_ms": 69220,
+    "text": "That kind of accident.",
+    "words": [
+      {
+        "word": "That",
+        "start_ms": 68500,
+        "end_ms": 68560
+      },
+      {
+        "word": "kind",
+        "start_ms": 68560,
+        "end_ms": 68720
+      },
+      {
+        "word": "of",
+        "start_ms": 68720,
+        "end_ms": 68920
+      },
+      {
+        "word": "accident.",
+        "start_ms": 68920,
+        "end_ms": 69220
+      }
+    ]
+  },
+  {
+    "start_ms": 70080,
+    "end_ms": 72080,
+    "text": "After which, it was used for underground tests.",
+    "words": [
+      {
+        "word": "After",
+        "start_ms": 70080,
+        "end_ms": 70260
+      },
+      {
+        "word": "which,",
+        "start_ms": 70260,
+        "end_ms": 70460
+      },
+      {
+        "word": "it",
+        "start_ms": 70520,
+        "end_ms": 70700
+      },
+      {
+        "word": "was",
+        "start_ms": 70700,
+        "end_ms": 70820
+      },
+      {
+        "word": "used",
+        "start_ms": 70820,
+        "end_ms": 71000
+      },
+      {
+        "word": "for",
+        "start_ms": 71000,
+        "end_ms": 71240
+      },
+      {
+        "word": "underground",
+        "start_ms": 71240,
+        "end_ms": 71500
+      },
+      {
+        "word": "tests.",
+        "start_ms": 71500,
+        "end_ms": 72080
+      }
+    ]
+  },
+  {
+    "start_ms": 72680,
+    "end_ms": 75200,
+    "text": "Two weeks ago, the same day as the Kiev opposition,",
+    "words": [
+      {
+        "word": "Two",
+        "start_ms": 72680,
+        "end_ms": 72840
+      },
+      {
+        "word": "weeks",
+        "start_ms": 72840,
+        "end_ms": 73020
+      },
+      {
+        "word": "ago,",
+        "start_ms": 73020,
+        "end_ms": 73360
+      },
+      {
+        "word": "the",
+        "start_ms": 73540,
+        "end_ms": 73720
+      },
+      {
+        "word": "same",
+        "start_ms": 73720,
+        "end_ms": 73880
+      },
+      {
+        "word": "day",
+        "start_ms": 73880,
+        "end_ms": 74120
+      },
+      {
+        "word": "as",
+        "start_ms": 74120,
+        "end_ms": 74380
+      },
+      {
+        "word": "the",
+        "start_ms": 74380,
+        "end_ms": 74580
+      },
+      {
+        "word": "Kiev",
+        "start_ms": 74580,
+        "end_ms": 74900
+      },
+      {
+        "word": "opposition,",
+        "start_ms": 74900,
+        "end_ms": 75200
+      }
+    ]
+  },
+  {
+    "start_ms": 76040,
+    "end_ms": 78500,
+    "text": "we spotted a detonation in Northern Siberia,",
+    "words": [
+      {
+        "word": "we",
+        "start_ms": 76040,
+        "end_ms": 76200
+      },
+      {
+        "word": "spotted",
+        "start_ms": 76200,
+        "end_ms": 76460
+      },
+      {
+        "word": "a",
+        "start_ms": 76460,
+        "end_ms": 76820
+      },
+      {
+        "word": "detonation",
+        "start_ms": 76820,
+        "end_ms": 77420
+      },
+      {
+        "word": "in",
+        "start_ms": 77420,
+        "end_ms": 77800
+      },
+      {
+        "word": "Northern",
+        "start_ms": 77800,
+        "end_ms": 78020
+      },
+      {
+        "word": "Siberia,",
+        "start_ms": 78020,
+        "end_ms": 78500
+      }
+    ]
+  },
+  {
+    "start_ms": 78500,
+    "end_ms": 80580,
+    "text": "just where Stals' 12 was.",
+    "words": [
+      {
+        "word": "just",
+        "start_ms": 78500,
+        "end_ms": 79140
+      },
+      {
+        "word": "where",
+        "start_ms": 79140,
+        "end_ms": 79420
+      },
+      {
+        "word": "Stals'",
+        "start_ms": 79420,
+        "end_ms": 79960
+      },
+      {
+        "word": "12",
+        "start_ms": 80120,
+        "end_ms": 80260
+      },
+      {
+        "word": "was.",
+        "start_ms": 80260,
+        "end_ms": 80580
+      }
+    ]
+  },
+  {
+    "start_ms": 81380,
+    "end_ms": 84060,
+    "text": "Sato emerged from this blank spot on the map.",
+    "words": [
+      {
+        "word": "Sato",
+        "start_ms": 81380,
+        "end_ms": 81860
+      },
+      {
+        "word": "emerged",
+        "start_ms": 81860,
+        "end_ms": 82280
+      },
+      {
+        "word": "from",
+        "start_ms": 82280,
+        "end_ms": 82820
+      },
+      {
+        "word": "this",
+        "start_ms": 82820,
+        "end_ms": 83000
+      },
+      {
+        "word": "blank",
+        "start_ms": 83000,
+        "end_ms": 83240
+      },
+      {
+        "word": "spot",
+        "start_ms": 83240,
+        "end_ms": 83620
+      },
+      {
+        "word": "on",
+        "start_ms": 83620,
+        "end_ms": 83820
+      },
+      {
+        "word": "the",
+        "start_ms": 83820,
+        "end_ms": 83920
+      },
+      {
+        "word": "map.",
+        "start_ms": 83920,
+        "end_ms": 84060
+      }
+    ]
+  },
+  {
+    "start_ms": 84700,
+    "end_ms": 85420,
+    "text": "With ambition.",
+    "words": [
+      {
+        "word": "With",
+        "start_ms": 84700,
+        "end_ms": 85180
+      },
+      {
+        "word": "ambition.",
+        "start_ms": 85180,
+        "end_ms": 85420
+      }
+    ]
+  },
+  {
+    "start_ms": 86580,
+    "end_ms": 89400,
+    "text": "And enough money to buy his way into the British establishment.",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 86580,
+        "end_ms": 87060
+      },
+      {
+        "word": "enough",
+        "start_ms": 87060,
+        "end_ms": 87240
+      },
+      {
+        "word": "money",
+        "start_ms": 87240,
+        "end_ms": 87500
+      },
+      {
+        "word": "to",
+        "start_ms": 87500,
+        "end_ms": 87780
+      },
+      {
+        "word": "buy",
+        "start_ms": 87780,
+        "end_ms": 88000
+      },
+      {
+        "word": "his",
+        "start_ms": 88000,
+        "end_ms": 88180
+      },
+      {
+        "word": "way",
+        "start_ms": 88180,
+        "end_ms": 88380
+      },
+      {
+        "word": "into",
+        "start_ms": 88380,
+        "end_ms": 88620
+      },
+      {
+        "word": "the",
+        "start_ms": 88620,
+        "end_ms": 88740
+      },
+      {
+        "word": "British",
+        "start_ms": 88740,
+        "end_ms": 89000
+      },
+      {
+        "word": "establishment.",
+        "start_ms": 89000,
+        "end_ms": 89400
+      }
+    ]
+  },
+  {
+    "start_ms": 90060,
+    "end_ms": 90540,
+    "text": "Through his wife.",
+    "words": [
+      {
+        "word": "Through",
+        "start_ms": 90060,
+        "end_ms": 90240
+      },
+      {
+        "word": "his",
+        "start_ms": 90240,
+        "end_ms": 90360
+      },
+      {
+        "word": "wife.",
+        "start_ms": 90360,
+        "end_ms": 90540
+      }
+    ]
+  },
+  {
+    "start_ms": 90960,
+    "end_ms": 93620,
+    "text": "Catherine Baum, oldest niece of Saphredrik Baum.",
+    "words": [
+      {
+        "word": "Catherine",
+        "start_ms": 90960,
+        "end_ms": 91200
+      },
+      {
+        "word": "Baum,",
+        "start_ms": 91200,
+        "end_ms": 91560
+      },
+      {
+        "word": "oldest",
+        "start_ms": 91960,
+        "end_ms": 92260
+      },
+      {
+        "word": "niece",
+        "start_ms": 92260,
+        "end_ms": 92500
+      },
+      {
+        "word": "of",
+        "start_ms": 92500,
+        "end_ms": 92760
+      },
+      {
+        "word": "Saphredrik",
+        "start_ms": 92760,
+        "end_ms": 93240
+      },
+      {
+        "word": "Baum.",
+        "start_ms": 93240,
+        "end_ms": 93620
+      }
+    ]
+  },
+  {
+    "start_ms": 93940,
+    "end_ms": 96340,
+    "text": "She works at Shipley's Med Sato Octanox.",
+    "words": [
+      {
+        "word": "She",
+        "start_ms": 93940,
+        "end_ms": 94360
+      },
+      {
+        "word": "works",
+        "start_ms": 94360,
+        "end_ms": 94560
+      },
+      {
+        "word": "at",
+        "start_ms": 94560,
+        "end_ms": 94800
+      },
+      {
+        "word": "Shipley's",
+        "start_ms": 94800,
+        "end_ms": 95340
+      },
+      {
+        "word": "Med",
+        "start_ms": 95340,
+        "end_ms": 95560
+      },
+      {
+        "word": "Sato",
+        "start_ms": 95560,
+        "end_ms": 95880
+      },
+      {
+        "word": "Octanox.",
+        "start_ms": 95880,
+        "end_ms": 96340
+      }
+    ]
+  },
+  {
+    "start_ms": 96580,
+    "end_ms": 97100,
+    "text": "Happy marriage?",
+    "words": [
+      {
+        "word": "Happy",
+        "start_ms": 96580,
+        "end_ms": 96840
+      },
+      {
+        "word": "marriage?",
+        "start_ms": 96840,
+        "end_ms": 97100
+      }
+    ]
+  },
+  {
+    "start_ms": 97620,
+    "end_ms": 98300,
+    "text": "Practically estranged.",
+    "words": [
+      {
+        "word": "Practically",
+        "start_ms": 97620,
+        "end_ms": 98100
+      },
+      {
+        "word": "estranged.",
+        "start_ms": 98100,
+        "end_ms": 98300
+      }
+    ]
+  },
+  {
+    "start_ms": 99700,
+    "end_ms": 100880,
+    "text": "How do I get to Sato?",
+    "words": [
+      {
+        "word": "How",
+        "start_ms": 99700,
+        "end_ms": 100180
+      },
+      {
+        "word": "do",
+        "start_ms": 100180,
+        "end_ms": 100280
+      },
+      {
+        "word": "I",
+        "start_ms": 100280,
+        "end_ms": 100400
+      },
+      {
+        "word": "get",
+        "start_ms": 100400,
+        "end_ms": 100520
+      },
+      {
+        "word": "to",
+        "start_ms": 100520,
+        "end_ms": 100660
+      },
+      {
+        "word": "Sato?",
+        "start_ms": 100660,
+        "end_ms": 100880
+      }
+    ]
+  },
+  {
+    "start_ms": 101360,
+    "end_ms": 102100,
+    "text": "To her, of course.",
+    "words": [
+      {
+        "word": "To",
+        "start_ms": 101360,
+        "end_ms": 101600
+      },
+      {
+        "word": "her,",
+        "start_ms": 101600,
+        "end_ms": 101820
+      },
+      {
+        "word": "of",
+        "start_ms": 101900,
+        "end_ms": 101980
+      },
+      {
+        "word": "course.",
+        "start_ms": 101980,
+        "end_ms": 102100
+      }
+    ]
+  },
+  {
+    "start_ms": 102340,
+    "end_ms": 104760,
+    "text": "You may have an inflated idea of my powers of seduction.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 102340,
+        "end_ms": 102460
+      },
+      {
+        "word": "may",
+        "start_ms": 102460,
+        "end_ms": 102620
+      },
+      {
+        "word": "have",
+        "start_ms": 102620,
+        "end_ms": 102820
+      },
+      {
+        "word": "an",
+        "start_ms": 102820,
+        "end_ms": 102920
+      },
+      {
+        "word": "inflated",
+        "start_ms": 102920,
+        "end_ms": 103260
+      },
+      {
+        "word": "idea",
+        "start_ms": 103260,
+        "end_ms": 103640
+      },
+      {
+        "word": "of",
+        "start_ms": 103640,
+        "end_ms": 103840
+      },
+      {
+        "word": "my",
+        "start_ms": 103840,
+        "end_ms": 103960
+      },
+      {
+        "word": "powers",
+        "start_ms": 103960,
+        "end_ms": 104200
+      },
+      {
+        "word": "of",
+        "start_ms": 104200,
+        "end_ms": 104360
+      },
+      {
+        "word": "seduction.",
+        "start_ms": 104360,
+        "end_ms": 104760
+      }
+    ]
+  },
+  {
+    "start_ms": 105740,
+    "end_ms": 106100,
+    "text": "Hardly.",
+    "words": [
+      {
+        "word": "Hardly.",
+        "start_ms": 105740,
+        "end_ms": 106100
+      }
+    ]
+  },
+  {
+    "start_ms": 107500,
+    "end_ms": 108900,
+    "text": "We have an ace in the hole.",
+    "words": [
+      {
+        "word": "We",
+        "start_ms": 107500,
+        "end_ms": 107980
+      },
+      {
+        "word": "have",
+        "start_ms": 107980,
+        "end_ms": 108160
+      },
+      {
+        "word": "an",
+        "start_ms": 108160,
+        "end_ms": 108300
+      },
+      {
+        "word": "ace",
+        "start_ms": 108300,
+        "end_ms": 108440
+      },
+      {
+        "word": "in",
+        "start_ms": 108440,
+        "end_ms": 108660
+      },
+      {
+        "word": "the",
+        "start_ms": 108660,
+        "end_ms": 108760
+      },
+      {
+        "word": "hole.",
+        "start_ms": 108760,
+        "end_ms": 108900
+      }
+    ]
+  },
+  {
+    "start_ms": 112380,
+    "end_ms": 114680,
+    "text": "They're carrying a goya in a herrot's bag.",
+    "words": [
+      {
+        "word": "They're",
+        "start_ms": 112380,
+        "end_ms": 112780
+      },
+      {
+        "word": "carrying",
+        "start_ms": 112780,
+        "end_ms": 113000
+      },
+      {
+        "word": "a",
+        "start_ms": 113000,
+        "end_ms": 113120
+      },
+      {
+        "word": "goya",
+        "start_ms": 113120,
+        "end_ms": 113520
+      },
+      {
+        "word": "in",
+        "start_ms": 113520,
+        "end_ms": 113880
+      },
+      {
+        "word": "a",
+        "start_ms": 113880,
+        "end_ms": 114020
+      },
+      {
+        "word": "herrot's",
+        "start_ms": 114020,
+        "end_ms": 114520
+      },
+      {
+        "word": "bag.",
+        "start_ms": 114520,
+        "end_ms": 114680
+      }
+    ]
+  },
+  {
+    "start_ms": 115040,
+    "end_ms": 117120,
+    "text": "It's a fake by a spandered name, a repo.",
+    "words": [
+      {
+        "word": "It's",
+        "start_ms": 115040,
+        "end_ms": 115200
+      },
+      {
+        "word": "a",
+        "start_ms": 115200,
+        "end_ms": 115260
+      },
+      {
+        "word": "fake",
+        "start_ms": 115260,
+        "end_ms": 115460
+      },
+      {
+        "word": "by",
+        "start_ms": 115460,
+        "end_ms": 115780
+      },
+      {
+        "word": "a",
+        "start_ms": 115780,
+        "end_ms": 115900
+      },
+      {
+        "word": "spandered",
+        "start_ms": 115900,
+        "end_ms": 116340
+      },
+      {
+        "word": "name,",
+        "start_ms": 116340,
+        "end_ms": 116740
+      },
+      {
+        "word": "a",
+        "start_ms": 116900,
+        "end_ms": 116980
+      },
+      {
+        "word": "repo.",
+        "start_ms": 116980,
+        "end_ms": 117120
+      }
+    ]
+  },
+  {
+    "start_ms": 117880,
+    "end_ms": 120820,
+    "text": "One of the two we've confiscated from an embezzler in Bern.",
+    "words": [
+      {
+        "word": "One",
+        "start_ms": 117880,
+        "end_ms": 118280
+      },
+      {
+        "word": "of",
+        "start_ms": 118280,
+        "end_ms": 118400
+      },
+      {
+        "word": "the",
+        "start_ms": 118400,
+        "end_ms": 118580
+      },
+      {
+        "word": "two",
+        "start_ms": 118580,
+        "end_ms": 118660
+      },
+      {
+        "word": "we've",
+        "start_ms": 118660,
+        "end_ms": 119000
+      },
+      {
+        "word": "confiscated",
+        "start_ms": 119000,
+        "end_ms": 119420
+      },
+      {
+        "word": "from",
+        "start_ms": 119420,
+        "end_ms": 119760
+      },
+      {
+        "word": "an",
+        "start_ms": 119760,
+        "end_ms": 119880
+      },
+      {
+        "word": "embezzler",
+        "start_ms": 119880,
+        "end_ms": 120400
+      },
+      {
+        "word": "in",
+        "start_ms": 120400,
+        "end_ms": 120560
+      },
+      {
+        "word": "Bern.",
+        "start_ms": 120560,
+        "end_ms": 120820
+      }
+    ]
+  },
+  {
+    "start_ms": 121340,
+    "end_ms": 122340,
+    "text": "What happened to the other one?",
+    "words": [
+      {
+        "word": "What",
+        "start_ms": 121340,
+        "end_ms": 121500
+      },
+      {
+        "word": "happened",
+        "start_ms": 121500,
+        "end_ms": 121640
+      },
+      {
+        "word": "to",
+        "start_ms": 121640,
+        "end_ms": 121860
+      },
+      {
+        "word": "the",
+        "start_ms": 121860,
+        "end_ms": 121980
+      },
+      {
+        "word": "other",
+        "start_ms": 121980,
+        "end_ms": 122120
+      },
+      {
+        "word": "one?",
+        "start_ms": 122120,
+        "end_ms": 122340
+      }
+    ]
+  },
+  {
+    "start_ms": 122640,
+    "end_ms": 125560,
+    "text": "It turned out that Shipley's authenticated by Catherine Baum",
+    "words": [
+      {
+        "word": "It",
+        "start_ms": 122640,
+        "end_ms": 122800
+      },
+      {
+        "word": "turned",
+        "start_ms": 122800,
+        "end_ms": 122940
+      },
+      {
+        "word": "out",
+        "start_ms": 122940,
+        "end_ms": 123120
+      },
+      {
+        "word": "that",
+        "start_ms": 123120,
+        "end_ms": 123220
+      },
+      {
+        "word": "Shipley's",
+        "start_ms": 123220,
+        "end_ms": 123720
+      },
+      {
+        "word": "authenticated",
+        "start_ms": 123720,
+        "end_ms": 124300
+      },
+      {
+        "word": "by",
+        "start_ms": 124300,
+        "end_ms": 124840
+      },
+      {
+        "word": "Catherine",
+        "start_ms": 124840,
+        "end_ms": 125100
+      },
+      {
+        "word": "Baum",
+        "start_ms": 125100,
+        "end_ms": 125560
+      }
+    ]
+  },
+  {
+    "start_ms": 125560,
+    "end_ms": 126480,
+    "text": "put on auction.",
+    "words": [
+      {
+        "word": "put",
+        "start_ms": 125560,
+        "end_ms": 126040
+      },
+      {
+        "word": "on",
+        "start_ms": 126040,
+        "end_ms": 126200
+      },
+      {
+        "word": "auction.",
+        "start_ms": 126200,
+        "end_ms": 126480
+      }
+    ]
+  },
+  {
+    "start_ms": 127100,
+    "end_ms": 128460,
+    "text": "And who do you think bought it?",
+    "words": [
+      {
+        "word": "And",
+        "start_ms": 127100,
+        "end_ms": 127500
+      },
+      {
+        "word": "who",
+        "start_ms": 127500,
+        "end_ms": 127680
+      },
+      {
+        "word": "do",
+        "start_ms": 127680,
+        "end_ms": 127780
+      },
+      {
+        "word": "you",
+        "start_ms": 127780,
+        "end_ms": 127880
+      },
+      {
+        "word": "think",
+        "start_ms": 127880,
+        "end_ms": 128020
+      },
+      {
+        "word": "bought",
+        "start_ms": 128020,
+        "end_ms": 128260
+      },
+      {
+        "word": "it?",
+        "start_ms": 128260,
+        "end_ms": 128460
+      }
+    ]
+  },
+  {
+    "start_ms": 129080,
+    "end_ms": 129540,
+    "text": "Her husband?",
+    "words": [
+      {
+        "word": "Her",
+        "start_ms": 129080,
+        "end_ms": 129280
+      },
+      {
+        "word": "husband?",
+        "start_ms": 129280,
+        "end_ms": 129540
+      }
+    ]
+  },
+  {
+    "start_ms": 130900,
+    "end_ms": 131700,
+    "text": "Mm-hmm.",
+    "words": [
+      {
+        "word": "Mm",
+        "start_ms": 130900,
+        "end_ms": 131300
+      },
+      {
+        "word": "-hmm.",
+        "start_ms": 131300,
+        "end_ms": 131700
+      }
+    ]
+  },
+  {
+    "start_ms": 132400,
+    "end_ms": 133740,
+    "text": "Does she know it's a forgery?",
+    "words": [
+      {
+        "word": "Does",
+        "start_ms": 132400,
+        "end_ms": 132800
+      },
+      {
+        "word": "she",
+        "start_ms": 132800,
+        "end_ms": 133000
+      },
+      {
+        "word": "know",
+        "start_ms": 133000,
+        "end_ms": 133180
+      },
+      {
+        "word": "it's",
+        "start_ms": 133180,
+        "end_ms": 133340
+      },
+      {
+        "word": "a",
+        "start_ms": 133340,
+        "end_ms": 133400
+      },
+      {
+        "word": "forgery?",
+        "start_ms": 133400,
+        "end_ms": 133740
+      }
+    ]
+  },
+  {
+    "start_ms": 134380,
+    "end_ms": 135400,
+    "text": "Oh, that's hard to say.",
+    "words": [
+      {
+        "word": "Oh,",
+        "start_ms": 134380,
+        "end_ms": 134620
+      },
+      {
+        "word": "that's",
+        "start_ms": 134700,
+        "end_ms": 134840
+      },
+      {
+        "word": "hard",
+        "start_ms": 134840,
+        "end_ms": 135000
+      },
+      {
+        "word": "to",
+        "start_ms": 135000,
+        "end_ms": 135200
+      },
+      {
+        "word": "say.",
+        "start_ms": 135200,
+        "end_ms": 135400
+      }
+    ]
+  },
+  {
+    "start_ms": 135940,
+    "end_ms": 136500,
+    "text": "Rumor has it.",
+    "words": [
+      {
+        "word": "Rumor",
+        "start_ms": 135940,
+        "end_ms": 136120
+      },
+      {
+        "word": "has",
+        "start_ms": 136120,
+        "end_ms": 136300
+      },
+      {
+        "word": "it.",
+        "start_ms": 136300,
+        "end_ms": 136500
+      }
+    ]
+  },
+  {
+    "start_ms": 136500,
+    "end_ms": 139380,
+    "text": "The she and the repo were close.",
+    "words": [
+      {
+        "word": "The",
+        "start_ms": 136500,
+        "end_ms": 136540
+      },
+      {
+        "word": "she",
+        "start_ms": 136540,
+        "end_ms": 137460
+      },
+      {
+        "word": "and",
+        "start_ms": 137460,
+        "end_ms": 138600
+      },
+      {
+        "word": "the",
+        "start_ms": 138600,
+        "end_ms": 138700
+      },
+      {
+        "word": "repo",
+        "start_ms": 138700,
+        "end_ms": 138920
+      },
+      {
+        "word": "were",
+        "start_ms": 138920,
+        "end_ms": 139180
+      },
+      {
+        "word": "close.",
+        "start_ms": 139180,
+        "end_ms": 139380
+      }
+    ]
+  },
+  {
+    "start_ms": 139840,
+    "end_ms": 140280,
+    "text": "Mm-hmm.",
+    "words": [
+      {
+        "word": "Mm",
+        "start_ms": 139840,
+        "end_ms": 140040
+      },
+      {
+        "word": "-hmm.",
+        "start_ms": 140040,
+        "end_ms": 140280
+      }
+    ]
+  },
+  {
+    "start_ms": 142160,
+    "end_ms": 143380,
+    "text": "Look, no offense.",
+    "words": [
+      {
+        "word": "Look,",
+        "start_ms": 142160,
+        "end_ms": 142640
+      },
+      {
+        "word": "no",
+        "start_ms": 142640,
+        "end_ms": 143120
+      },
+      {
+        "word": "offense.",
+        "start_ms": 143120,
+        "end_ms": 143380
+      }
+    ]
+  },
+  {
+    "start_ms": 144520,
+    "end_ms": 147100,
+    "text": "But in this world where someone is claiming to be a billionaire,",
+    "words": [
+      {
+        "word": "But",
+        "start_ms": 144520,
+        "end_ms": 144600
+      },
+      {
+        "word": "in",
+        "start_ms": 144600,
+        "end_ms": 144740
+      },
+      {
+        "word": "this",
+        "start_ms": 144740,
+        "end_ms": 144920
+      },
+      {
+        "word": "world",
+        "start_ms": 144920,
+        "end_ms": 145120
+      },
+      {
+        "word": "where",
+        "start_ms": 145120,
+        "end_ms": 145300
+      },
+      {
+        "word": "someone",
+        "start_ms": 145300,
+        "end_ms": 145560
+      },
+      {
+        "word": "is",
+        "start_ms": 145560,
+        "end_ms": 145800
+      },
+      {
+        "word": "claiming",
+        "start_ms": 145800,
+        "end_ms": 146060
+      },
+      {
+        "word": "to",
+        "start_ms": 146060,
+        "end_ms": 146400
+      },
+      {
+        "word": "be",
+        "start_ms": 146400,
+        "end_ms": 146580
+      },
+      {
+        "word": "a",
+        "start_ms": 146580,
+        "end_ms": 146680
+      },
+      {
+        "word": "billionaire,",
+        "start_ms": 146680,
+        "end_ms": 147100
+      }
+    ]
+  },
+  {
+    "start_ms": 149200,
+    "end_ms": 150980,
+    "text": "Brooks Brothers won't cut it.",
+    "words": [
+      {
+        "word": "Brooks",
+        "start_ms": 149200,
+        "end_ms": 149680
+      },
+      {
+        "word": "Brothers",
+        "start_ms": 149680,
+        "end_ms": 150040
+      },
+      {
+        "word": "won't",
+        "start_ms": 150040,
+        "end_ms": 150660
+      },
+      {
+        "word": "cut",
+        "start_ms": 150660,
+        "end_ms": 150820
+      },
+      {
+        "word": "it.",
+        "start_ms": 150820,
+        "end_ms": 150980
+      }
+    ]
+  },
+  {
+    "start_ms": 151500,
+    "end_ms": 152920,
+    "text": "I'm assuming I'm on a budget.",
+    "words": [
+      {
+        "word": "I'm",
+        "start_ms": 151500,
+        "end_ms": 151980
+      },
+      {
+        "word": "assuming",
+        "start_ms": 151980,
+        "end_ms": 152160
+      },
+      {
+        "word": "I'm",
+        "start_ms": 152160,
+        "end_ms": 152440
+      },
+      {
+        "word": "on",
+        "start_ms": 152440,
+        "end_ms": 152580
+      },
+      {
+        "word": "a",
+        "start_ms": 152580,
+        "end_ms": 152640
+      },
+      {
+        "word": "budget.",
+        "start_ms": 152640,
+        "end_ms": 152920
+      }
+    ]
+  },
+  {
+    "start_ms": 153560,
+    "end_ms": 155300,
+    "text": "Save the world, then we'll balance the books.",
+    "words": [
+      {
+        "word": "Save",
+        "start_ms": 153560,
+        "end_ms": 153640
+      },
+      {
+        "word": "the",
+        "start_ms": 153640,
+        "end_ms": 153840
+      },
+      {
+        "word": "world,",
+        "start_ms": 153840,
+        "end_ms": 154060
+      },
+      {
+        "word": "then",
+        "start_ms": 154360,
+        "end_ms": 154400
+      },
+      {
+        "word": "we'll",
+        "start_ms": 154400,
+        "end_ms": 154580
+      },
+      {
+        "word": "balance",
+        "start_ms": 154580,
+        "end_ms": 154900
+      },
+      {
+        "word": "the",
+        "start_ms": 154900,
+        "end_ms": 155160
+      },
+      {
+        "word": "books.",
+        "start_ms": 155160,
+        "end_ms": 155300
+      }
+    ]
+  },
+  {
+    "start_ms": 156680,
+    "end_ms": 158780,
+    "text": "Can I recommend a tailor on the image?",
+    "words": [
+      {
+        "word": "Can",
+        "start_ms": 156680,
+        "end_ms": 156920
+      },
+      {
+        "word": "I",
+        "start_ms": 156920,
+        "end_ms": 157060
+      },
+      {
+        "word": "recommend",
+        "start_ms": 157060,
+        "end_ms": 157360
+      },
+      {
+        "word": "a",
+        "start_ms": 157360,
+        "end_ms": 157600
+      },
+      {
+        "word": "tailor",
+        "start_ms": 157600,
+        "end_ms": 157800
+      },
+      {
+        "word": "on",
+        "start_ms": 157800,
+        "end_ms": 158500
+      },
+      {
+        "word": "the",
+        "start_ms": 158500,
+        "end_ms": 158680
+      },
+      {
+        "word": "image?",
+        "start_ms": 158680,
+        "end_ms": 158780
+      }
+    ]
+  },
+  {
+    "start_ms": 159760,
+    "end_ms": 161580,
+    "text": "You British don't have a monopoly on snobbery.",
+    "words": [
+      {
+        "word": "You",
+        "start_ms": 159760,
+        "end_ms": 159900
+      },
+      {
+        "word": "British",
+        "start_ms": 159900,
+        "end_ms": 160060
+      },
+      {
+        "word": "don't",
+        "start_ms": 160060,
+        "end_ms": 160360
+      },
+      {
+        "word": "have",
+        "start_ms": 160360,
+        "end_ms": 160480
+      },
+      {
+        "word": "a",
+        "start_ms": 160480,
+        "end_ms": 160580
+      },
+      {
+        "word": "monopoly",
+        "start_ms": 160580,
+        "end_ms": 160760
+      },
+      {
+        "word": "on",
+        "start_ms": 160760,
+        "end_ms": 161120
+      },
+      {
+        "word": "snobbery.",
+        "start_ms": 161120,
+        "end_ms": 161580
+      }
+    ]
+  },
+  {
+    "start_ms": 161880,
+    "end_ms": 162800,
+    "text": "Well, not a monopoly.",
+    "words": [
+      {
+        "word": "Well,",
+        "start_ms": 161880,
+        "end_ms": 162100
+      },
+      {
+        "word": "not",
+        "start_ms": 162320,
+        "end_ms": 162500
+      },
+      {
+        "word": "a",
+        "start_ms": 162500,
+        "end_ms": 162620
+      },
+      {
+        "word": "monopoly.",
+        "start_ms": 162620,
+        "end_ms": 162800
+      }
+    ]
+  },
+  {
+    "start_ms": 162800,
+    "end_ms": 165220,
+    "text": "More of a controller interest.",
+    "words": [
+      {
+        "word": "More",
+        "start_ms": 162800,
+        "end_ms": 163860
+      },
+      {
+        "word": "of",
+        "start_ms": 163860,
+        "end_ms": 164020
+      },
+      {
+        "word": "a",
+        "start_ms": 164020,
+        "end_ms": 164120
+      },
+      {
+        "word": "controller",
+        "start_ms": 164120,
+        "end_ms": 164800
+      },
+      {
+        "word": "interest.",
+        "start_ms": 164800,
+        "end_ms": 165220
+      }
+    ]
+  },
+  {
+    "start_ms": 166640,
+    "end_ms": 167900,
+    "text": "Can you backside up for me?",
+    "words": [
+      {
+        "word": "Can",
+        "start_ms": 166640,
+        "end_ms": 167200
+      },
+      {
+        "word": "you",
+        "start_ms": 167200,
+        "end_ms": 167240
+      },
+      {
+        "word": "backside",
+        "start_ms": 167240,
+        "end_ms": 167520
+      },
+      {
+        "word": "up",
+        "start_ms": 167520,
+        "end_ms": 167660
+      },
+      {
+        "word": "for",
+        "start_ms": 167660,
+        "end_ms": 167800
+      },
+      {
+        "word": "me?",
+        "start_ms": 167800,
+        "end_ms": 167900
+      }
+    ]
+  },
+  {
+    "start_ms": 168680,
+    "end_ms": 169640,
+    "text": "Certainly not.",
+    "words": [
+      {
+        "word": "Certainly",
+        "start_ms": 168680,
+        "end_ms": 169200
+      },
+      {
+        "word": "not.",
+        "start_ms": 169200,
+        "end_ms": 169640
+      }
+    ]
+  },
+  {
+    "start_ms": 170940,
+    "end_ms": 171600,
+    "text": "Goodbye, Sir Michael.",
+    "words": [
+      {
+        "word": "Goodbye,",
+        "start_ms": 170940,
+        "end_ms": 171220
+      },
+      {
+        "word": "Sir",
+        "start_ms": 171380,
+        "end_ms": 171420
+      },
+      {
+        "word": "Michael.",
+        "start_ms": 171420,
+        "end_ms": 171600
+      }
+    ]
+  }
+]

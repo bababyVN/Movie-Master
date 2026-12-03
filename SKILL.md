@@ -41,3 +41,15 @@ When the user asks you to improve clip matching or run AI Director:
 - Local only: `start_ui.bat` (or `run.bat ui --project "<OUT>"`)
 - Shared on LAN for other machines to review/swap clips in browser:
   `run.bat ui --host 0.0.0.0 --port 8765 --library "<LIB>"`
+
+## 5. Cinematic Memorial Documentary (`movie_editor.memorial`)
+- Use `parse_memorial_script()` & `export_abc_outputs()` for A/B/C bundles (`[NARRATOR]`, `[MOVIE DIALOGUE INSERT]`, `[ARCHIVE INTERVIEW INSERT]`, `[CINEMATIC PAUSE]`, `[TRANSITION]`).
+- **Strict Rules:**
+  - Always index real audio transcripts directly with `index_source_transcripts()` (`faster-whisper` word timestamps ±20ms) — never rely on external `.vtt` downloads.
+  - Use **L-Cut / J-Cut** via `audio_source_path` + `audio_source_start_ms` on `TimelineClip` while choosing strictly **non-lip-flap visuals** underneath narrator or cross-scene voiceover.
+  - Mix 4 layers via `assemble_memorial_audio()`, leaving `[CINEMATIC PAUSE]` subtitle-free and raising BGM gently.
+
+## 6. Cinema Tribute Engine & CapCut PC 3-Stem Pack (`movie_editor.tribute`, Kịch bản B)
+- See full spec in `docs/CINEMA_TRIBUTE_ENGINE.md` and starter blueprint in `projects/AME_caine_003_blueprint/`.
+- Always enforce **`min_width=1920`** (native Full HD / 4K sources only) in `match_broll_to_beat_slots()` and source fetching (`bestvideo[width>=1920]+bestaudio`).
+- Workflow: `compose_multi_song_score()` -> `analyze_music_beats()` -> `index_film_shots()` -> `quantize_cuts_to_beats()` -> `match_broll_to_beat_slots(..., min_width=1920, avoid_lip_flap=True)` -> `export_capcut_pack(..., look="teal_amber", scope_239=True)` producing `video_clips/` + `audio_stems/` (`01_stem_dialogue.wav`, `02_stem_music.wav`, `03_stem_sfx.wav`).

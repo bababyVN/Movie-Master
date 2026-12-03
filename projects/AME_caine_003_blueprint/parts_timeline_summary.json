@@ -1,0 +1,44 @@
+[
+  {
+    "part_id": "part_00_hook",
+    "clips": 11,
+    "frames": 1341,
+    "duration_s": 55.875
+  },
+  {
+    "part_id": "part_01_batman",
+    "clips": 39,
+    "frames": 6102,
+    "duration_s": 254.25
+  },
+  {
+    "part_id": "part_02_interstellar",
+    "clips": 29,
+    "frames": 4920,
+    "duration_s": 205.0
+  },
+  {
+    "part_id": "part_03_inception",
+    "clips": 23,
+    "frames": 3891,
+    "duration_s": 162.125
+  },
+  {
+    "part_id": "part_04_prestige",
+    "clips": 21,
+    "frames": 3438,
+    "duration_s": 143.25
+  },
+  {
+    "part_id": "part_05_tenet",
+    "clips": 25,
+    "frames": 3573,
+    "duration_s": 148.875
+  },
+  {
+    "part_id": "part_06_ending",
+    "clips": 12,
+    "frames": 1365,
+    "duration_s": 56.875
+  }
+]

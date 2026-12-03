@@ -1,0 +1,70 @@
+{
+  "project": "AME_caine_003",
+  "mode": "memorial",
+  "wpm": 135,
+  "chapters": [
+    {
+      "part_id": "part_00_hook",
+      "title": "Opening Hook",
+      "total_s": 45,
+      "narrator_s": 25,
+      "dialogue_s": 15,
+      "pause_s": 5,
+      "word_budget": 55
+    },
+    {
+      "part_id": "part_01_batman",
+      "title": "#5. The Dark Knight Trilogy",
+      "total_s": 270,
+      "narrator_s": 170,
+      "dialogue_s": 80,
+      "pause_s": 20,
+      "word_budget": 380
+    },
+    {
+      "part_id": "part_02_interstellar",
+      "title": "#4. Interstellar",
+      "total_s": 255,
+      "narrator_s": 155,
+      "dialogue_s": 80,
+      "pause_s": 20,
+      "word_budget": 350
+    },
+    {
+      "part_id": "part_03_inception",
+      "title": "#3. Inception",
+      "total_s": 200,
+      "narrator_s": 135,
+      "dialogue_s": 55,
+      "pause_s": 10,
+      "word_budget": 305
+    },
+    {
+      "part_id": "part_04_prestige",
+      "title": "#2. The Prestige",
+      "total_s": 160,
+      "narrator_s": 105,
+      "dialogue_s": 45,
+      "pause_s": 10,
+      "word_budget": 235
+    },
+    {
+      "part_id": "part_05_tenet",
+      "title": "#1. Tenet",
+      "total_s": 210,
+      "narrator_s": 150,
+      "dialogue_s": 45,
+      "pause_s": 15,
+      "word_budget": 340
+    },
+    {
+      "part_id": "part_06_ending",
+      "title": "Ending",
+      "total_s": 60,
+      "narrator_s": 40,
+      "dialogue_s": 10,
+      "pause_s": 10,
+      "word_budget": 90
+    }
+  ]
+}
