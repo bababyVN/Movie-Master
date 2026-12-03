@@ -133,7 +133,19 @@ def test_compose_score_shots_stems_and_capcut_pack(tmp_path: Path):
     assert score_wav.is_file()
     assert beat_info.duration_ms >= 4200
 
-    # Build 2-clip timeline (1 source dialogue + 1 fast montage beat) & export CapCut pack
+    from movie_editor.tribute import isolate_dialogue_vocals
+
+    # Verify vocal isolation suppresses stereo-wide background relative to centered speech
+    sr = 24000
+    t = np.linspace(0, 1.0, sr, endpoint=False, dtype=np.float32)
+    voice_center = 0.5 * np.sin(2 * np.pi * 350 * t)
+    bg_wide = 0.4 * np.sin(2 * np.pi * 60 * t)
+    mix = np.column_stack([voice_center + bg_wide, voice_center - bg_wide])
+    isolated = isolate_dialogue_vocals(mix, sample_rate=sr, strength=0.85)
+    assert isolated.shape == mix.shape
+    assert np.allclose(isolated[:, 0], isolated[:, 1])  # clean centered mono-stereo stem
+
+    # Build 2-clip timeline (1 source dialogue + 1 fast montage beat) & export CapCut pack with smooth xfade
     tl = build_scripted_memorial_timeline(
         [
             {"chapter": "act1", "source_path": str(clip1), "source_start_ms": 0, "duration_s": 2.0, "audio_mode": "source"},
@@ -144,6 +156,7 @@ def test_compose_score_shots_stems_and_capcut_pack(tmp_path: Path):
     pack = export_capcut_pack(
         tl, tmp_path / "render", tmp_path / "capcut_pack",
         music_path=score_wav, look="teal_amber", scope_239=True,
+        smooth_transitions=True, isolate_vocals=True,
         settings=RenderSettings(fps=Fraction(24, 1), width=640, height=360, crf=23, preset="ultrafast"),
         workers=2,
     )

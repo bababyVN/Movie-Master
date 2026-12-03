@@ -14,7 +14,7 @@ from typing import Any
 
 import cv2
 import numpy as np
-from scipy.signal import butter, find_peaks, sosfiltfilt, stft
+from scipy.signal import butter, fftconvolve, find_peaks, istft, sosfiltfilt, stft
 
 from .media import find_tool, run_tool
 from .render import RenderSettings, concat_master, mux_voice, render_timeline
@@ -546,7 +546,52 @@ def apply_cinema_look(
     return out_mp4
 
 
-def _render_source_slice(src_path: Path, start_ms: int, target_samples: int, sample_rate: int, gain_db: float, fade_ms: int) -> np.ndarray:
+def isolate_dialogue_vocals(
+    arr: np.ndarray,
+    sample_rate: int = 24000,
+    *,
+    strength: float = 0.80,
+) -> np.ndarray:
+    """Suppress wide-stereo movie score/ambience while preserving centered spoken dialogue cleanly."""
+    if len(arr) < 512:
+        return arr
+    # Highpass below vocal fundamental (<135Hz removes rumbles & bass hits from film score)
+    sos = butter(3, 135.0, btype="highpass", fs=sample_rate, output="sos")
+    hp = sosfiltfilt(sos, arr, axis=0).astype(np.float32)
+
+    mid = 0.5 * (hp[:, 0] + hp[:, 1])
+    side = 0.5 * (hp[:, 0] - hp[:, 1])
+
+    nperseg = min(1024, len(mid))
+    noverlap = nperseg * 3 // 4
+    freqs, _, Zm = stft(mid, fs=sample_rate, nperseg=nperseg, noverlap=noverlap)
+    _, _, Zs = stft(side, fs=sample_rate, nperseg=nperseg, noverlap=noverlap)
+
+    mag_m = np.abs(Zm)
+    mag_s = np.abs(Zs)
+    # Suppress side-heavy stereo orchestra relative to centered speech
+    k = 1.6 * max(0.0, min(1.0, strength))
+    ratio = (mag_m ** 2) / ((mag_m ** 2) + k * (mag_s ** 2) + 1e-10)
+    # Boost preservation inside primary vocal presence band (220Hz - 4.5kHz)
+    band = np.where((freqs >= 200.0) & (freqs <= 4600.0), 1.0, 0.55).astype(np.float32)[:, None]
+    mask = np.clip(0.18 + 0.82 * ratio * band, 0.12, 1.0)
+    _, clean_mid = istft(Zm * mask, fs=sample_rate, nperseg=nperseg, noverlap=noverlap)
+    clean_mid = clean_mid[: len(arr)].astype(np.float32)
+    if len(clean_mid) < len(arr):
+        clean_mid = np.pad(clean_mid, (0, len(arr) - len(clean_mid)))
+    return np.column_stack([clean_mid, clean_mid])
+
+
+def _render_source_slice(
+    src_path: Path,
+    start_ms: int,
+    target_samples: int,
+    sample_rate: int,
+    gain_db: float,
+    fade_ms: int,
+    *,
+    isolate_vocals: bool = True,
+) -> np.ndarray:
     dur_s = target_samples / float(sample_rate)
     with tempfile.TemporaryDirectory(prefix="ame_src_") as tmp:
         w = Path(tmp) / "slice.wav"
@@ -565,6 +610,13 @@ def _render_source_slice(src_path: Path, start_ms: int, target_samples: int, sam
         arr = np.vstack([arr, np.zeros((target_samples - len(arr), 2), dtype=np.float32)])
     else:
         arr = arr[:target_samples]
+    if isolate_vocals:
+        arr = isolate_dialogue_vocals(arr, sample_rate=sample_rate, strength=0.80)
+        # Re-normalize dialogue loudness cleanly after score stripping
+        rms = float(np.sqrt(np.mean(arr ** 2) + 1e-10))
+        if rms > 1e-4:
+            target_rms = 10.0 ** (-18.5 / 20.0)
+            arr = np.clip(arr * min(3.2, target_rms / rms), -0.95, 0.95)
     fn = min(int(round(fade_ms * sample_rate / 1000)), target_samples // 4)
     if fn > 0:
         arr[:fn] *= np.linspace(0.0, 1.0, fn, dtype=np.float32)[:, None]
@@ -579,10 +631,11 @@ def assemble_tribute_stems(
     music_path: Path,
     sfx_events: list[tuple[float, Path | str, float]] | None = None,
     sample_rate: int = 24000,
-    music_source_db: float = -18.0,
+    music_source_db: float = -8.5,
     music_montage_db: float = -3.0,
-    music_pause_db: float = -6.0,
-    ramp_ms: int = 220,
+    music_pause_db: float = -4.5,
+    ramp_ms: int = 700,
+    isolate_vocals: bool = True,
 ) -> dict[str, Any]:
     """Build 3 sample-exact synced audio stems (dialogue, music, sfx) plus combined master mix."""
     out_dir = Path(out_dir)
@@ -625,14 +678,16 @@ def assemble_tribute_stems(
                 j += 1
             s1 = int(round_half_up(Fraction(timeline.clips[j - 1].end_frame) * sample_rate / fps))
             if a_src and Path(a_src).is_file():
-                dialogue_stem[s0:s1] = _render_source_slice(Path(a_src), base_ss, s1 - s0, sample_rate, c.audio_gain_db, 40)
+                dialogue_stem[s0:s1] = _render_source_slice(
+                    Path(a_src), base_ss, s1 - s0, sample_rate, c.audio_gain_db, 140, isolate_vocals=isolate_vocals
+                )
             env_gain[s0:s1] = 10.0 ** (music_source_db / 20.0)
             i = j
 
-    # Smooth cosine-ish moving-average envelope ramp so ducking feels buttery
-    kernel = np.hanning(ramp_n * 2)
+    # Fast FFT moving-average envelope ramp (O(N log N) instead of O(N*M) direct convolve)
+    kernel = np.hanning(ramp_n * 2).astype(np.float32)
     kernel /= np.sum(kernel)
-    smooth_env = np.convolve(env_gain, kernel, mode="same").astype(np.float32)
+    smooth_env = np.clip(fftconvolve(env_gain, kernel, mode="same"), 0.0, 1.0).astype(np.float32)
 
     music_arr, _ = _read_wav_stereo_f32(Path(music_path))
     if len(music_arr) < total_samples:
@@ -674,6 +729,104 @@ def assemble_tribute_stems(
     }
 
 
+def stitch_smooth_video(
+    timeline: Timeline,
+    clips_dir: Path,
+    out_mp4: Path,
+    *,
+    transitions: list[tuple[str, float]] | None = None,
+    settings: RenderSettings | None = None,
+) -> Path:
+    """Concatenate rendered clips using fast pairwise-batched xfade bridges (fade / fadeblack) without graph deadlock."""
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    fps = float(timeline.fps)
+    fps_int = int(round(fps))
+    if settings is None:
+        settings = RenderSettings(fps=timeline.fps, width=timeline.width, height=timeline.height, crf=18, preset="medium")
+
+    n = len(timeline.clips)
+    if n == 0:
+        raise ValueError("Cannot stitch empty timeline")
+    if n == 1:
+        shutil.copy2(clips_dir / timeline.clips[0].filename, out_mp4)
+        return out_mp4
+
+    trans = transitions or [
+        ("dissolve", 0.375) if timeline.clips[i].chapter == timeline.clips[i + 1].chapter else ("fadeblack", 0.50)
+        for i in range(n - 1)
+    ]
+
+    # Fast pairwise transition-bridge stitching: trim middle bodies & render tiny 2-input xfade bridges
+    # Clip i was rendered with tail_overlap[i] extra frames at the end when trans[i][0] != "cut".
+    with tempfile.TemporaryDirectory(prefix="ame_xfade_") as tmp:
+        tmp_dir = Path(tmp)
+        pieces: list[Path] = []
+        ov_frames = [
+            int(round(trans[i][1] * fps)) if (i < n - 1 and trans[i][0] != "cut" and trans[i][1] > 0) else 0
+            for i in range(n)
+        ]
+
+        def _trim_slice(src: Path, start_f: int, count_f: int, dst: Path) -> None:
+            if count_f <= 0:
+                return
+            vf = f"trim=start_frame={start_f}:end_frame={start_f + count_f},setpts=PTS-STARTPTS,format=yuv420p"
+            r = run_tool([
+                find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+                "-i", str(src), "-vf", vf,
+                "-c:v", "libx264", "-crf", str(settings.crf), "-preset", settings.preset, "-bf", "0", "-pix_fmt", "yuv420p",
+                "-r", str(fps_int), "-an", "-f", "mp4", str(dst),
+            ])
+            if r.returncode != 0:
+                raise RuntimeError(f"trim_slice failed for {src.name}: {r.stderr.strip()[-250:]}")
+
+        for i, c in enumerate(timeline.clips):
+            src_i = clips_dir / c.filename
+            prev_ov = ov_frames[i - 1] if i > 0 else 0
+            next_ov = ov_frames[i]
+            body_count = max(0, c.frames - prev_ov)
+            if body_count > 0:
+                body_p = tmp_dir / f"seg_{i:04d}_body.mp4"
+                _trim_slice(src_i, prev_ov, body_count, body_p)
+                pieces.append(body_p)
+
+            if next_ov > 0 and i + 1 < n:
+                nxt = timeline.clips[i + 1]
+                src_next = clips_dir / nxt.filename
+                ov_s = next_ov / fps
+                xf_name = "fadeblack" if trans[i][0] == "fadeblack" else "fade"
+                tail_start = c.frames  # exact end of clip i's body = start of its extra tail overlap
+                bridge_p = tmp_dir / f"seg_{i:04d}_bridge.mp4"
+                fc = (
+                    f"[0:v]trim=start_frame={tail_start}:end_frame={tail_start + next_ov},setpts=PTS-STARTPTS,settb=1/{fps_int},fps={fps_int},format=yuv420p[ta];"
+                    f"[1:v]trim=start_frame=0:end_frame={next_ov},setpts=PTS-STARTPTS,settb=1/{fps_int},fps={fps_int},format=yuv420p[hb];"
+                    f"[ta][hb]xfade=transition={xf_name}:duration={ov_s:.6f}:offset=0[out]"
+                )
+                r = run_tool([
+                    find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+                    "-i", str(src_i), "-i", str(src_next),
+                    "-filter_complex", fc, "-map", "[out]",
+                    "-frames:v", str(next_ov),
+                    "-c:v", "libx264", "-crf", str(settings.crf), "-preset", settings.preset, "-bf", "0", "-pix_fmt", "yuv420p",
+                    "-an", "-f", "mp4", str(bridge_p),
+                ])
+                if r.returncode != 0:
+                    raise RuntimeError(f"xfade bridge failed at {i}: {r.stderr.strip()[-300:]}")
+                pieces.append(bridge_p)
+
+        cat_txt = tmp_dir / "pieces.txt"
+        cat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in pieces) + "\n", encoding="utf-8")
+        tmp_out = out_mp4.with_name(out_mp4.name + ".part.mp4")
+        r = run_tool([
+            find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+            "-f", "concat", "-safe", "0", "-i", str(cat_txt), "-c", "copy", "-movflags", "+faststart", "-f", "mp4", str(tmp_out),
+        ])
+        if r.returncode != 0:
+            raise RuntimeError(f"stitch concat failed: {r.stderr.strip()[-300:]}")
+        tmp_out.replace(out_mp4)
+    return out_mp4
+
+
 def export_capcut_pack(
     timeline: Timeline,
     out_dir: Path,
@@ -684,6 +837,10 @@ def export_capcut_pack(
     look: str = "nolan_imax",
     scope_239: bool = True,
     grain: float = 0.0,
+    smooth_transitions: bool = True,
+    isolate_vocals: bool = True,
+    fade_in_s: float = 0.8,
+    fade_out_s: float = 1.6,
     settings: RenderSettings | None = None,
     workers: int = 6,
 ) -> dict[str, Any]:
@@ -693,10 +850,60 @@ def export_capcut_pack(
     if settings is None:
         settings = RenderSettings(fps=timeline.fps, width=timeline.width, height=timeline.height, crf=18, preset="medium")
 
-    render_timeline(timeline, out_dir, settings, workers=workers)
-    concat_master(timeline, out_dir, settings)
+    n = len(timeline.clips)
+    fps_val = float(timeline.fps)
+    trans: list[tuple[str, float]] = []
+    if smooth_transitions and n > 1:
+        for i in range(n - 1):
+            c_a, c_b = timeline.clips[i], timeline.clips[i + 1]
+            if c_a.chapter != c_b.chapter:
+                trans.append(("fadeblack", 0.50))
+            elif (c_a.frames / fps_val) < 1.65 and (c_b.frames / fps_val) < 1.65:
+                trans.append(("cut", 0.0))
+            else:
+                trans.append(("dissolve", 0.375))
 
-    stems = assemble_tribute_stems(timeline, pack_dir / "audio_stems", music_path=music_path, sfx_events=sfx_events)
+        # Render extended-tail clips so xfade consumes overlap frames WITHOUT shifting timeline timestamps!
+        ext_clips: list[TimelineClip] = []
+        cursor = 0
+        for i, c in enumerate(timeline.clips):
+            extra_f = int(round(trans[i][1] * fps_val)) if (i < n - 1 and trans[i][0] != "cut") else 0
+            span_f = c.frames + extra_f
+            ext_clips.append(TimelineClip(
+                clip_id=c.clip_id,
+                filename=c.filename,
+                chapter=c.chapter,
+                start_frame=cursor,
+                end_frame=cursor + span_f,
+                narration=c.narration,
+                source_path=c.source_path,
+                source_start_ms=c.source_start_ms,
+                status=c.status,
+                film=c.film,
+                audio_mode=c.audio_mode,
+                audio_gain_db=c.audio_gain_db,
+                audio_source_path=c.audio_source_path,
+                audio_source_start_ms=c.audio_source_start_ms,
+                micro_zoom=c.micro_zoom,
+                overlays=c.overlays,
+            ))
+            cursor += span_f
+        render_tl = Timeline(
+            fps=timeline.fps, width=timeline.width, height=timeline.height,
+            total_frames=cursor, clips=ext_clips, srt_path=timeline.srt_path,
+        )
+        render_timeline(render_tl, out_dir, settings, workers=workers)
+        stitched_raw = out_dir / "master_video_smooth.mp4"
+        stitch_smooth_video(timeline, out_dir / "clips", stitched_raw, transitions=trans, settings=settings)
+    else:
+        render_timeline(timeline, out_dir, settings, workers=workers)
+        concat_master(timeline, out_dir, settings)
+        stitched_raw = out_dir / "master_video.mp4"
+
+    stems = assemble_tribute_stems(
+        timeline, pack_dir / "audio_stems",
+        music_path=music_path, sfx_events=sfx_events, isolate_vocals=isolate_vocals,
+    )
 
     clips_pack_dir = pack_dir / "video_clips"
     clips_pack_dir.mkdir(parents=True, exist_ok=True)
@@ -724,10 +931,28 @@ def export_capcut_pack(
 
     graded_video = pack_dir / "tribute_video_graded.mp4"
     apply_cinema_look(
-        out_dir / "master_video.mp4", graded_video,
+        stitched_raw, graded_video,
         look=look, scope_239=scope_239, grain=grain,
         crf=settings.crf, preset=settings.preset, width=settings.width, height=settings.height,
     )
+    if fade_in_s > 0 or fade_out_s > 0:
+        dur_s = float(Fraction(timeline.total_frames) / timeline.fps)
+        fades = []
+        if fade_in_s > 0:
+            fades.append(f"fade=t=in:st=0:d={fade_in_s:.2f}")
+        if fade_out_s > 0:
+            fades.append(f"fade=t=out:st={max(0.0, dur_s - fade_out_s):.3f}:d={fade_out_s:.2f}")
+        fades.append("format=yuv420p")
+        faded_tmp = graded_video.with_name("tribute_video_graded_fade.mp4")
+        res = run_tool([
+            find_tool("ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+            "-i", str(graded_video), "-vf", ",".join(fades),
+            "-c:v", "libx264", "-crf", str(settings.crf), "-preset", settings.preset, "-bf", "0", "-pix_fmt", "yuv420p",
+            "-an", str(faded_tmp),
+        ])
+        if res.returncode == 0 and faded_tmp.is_file():
+            faded_tmp.replace(graded_video)
+
     preview_mp4 = pack_dir / "tribute_preview_85pct.mp4"
     mux_voice(graded_video, Path(stems["master_mix"]), preview_mp4)
 
