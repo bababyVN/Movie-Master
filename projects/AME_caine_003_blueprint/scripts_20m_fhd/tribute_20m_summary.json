@@ -1,0 +1,102 @@
+{
+  "total_duration_s": 1169.25,
+  "essay_commentary_s": 355.5,
+  "ypp": {
+    "ypp_ok": true,
+    "total_s": 1169.25,
+    "narrator_pct": 30.4,
+    "transformative_pct": 72.8,
+    "lcut_source_s": 219.75,
+    "montage_s": 275.5,
+    "straight_source_s": 254.88,
+    "max_uncut_source_s": 12.5,
+    "uncut_violations": []
+  },
+  "acts": [
+    {
+      "act_id": "act_01_shadow",
+      "clips": 41,
+      "frames": 5373,
+      "duration_s": 223.875,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 223.88,
+        "narrator_pct": 29.4,
+        "transformative_pct": 75.8,
+        "lcut_source_s": 12.75,
+        "montage_s": 91.0,
+        "straight_source_s": 49.25,
+        "max_uncut_source_s": 11.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "act_id": "act_02_time",
+      "clips": 40,
+      "frames": 6243,
+      "duration_s": 260.125,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 260.12,
+        "narrator_pct": 37.3,
+        "transformative_pct": 71.9,
+        "lcut_source_s": 43.0,
+        "montage_s": 47.0,
+        "straight_source_s": 68.5,
+        "max_uncut_source_s": 11.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "act_id": "act_03_illusion",
+      "clips": 37,
+      "frames": 5838,
+      "duration_s": 243.25,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 243.25,
+        "narrator_pct": 25.1,
+        "transformative_pct": 77.2,
+        "lcut_source_s": 71.75,
+        "montage_s": 55.0,
+        "straight_source_s": 51.0,
+        "max_uncut_source_s": 11.0,
+        "uncut_violations": []
+      }
+    },
+    {
+      "act_id": "act_04_defiance",
+      "clips": 55,
+      "frames": 5571,
+      "duration_s": 232.125,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 232.12,
+        "narrator_pct": 23.0,
+        "transformative_pct": 76.1,
+        "lcut_source_s": 40.75,
+        "montage_s": 82.5,
+        "straight_source_s": 51.38,
+        "max_uncut_source_s": 11.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "act_id": "act_05_daylight",
+      "clips": 34,
+      "frames": 5037,
+      "duration_s": 209.875,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 209.88,
+        "narrator_pct": 37.2,
+        "transformative_pct": 61.8,
+        "lcut_source_s": 51.5,
+        "montage_s": 0.0,
+        "straight_source_s": 34.75,
+        "max_uncut_source_s": 12.5,
+        "uncut_violations": []
+      }
+    }
+  ]
+}

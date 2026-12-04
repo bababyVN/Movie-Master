@@ -167,3 +167,61 @@ def test_compose_score_shots_stems_and_capcut_pack(tmp_path: Path):
         assert sp.is_file()
         with wave.open(str(sp), "rb") as wf:
             assert wf.getnframes() == 96000  # 4.0s * 24000Hz exact
+
+
+def test_build_dialogue_weave_catalog_and_ypp_audit(tmp_path: Path):
+    from movie_editor.tribute import audit_ypp_compliance, build_dialogue_weave_catalog
+
+    tr = tmp_path / "tr"
+    tr.mkdir()
+    (tr / "batman.transcript.json").write_text(json.dumps([
+        {"start_ms": 1000, "end_ms": 3000, "text": "Why do we fall, sir?"},
+        {"start_ms": 4000, "end_ms": 7000, "text": "So that we can learn to pick ourselves up."},
+    ]), encoding="utf-8")
+    cat = build_dialogue_weave_catalog(tr)
+    assert cat["total_lines"] == 2
+    assert len(cat["by_motif"]["fall_resilience"]) == 2
+
+    # Timeline with one >15s uncut clip fails YPP, while L-Cut + Narrator passes YPP
+    tl_bad = build_scripted_memorial_timeline([
+        {"chapter": "c1", "source_path": "a.mp4", "source_start_ms": 0, "duration_s": 18.0, "audio_mode": "source"},
+    ])
+    rep_bad = audit_ypp_compliance(tl_bad, max_uncut_source_s=15.0)
+    assert rep_bad["ypp_ok"] is False
+    assert len(rep_bad["uncut_violations"]) == 1
+
+    tl_good = build_scripted_memorial_timeline([
+        {"chapter": "c1", "source_path": "b.mp4", "source_start_ms": 0, "duration_s": 10.0, "audio_mode": "narrator"},
+        {"chapter": "c1", "source_path": "c.mp4", "source_start_ms": 5000, "duration_s": 8.0, "audio_mode": "source",
+         "audio_source_path": "a.mp4", "audio_source_start_ms": 0},
+    ])
+    rep_good = audit_ypp_compliance(tl_good, max_uncut_source_s=15.0)
+    assert rep_good["ypp_ok"] is True
+    assert rep_good["transformative_pct"] == 100.0
+
+
+def test_assemble_four_stems_with_essay_commentary(tmp_path: Path):
+    m = tmp_path / "score.wav"
+    n = tmp_path / "narr_commentary.wav"
+    _write_beat_wav(m, dur_s=4.0, beat_period_s=0.5)
+    _write_beat_wav(n, dur_s=2.0, beat_period_s=0.25)
+
+    tl = build_scripted_memorial_timeline(
+        [
+            {"chapter": "act1", "source_path": "a.mp4", "source_start_ms": 0, "duration_s": 1.0, "audio_mode": "narrator"},
+            {"chapter": "act1", "source_path": "b.mp4", "source_start_ms": 0, "duration_s": 1.0, "audio_mode": "narrator"},
+            {"chapter": "act1", "source_path": "c.mp4", "source_start_ms": 0, "duration_s": 2.0, "audio_mode": "montage"},
+        ],
+        fps="24", width=640, height=360,
+    )
+    stems = assemble_tribute_stems(
+        tl, tmp_path / "stems", music_path=m, narrator_sources={1: n, 2: n},
+    )
+    assert "commentary_stem" in stems
+    p_comm = Path(stems["commentary_stem"])
+    assert p_comm.is_file()
+    with wave.open(str(p_comm), "rb") as wf:
+        assert wf.getnframes() == 96000
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).reshape(-1, 2)
+    assert np.max(np.abs(pcm[:48000])) > 100
+    assert np.max(np.abs(pcm[48000:])) == 0

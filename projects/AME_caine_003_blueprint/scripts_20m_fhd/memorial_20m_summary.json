@@ -1,0 +1,131 @@
+{
+  "total_duration_s": 1241.0,
+  "parts": [
+    {
+      "part_id": "part_00_hook",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_00.wav",
+      "clips": 11,
+      "frames": 1341,
+      "duration_s": 55.875,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 55.88,
+        "narrator_pct": 66.0,
+        "transformative_pct": 75.8,
+        "lcut_source_s": 5.5,
+        "montage_s": 0.0,
+        "straight_source_s": 9.0,
+        "max_uncut_source_s": 9.0,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_01_batman",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_01.wav",
+      "clips": 51,
+      "frames": 7326,
+      "duration_s": 305.25,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 305.25,
+        "narrator_pct": 57.0,
+        "transformative_pct": 72.2,
+        "lcut_source_s": 46.25,
+        "montage_s": 0.0,
+        "straight_source_s": 77.5,
+        "max_uncut_source_s": 11.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_02_interstellar",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_02.wav",
+      "clips": 39,
+      "frames": 6126,
+      "duration_s": 255.25,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 255.25,
+        "narrator_pct": 59.0,
+        "transformative_pct": 73.7,
+        "lcut_source_s": 37.5,
+        "montage_s": 0.0,
+        "straight_source_s": 57.12,
+        "max_uncut_source_s": 13.0,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_03_inception",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_03.wav",
+      "clips": 29,
+      "frames": 4479,
+      "duration_s": 186.625,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 186.62,
+        "narrator_pct": 63.0,
+        "transformative_pct": 73.5,
+        "lcut_source_s": 19.5,
+        "montage_s": 0.0,
+        "straight_source_s": 40.5,
+        "max_uncut_source_s": 13.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_04_prestige",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_04.wav",
+      "clips": 26,
+      "frames": 4377,
+      "duration_s": 182.375,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 182.38,
+        "narrator_pct": 57.0,
+        "transformative_pct": 82.2,
+        "lcut_source_s": 46.0,
+        "montage_s": 0.0,
+        "straight_source_s": 24.5,
+        "max_uncut_source_s": 14.0,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_05_tenet",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_05.wav",
+      "clips": 33,
+      "frames": 4770,
+      "duration_s": 198.75,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 198.75,
+        "narrator_pct": 64.7,
+        "transformative_pct": 77.9,
+        "lcut_source_s": 26.25,
+        "montage_s": 0.0,
+        "straight_source_s": 30.88,
+        "max_uncut_source_s": 12.5,
+        "uncut_violations": []
+      }
+    },
+    {
+      "part_id": "part_06_ending",
+      "score_wav": "F:\\AME_caine_003\\scripts_20m_fhd\\memorial_scores\\score_part_06.wav",
+      "clips": 12,
+      "frames": 1365,
+      "duration_s": 56.875,
+      "ypp": {
+        "ypp_ok": true,
+        "total_s": 56.88,
+        "narrator_pct": 53.6,
+        "transformative_pct": 85.1,
+        "lcut_source_s": 17.88,
+        "montage_s": 0.0,
+        "straight_source_s": 0.0,
+        "max_uncut_source_s": 0.0,
+        "uncut_violations": []
+      }
+    }
+  ]
+}

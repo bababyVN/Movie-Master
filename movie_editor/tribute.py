@@ -624,26 +624,72 @@ def _render_source_slice(
     return arr
 
 
+def _resolve_narrator_block(
+    clips: list[TimelineClip],
+    start_idx: int,
+    fps: Fraction,
+    single_narrator: Path | None,
+    per_clip_narrator: dict[int, Path | tuple[Path, int]],
+) -> tuple[Path | None, int, int]:
+    """Resolve source WAV, start offset (ms), and end clip index for a contiguous narrator block."""
+    c = clips[start_idx]
+    spec = per_clip_narrator.get(c.clip_id)
+    if isinstance(spec, tuple):
+        narr_src, base_ss, explicit = Path(spec[0]), int(spec[1]), True
+    elif spec is not None:
+        narr_src, base_ss, explicit = Path(spec), 0, True
+    elif c.audio_source_path:
+        narr_src = Path(c.audio_source_path)
+        base_ss = int(c.audio_source_start_ms or 0)
+        explicit = True
+    else:
+        narr_src = single_narrator
+        base_ss = int(round_half_up(Fraction(c.start_frame) * 1000 / fps))
+        explicit = False
+
+    j = start_idx + 1
+    while j < len(clips) and (clips[j].audio_mode or "source").lower() == "narrator":
+        nxt = clips[j]
+        nspec = per_clip_narrator.get(nxt.clip_id)
+        if explicit:
+            if isinstance(nspec, tuple):
+                break
+            nsrc = Path(nspec) if nspec is not None else (Path(nxt.audio_source_path) if nxt.audio_source_path else None)
+            if nsrc != narr_src:
+                break
+        elif nxt.clip_id in per_clip_narrator or nxt.audio_source_path:
+            break
+        j += 1
+    return narr_src, base_ss, j
+
+
 def assemble_tribute_stems(
     timeline: Timeline,
     out_dir: Path,
     *,
     music_path: Path,
     sfx_events: list[tuple[float, Path | str, float]] | None = None,
+    narrator_sources: dict[int, Path | tuple[Path, int]] | Path | None = None,
     sample_rate: int = 24000,
     music_source_db: float = -8.5,
+    music_narrator_db: float = -10.5,
     music_montage_db: float = -3.0,
     music_pause_db: float = -4.5,
     ramp_ms: int = 700,
     isolate_vocals: bool = True,
 ) -> dict[str, Any]:
-    """Build 3 sample-exact synced audio stems (dialogue, music, sfx) plus combined master mix."""
+    """Build 3 (or 4 when narrator commentary is present) synced audio stems plus combined master mix."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     fps = timeline.fps
     total_samples = int(round_half_up(Fraction(timeline.total_frames) * sample_rate / fps))
 
     dialogue_stem = np.zeros((total_samples, 2), dtype=np.float32)
+    commentary_stem = np.zeros((total_samples, 2), dtype=np.float32)
+    has_commentary = narrator_sources is not None
+    single_narrator = Path(narrator_sources) if isinstance(narrator_sources, (str, Path)) else None
+    per_clip_narrator = narrator_sources if isinstance(narrator_sources, dict) else {}
+
     env_gain = np.full(total_samples, 10.0 ** (music_montage_db / 20.0), dtype=np.float32)
     ramp_n = max(1, int(round(ramp_ms * sample_rate / 1000)))
 
@@ -660,6 +706,16 @@ def assemble_tribute_stems(
             s1 = int(round_half_up(Fraction(c.end_frame) * sample_rate / fps))
             env_gain[s0:s1] = 10.0 ** (music_montage_db / 20.0)
             i += 1
+        elif mode == "narrator":
+            narr_src, base_ss, j = _resolve_narrator_block(timeline.clips, i, fps, single_narrator, per_clip_narrator)
+            s1 = int(round_half_up(Fraction(timeline.clips[j - 1].end_frame) * sample_rate / fps))
+            if narr_src and Path(narr_src).is_file():
+                commentary_stem[s0:s1] = _render_source_slice(
+                    Path(narr_src), base_ss, s1 - s0, sample_rate, c.audio_gain_db, 25, isolate_vocals=False
+                )
+            has_commentary = True
+            env_gain[s0:s1] = 10.0 ** (music_narrator_db / 20.0)
+            i = j
         else:
             # Merge contiguous L-Cut / J-Cut source spans sharing audio source
             a_src = c.audio_source_path or c.source_path
@@ -706,7 +762,7 @@ def assemble_tribute_stems(
         if take > 0:
             sfx_stem[i0 : i0 + take] += s_arr[:take] * lin
 
-    master_mix = dialogue_stem + music_stem + sfx_stem
+    master_mix = dialogue_stem + commentary_stem + music_stem + sfx_stem
     peak = float(np.max(np.abs(master_mix))) if total_samples else 0.0
     if peak > 0.92:
         master_mix *= 0.90 / peak
@@ -720,13 +776,18 @@ def assemble_tribute_stems(
     _write_wav_stereo_s16(p_sfx, sfx_stem, sample_rate)
     _write_wav_stereo_s16(p_mix, master_mix, sample_rate)
 
-    return {
+    res_dict: dict[str, Any] = {
         "total_samples": total_samples,
         "dialogue_stem": str(p_dial),
         "music_stem": str(p_mus),
         "sfx_stem": str(p_sfx),
         "master_mix": str(p_mix),
     }
+    if has_commentary:
+        p_comm = out_dir / "04_stem_essay_commentary.wav"
+        _write_wav_stereo_s16(p_comm, commentary_stem, sample_rate)
+        res_dict["commentary_stem"] = str(p_comm)
+    return res_dict
 
 
 def stitch_smooth_video(
@@ -834,6 +895,11 @@ def export_capcut_pack(
     *,
     music_path: Path,
     sfx_events: list[tuple[float, Path | str, float]] | None = None,
+    narrator_sources: dict[int, Path | tuple[Path, int]] | Path | None = None,
+    music_source_db: float = -8.5,
+    music_narrator_db: float = -10.5,
+    music_montage_db: float = -3.0,
+    music_pause_db: float = -4.5,
     look: str = "nolan_imax",
     scope_239: bool = True,
     grain: float = 0.0,
@@ -844,7 +910,7 @@ def export_capcut_pack(
     settings: RenderSettings | None = None,
     workers: int = 6,
 ) -> dict[str, Any]:
-    """Render and package numbered frame-exact video clips + 3 synced WAV stems ready for CapCut PC drag-and-drop."""
+    """Render and package numbered frame-exact video clips + synced WAV stems ready for CapCut PC drag-and-drop."""
     out_dir, pack_dir = Path(out_dir), Path(pack_dir)
     pack_dir.mkdir(parents=True, exist_ok=True)
     if settings is None:
@@ -902,7 +968,11 @@ def export_capcut_pack(
 
     stems = assemble_tribute_stems(
         timeline, pack_dir / "audio_stems",
-        music_path=music_path, sfx_events=sfx_events, isolate_vocals=isolate_vocals,
+        music_path=music_path, sfx_events=sfx_events,
+        narrator_sources=narrator_sources,
+        music_source_db=music_source_db, music_narrator_db=music_narrator_db,
+        music_montage_db=music_montage_db, music_pause_db=music_pause_db,
+        isolate_vocals=isolate_vocals,
     )
 
     clips_pack_dir = pack_dir / "video_clips"
@@ -957,12 +1027,17 @@ def export_capcut_pack(
     mux_voice(graded_video, Path(stems["master_mix"]), preview_mp4)
 
     (pack_dir / "capcut_edl.json").write_text(json.dumps(edl_rows, indent=2), encoding="utf-8")
+    stem_desc = (
+        "`01_stem_dialogue.wav`, `02_stem_music.wav`, `03_stem_sfx.wav`, `04_stem_essay_commentary.wav`"
+        if "commentary_stem" in stems
+        else "`01_stem_dialogue.wav`, `02_stem_music.wav`, `03_stem_sfx.wav`"
+    )
     guide = (
         "# CAPCUT PC IMPORT PACK\n\n"
         f"- **Preview full:** `{preview_mp4.name}` ({len(timeline.clips)} clips, {timeline.total_frames} frames @ {timeline.fps}fps)\n"
         "- **Cach mo chinh nốt ~15% trong CapCut PC:**\n"
         "  1. Keo toan bo file trong `video_clips/` theo thu tu vao **Video Track 1** (bat dau tai `00:00:00`).\n"
-        "  2. Keo 3 file trong `audio_stems/` (`01_stem_dialogue.wav`, `02_stem_music.wav`, `03_stem_sfx.wav`) vao **3 Audio Track doc lap**, cung neo tai `00:00:00`.\n"
+        f"  2. Keo cac file trong `audio_stems/` ({stem_desc}) vao **Audio Track doc lap**, cung neo tai `00:00:00`.\n"
         "  3. Bat keyframe / cat thay truc tiep bat ky shot nao ban muon ma khong lam lech nhac hay thoai!\n"
     )
     (pack_dir / "CAPCUT_IMPORT_GUIDE.md").write_text(guide, encoding="utf-8")
@@ -972,4 +1047,143 @@ def export_capcut_pack(
         "video_clips_dir": str(clips_pack_dir),
         "audio_stems": stems,
         "edl_json": str(pack_dir / "capcut_edl.json"),
+    }
+
+
+MOTIF_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "fall_resilience": ("fall", "pick ourselves up", "give up", "never", "bury", "save", "fight", "survive"),
+    "time_memory": ("time", "years", "wait", "dream", "reality", "remember", "forget", "future", "past"),
+    "sacrifice_truth": ("truth", "lie", "forgive", "cost", "terrible", "sacrifice", "price", "secret", "fool"),
+    "home_farewell": ("home", "family", "kids", "father", "daughter", "goodbye", "peace", "happy", "leave"),
+    "light_dark": ("night", "light", "dark", "burn", "rage", "star", "world", "earth", "hope"),
+}
+
+
+def build_dialogue_weave_catalog(
+    transcript_dir: Path,
+    *,
+    min_words: int = 3,
+) -> dict[str, Any]:
+    """Organize all indexed film transcripts by narrative motif for coherent LLM dialogue weaving."""
+    transcript_dir = Path(transcript_dir)
+    entries: list[dict[str, Any]] = []
+    by_motif: dict[str, list[dict[str, Any]]] = {k: [] for k in MOTIF_KEYWORDS}
+
+    for tf in sorted(transcript_dir.glob("*.transcript.json")):
+        stem = tf.name.replace(".transcript.json", "")
+        segs = json.loads(tf.read_text(encoding="utf-8"))
+        for idx, s in enumerate(segs):
+            txt = (s.get("text") or "").strip()
+            if len(txt.split()) < min_words:
+                continue
+            low = txt.lower()
+            tags = [m for m, kws in MOTIF_KEYWORDS.items() if any(kw in low for kw in kws)]
+            prev_txt = segs[idx - 1]["text"].strip() if idx > 0 else ""
+            next_txt = segs[idx + 1]["text"].strip() if idx + 1 < len(segs) else ""
+            item = {
+                "film": stem,
+                "start_ms": int(s["start_ms"]),
+                "end_ms": int(s["end_ms"]),
+                "duration_s": round((int(s["end_ms"]) - int(s["start_ms"])) / 1000.0, 2),
+                "text": txt,
+                "motifs": tags,
+                "prev_context": prev_txt,
+                "next_context": next_txt,
+            }
+            entries.append(item)
+            for tag in tags:
+                by_motif[tag].append(item)
+
+    return {
+        "total_lines": len(entries),
+        "films_indexed": len(list(transcript_dir.glob("*.transcript.json"))),
+        "by_motif": by_motif,
+        "all_lines": entries,
+    }
+
+
+def audit_ypp_compliance(
+    timeline: Timeline,
+    *,
+    max_uncut_source_s: float = 15.0,
+    min_transformative_pct: float = 45.0,
+) -> dict[str, Any]:
+    """Audit a Timeline for YouTube YPP Reused Content resilience (commentary, L-Cuts, fast montage, max uncut span)."""
+    fps = float(timeline.fps)
+    total_s = float(Fraction(timeline.total_frames) / timeline.fps) if timeline.total_frames else 0.0
+    narrator_s = 0.0
+    lcut_source_s = 0.0
+    montage_s = 0.0
+    pause_s = 0.0
+    straight_source_s = 0.0
+    max_uncut = 0.0
+    violations: list[dict[str, Any]] = []
+
+    i = 0
+    while i < len(timeline.clips):
+        c = timeline.clips[i]
+        mode = (c.audio_mode or "narrator").lower()
+        dur_s = c.frames / fps
+        if mode == "narrator":
+            narrator_s += dur_s
+            i += 1
+        elif mode == "montage":
+            montage_s += dur_s
+            i += 1
+        elif mode == "pause_ambient":
+            pause_s += dur_s
+            i += 1
+        else:
+            is_lcut = bool(
+                (c.audio_source_path and c.audio_source_path != c.source_path)
+                or (c.audio_source_start_ms is not None and c.audio_source_start_ms != c.source_start_ms)
+            )
+            if is_lcut:
+                lcut_source_s += dur_s
+                i += 1
+            else:
+                # Contiguous same-scene straight video+audio playback span
+                run_s = dur_s
+                j = i + 1
+                exp_ss = (c.source_start_ms or 0) + int(round(dur_s * 1000))
+                while j < len(timeline.clips):
+                    nx = timeline.clips[j]
+                    n_mode = (nx.audio_mode or "narrator").lower()
+                    n_is_lcut = bool(
+                        (nx.audio_source_path and nx.audio_source_path != nx.source_path)
+                        or (nx.audio_source_start_ms is not None and nx.audio_source_start_ms != nx.source_start_ms)
+                    )
+                    if n_mode != "source" or n_is_lcut or nx.source_path != c.source_path or abs((nx.source_start_ms or 0) - exp_ss) > 80:
+                        break
+                    nd = nx.frames / fps
+                    run_s += nd
+                    exp_ss += int(round(nd * 1000))
+                    j += 1
+                straight_source_s += run_s
+                if run_s > max_uncut:
+                    max_uncut = run_s
+                if run_s > max_uncut_source_s:
+                    violations.append({
+                        "clip_id": c.clip_id,
+                        "chapter": c.chapter,
+                        "source_path": Path(c.source_path or "").name,
+                        "uncut_s": round(run_s, 2),
+                    })
+                i = j
+
+    transform_s = narrator_s + lcut_source_s + montage_s
+    transform_pct = round((transform_s / total_s * 100.0) if total_s > 0 else 0.0, 1)
+    narrator_pct = round((narrator_s / total_s * 100.0) if total_s > 0 else 0.0, 1)
+    ypp_ok = len(violations) == 0 and transform_pct >= min_transformative_pct
+
+    return {
+        "ypp_ok": ypp_ok,
+        "total_s": round(total_s, 2),
+        "narrator_pct": narrator_pct,
+        "transformative_pct": transform_pct,
+        "lcut_source_s": round(lcut_source_s, 2),
+        "montage_s": round(montage_s, 2),
+        "straight_source_s": round(straight_source_s, 2),
+        "max_uncut_source_s": round(max_uncut, 2),
+        "uncut_violations": violations,
     }
