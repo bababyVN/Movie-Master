@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docu-studio"
+version = "0.1.0"
+description = "Agentic documentary video production pipeline that exports multi-layer CapCut Desktop drafts."
+requires-python = ">=3.11"
+dependencies = [
+    "pycapcut>=0.2.0",
+    "yt-dlp>=2025.1.0",
+    "google-genai>=1.0.0",
+    "pillow>=10.0.0",
+    "pymediainfo>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+docu-studio = "docu_studio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docu_studio*"]
